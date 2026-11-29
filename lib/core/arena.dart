@@ -30,6 +30,25 @@ const double arenaRivalCd = 0.8;
 const double arenaRivalSkillMul = 0.42;
 const double arenaRivalSkillCd = 1.3;
 
+/// Share of the hero's own guard, shield and heal skills the challenger's
+/// hits make up for (see World._duelSustain). Before, Kim Chung Tráo, Thổ
+/// Linh Hộ Thể and Thanh Tâm Chú came on top of the even-duel budget, so
+/// the hero's sect decided the duel: 2026-11-29, autopilot at even lực
+/// chiến, Thổ won 97-100%, Thủy and Kim 70-90%, Mộc 20%, Hỏa 7%.
+const double arenaSustainShare = 1.0;
+
+/// The challenger's HP by the hero's sect (Kim, Mộc, Thủy, Hỏa, Thổ), for
+/// what [arenaSustainShare] does not cover: how fast each sect's skills
+/// really bring a challenger down. Checked by test/arena_sect_sim_test.dart
+/// for an even duel to be won about as often by every sect. A list, not
+/// const, so a tuning run can bisect it.
+final arenaSectHp = <double>[0.8, 0.95, 0.6, 0.72, 1.24];
+
+/// The challenger's hits by the challenger's own sect, the other side of
+/// the same tuning: a Bách Độc Môn copy kiting with its volleys beat nearly
+/// every hero, a Kim Cang Tự one hardly anyone.
+final arenaRivalSectDmg = <double>[1.07, 0.88, 1.02, 1.07, 0.95];
+
 /// The duel ground: Hoa Sơn's summit, where swords are judged.
 DungeonDef arenaDef(ArenaRival r, {String? round}) => DungeonDef(
       id: 'arena',

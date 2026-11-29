@@ -1413,17 +1413,47 @@ class World {
     // HP from the hero's own damage output, so an even duel lasts about the
     // same at every level.
     final atkEff = st.atk * (1 + st.crit * (st.critDmg - 1)) * st.aspd * (1 + st.skillDmg * 0.6);
-    m.maxHp = atkEff * (1 - mitigation(m.defense, hero.level)) * arenaRivalHp * (0.8 + hero.level / 150) * k;
+    // Tâm Ma (Ngộ Đạo's kiếp) stays as it was: a trial, not a duel.
+    final duel = !dungeon!.isKiep;
+    m.maxHp = atkEff * (1 - mitigation(m.defense, hero.level)) * arenaRivalHp * (0.8 + hero.level / 150) * k *
+        (duel ? arenaSectHp[hero.hanh.index] : 1);
     m.hp = m.maxHp;
     // Per hit, so that the hero (without potions) lasts [arenaRivalKill]
     // seconds against an even rival with basic hits alone.
-    final perSec = st.maxHp / arenaRivalKill * k;
+    final (cut, sustain) = duel ? _duelSustain() : (0.0, 0.0);
+    final perSec = (st.maxHp / arenaRivalKill + sustain * arenaSustainShare) /
+        (1 - cut * arenaSustainShare) * k * (duel ? arenaRivalSectDmg[r.hanh.index] : 1);
     const hits = 1 / arenaRivalCd;
     m.atk = perSec / hits / (1 - mitigation(st.def, hero.level));
     mobs.add(m);
     boss = m;
     introBoss = m;
     events.add(GameEvent(EvKind.boss, text: dungeon!.isKiep ? tr('Tâm ma hiện hình!') : tr('{rName} lên lôi đài!', {'rName': r.bot ? tr(r.name) : r.name}), color: 0xFFFF6A4A, big: true));
+  }
+
+  /// The hero's defensive skills over a duel: the share of damage their
+  /// guard takes off on average, and the HP per second their shield and
+  /// heal are worth (each at its cooldown, as autopilot casts them).
+  (double, double) _duelSustain() {
+    var cut = 0.0, sustain = 0.0;
+    for (var i = 0; i < skills.length; i++) {
+      final s = skills[i];
+      final lv = hero.skillLv[i];
+      if (lv <= 0 || s.isPassive) continue;
+      final cd = math.max(1.0, s.cooldown * (1 - st.cdr));
+      final pw = s.powerAt(lv);
+      switch (s.kind) {
+        case SkillKind.guard:
+          cut += math.min(0.7, pw) * math.min(1.0, s.duration / cd);
+        case SkillKind.shield:
+          sustain += pw * st.maxHp / cd;
+        case SkillKind.heal:
+          sustain += 2 * pw * st.maxHp / cd;
+        default:
+          break;
+      }
+    }
+    return (math.min(0.7, cut), sustain);
   }
 
   void _endArena(bool won) {

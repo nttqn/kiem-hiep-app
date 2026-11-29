@@ -52,7 +52,8 @@ HeroData _hero(Hanh hanh, int level) {
 
 void main() {
   // State 2026-10-27 (autopilot, 80 duels each, challengers using their sect
-  // skills): 0.8x 80%, 1x 41%, 1.2x 24%
+  // skills): 0.8x 80%, 1x 41%, 1.2x 24%. 2026-11-29, hero defences and
+  // sect factors counted (arena.dart): 0.8x 95%, 1x 49%, 1.2x 15%
   // won; an even duel lasts 35-40 s at every level.
   test('Lôi đài: even duels are close, weaker rivals easy, stronger hard', () {
     final rate = <double>[];
