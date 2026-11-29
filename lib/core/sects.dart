@@ -272,7 +272,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'kim2',
         name: 'Kim Chung Tráo',
-        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu.',
+        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại kẻ đánh sát thương bằng phòng thủ của bản thân.',
         kind: SkillKind.guard,
         unlock: 5,
         cooldown: 22,
@@ -285,7 +285,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'kim3',
         name: 'La Hán Trận',
-        desc: 'Dậm đất chấn động, đánh bật quái xung quanh.',
+        desc: 'Dậm đất chấn động, hút quái xung quanh về sát thân.',
         kind: SkillKind.nova,
         unlock: 10,
         cooldown: 6,
@@ -293,7 +293,8 @@ const sects = <SectDef>[
         power: 2.2,
         powerPerLv: 0.18,
         radius: 155,
-        knock: 120,
+        // Negative: a pull (see laHanPullTo).
+        knock: -1,
         fx: 'quake',
       ),
       SkillDef(
@@ -840,3 +841,17 @@ const double khienNoRadius = 200;
 /// stun, not this).
 const double tranDiaAmp = 0.12;
 const double tranDiaTime = 4;
+
+// Kim Cang Tự (after 1.28.1): the sim had it fine on numbers, the
+// complaints were about how it plays: La Hán Trận threw monsters out of
+// the staff's 78 reach, and its defence never hit anyone.
+
+/// Phản chấn: each hit the hero takes under their own Kim Chung Tráo sends
+/// this many times their phòng thủ back at the attacker (or the nearest
+/// monster, for missiles and ground skills), at most [phanChanPerSec] a
+/// second.
+const double phanChanDef = 1.0;
+const int phanChanPerSec = 6;
+
+/// La Hán Trận pulls what it hits in to this far from the hero.
+const double laHanPullTo = 50;

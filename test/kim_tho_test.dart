@@ -1,0 +1,127 @@
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kiem_hiep/core/content.dart';
+import 'package:kiem_hiep/core/gems.dart';
+import 'package:kiem_hiep/core/hanh.dart';
+import 'package:kiem_hiep/core/hero.dart';
+import 'package:kiem_hiep/core/items.dart';
+import 'package:kiem_hiep/core/world.dart';
+
+/// Kim Cang Tự (La Hán Trận pull, Phản chấn) and Huyền Thổ Quán (Hậu Thổ,
+/// Khiên nổ, Trấn Địa), after 1.28.1.
+
+HeroData _hero(Hanh hanh, int level) {
+  final h = HeroData(name: 'T', hanh: hanh);
+  while (h.level < level) {
+    h.gainExp(h.expNeeded.toDouble());
+  }
+  h.autoSpend();
+  for (var i = 0; i < 6; i++) {
+    h.skillLv[i] = 1;
+  }
+  h.recompute();
+  return h;
+}
+
+/// A field with one monster [dx] to the right of the hero, the rest far off.
+(World, Mob) _field(HeroData h, double dx, {bool attacks = false}) {
+  final w = World.field(h, maps.first, seed: 3);
+  final p = w.player;
+  p.mp = h.stats.maxMp;
+  final m = w.mobs.firstWhere((m) => !m.def.boss);
+  for (final o in w.mobs) {
+    if (o == m) continue;
+    o
+      ..x = p.x + 5000
+      ..y = p.y
+      ..state = MobState.idle
+      ..attackCd = 999;
+  }
+  m
+    ..x = p.x + dx
+    ..y = p.y
+    ..state = attacks ? MobState.chase : MobState.idle;
+  // Hard enough not to fall to a reflected blow or two.
+  m.maxHp = m.hp = 1e7;
+  p.aimX = 1;
+  p.aimY = 0;
+  return (w, m);
+}
+
+void _step(World w, double secs, {Mob? noAttack}) {
+  for (var t = 0.0; t < secs; t += 1 / 30) {
+    if (noAttack != null) noAttack.attackCd = 99;
+    w.update(1 / 30);
+  }
+}
+
+double _dist(World w, Mob m) => math.sqrt(math.pow(m.x - w.player.x, 2) + math.pow(m.y - w.player.y, 2));
+
+void main() {
+  test('Hậu Thổ: Thổ gems raise a Huyền Thổ Quán hero\'s attack, nobody else\'s', () {
+    for (final hn in [Hanh.tho, Hanh.kim]) {
+      final h = _hero(hn, 40);
+      final it = makeItem(slot: Slot.weapon, level: 40, rarity: Rarity.legend, sect: h.sect, rng: math.Random(1));
+      h.addItem(it);
+      h.autoEquip();
+      h.recompute();
+      final atk0 = h.stats.atk;
+      final worn = h.equip[Slot.weapon]!;
+      for (var i = 0; i < worn.gems.length; i++) {
+        worn.gems[i] = const Gem(Hanh.tho, 5);
+      }
+      h.recompute();
+      if (hn == Hanh.tho) {
+        expect(h.stats.atk, greaterThan(atk0 * 1.05));
+      } else {
+        expect(h.stats.atk, closeTo(atk0, 1e-6));
+      }
+    }
+  });
+
+  test('La Hán Trận pulls monsters in instead of throwing them out', () {
+    final h = _hero(Hanh.kim, 20);
+    final (w, m) = _field(h, 150);
+    w.input.skills.add(2);
+    _step(w, 0.4, noAttack: m);
+    expect(_dist(w, m), lessThan(100));
+    expect(_dist(w, m), greaterThan(30));
+  });
+
+  test('Phản chấn: blows on Kim Chung Tráo hurt the attacker', () {
+    double lost(bool bell) {
+      final h = _hero(Hanh.kim, 20);
+      final (w, m) = _field(h, 60, attacks: true);
+      if (bell) w.input.skills.add(1);
+      final hp0 = m.hp;
+      _step(w, 4);
+      return hp0 - m.hp;
+    }
+
+    expect(lost(false), 0, reason: 'the hero does not attack by themselves');
+    expect(lost(true), greaterThan(0));
+  });
+
+  test('Khiên nổ: Thổ Linh Hộ Thể bursts on the monsters around when it runs out', () {
+    final h = _hero(Hanh.tho, 20);
+    final (w, m) = _field(h, 120);
+    w.input.skills.add(1);
+    _step(w, 0.2, noAttack: m);
+    expect(w.player.shield, greaterThan(0));
+    final hp0 = m.hp;
+    w.player.shieldUntil = w.time;
+    _step(w, 0.2, noAttack: m);
+    expect(w.player.shield, 0);
+    expect(m.hp, lessThan(hp0));
+  });
+
+  test('Trấn Địa: Địa Chấn Quyết marks what it hits', () {
+    final h = _hero(Hanh.tho, 20);
+    final (w, m) = _field(h, 110);
+    w.input.skills.add(2);
+    _step(w, 0.6, noAttack: m);
+    expect(m.tranUntil, greaterThan(w.time));
+    expect(m.tranUntil, lessThanOrEqualTo(w.time + 4));
+  });
+}

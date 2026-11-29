@@ -412,6 +412,11 @@ class Player extends Actor {
   /// Khiên nổ: the size of the hero's own Thổ Linh Hộ Thể, which bursts
   /// when it breaks or runs out (0 when none is armed).
   double shieldBoom = 0;
+
+  /// Phản chấn: the hero's own Kim Chung Tráo lasts until then, and the
+  /// reflections of the current second.
+  double bellUntil = 0, bellSecond = 0;
+  int bellHits = 0;
   double hotPerSec = 0, hotUntil = 0;
   double auraUntil = 0, auraNext = 0, auraInterval = 0;
   SkillDef? aura;
@@ -2756,6 +2761,7 @@ class World {
       case SkillKind.guard:
         p.guardPct = math.min(0.7, pw);
         p.guardUntil = time + s.duration;
+        if (hero.hanh == Hanh.kim) p.bellUntil = p.guardUntil;
         fx.add(Fx(s.fx, p.x, p.y, life: s.duration, onHero: true));
       case SkillKind.heal:
         final amount = pw * p.maxHp;
@@ -2772,6 +2778,34 @@ class World {
       case SkillKind.passive:
         break;
     }
+  }
+
+  /// Phản chấn: Kim Chung Tráo sends a blow back at [m].
+  void _phanChan(Mob? m) {
+    if (m == null || !m.alive || finished) return;
+    final p = player;
+    if (time - p.bellSecond >= 1) {
+      p.bellSecond = time;
+      p.bellHits = 0;
+    }
+    if (p.bellHits >= phanChanPerSec) return;
+    p.bellHits++;
+    _hitMob(m, st.def * phanChanDef / math.max(1, st.atk));
+  }
+
+  /// The living monster nearest the hero, within reach of a blow sent back.
+  Mob? _nearMob() {
+    Mob? best;
+    var bd = _sq(600);
+    for (final m in mobs) {
+      if (!m.alive) continue;
+      final d = _d2(m.x, m.y, player.x, player.y);
+      if (d < bd) {
+        bd = d;
+        best = m;
+      }
+    }
+    return best;
   }
 
   /// Khiên nổ: Huyền Thổ Quán's shield bursts as it breaks or runs out.
@@ -3163,6 +3197,15 @@ class World {
       final d = math.max(1, _dist(player.x, player.y, m.x, m.y));
       m.kx = (m.x - player.x) / d * knock * 4;
       m.ky = (m.y - player.y) / d * knock * 4;
+    } else if (knock < 0 && !m.def.boss) {
+      // A pull: a slide that ends [laHanPullTo] from the hero (the slide's
+      // speed decays by 0.002 a second, so it covers speed / 6.21).
+      final d = math.max(1.0, _dist(player.x, player.y, m.x, m.y));
+      final go = d - laHanPullTo - m.radius;
+      if (go > 0) {
+        m.kx = (player.x - m.x) / d * go * 6.21;
+        m.ky = (player.y - m.y) / d * go * 6.21;
+      }
     }
   }
 
@@ -3397,13 +3440,14 @@ class World {
     }
   }
 
-  void _hurtHero(double raw, Hanh from) {
+  void _hurtHero(double raw, Hanh from, {Mob? by, bool near = false}) {
     final p = player;
     if (!p.alive || p.dashT > 0) return;
     if (rng.nextDouble() < st.dodge) {
       _text(p.x, p.y - 60, tr('Né'), 0xFFB8E0FF);
       return;
     }
+    if (time < p.bellUntil) _phanChan(by ?? (near ? _nearMob() : null));
     var dmg = raw * hanhFactor(from, hero.hanh);
     dmg *= 1 - mitigation(st.def, hero.level);
     if (time < p.guardUntil) dmg *= 1 - p.guardPct;
@@ -3621,7 +3665,7 @@ class World {
               statusTime: 2.5,
             ));
           } else {
-            _hurtHero(m.atk, m.def.hanh);
+            _hurtHero(m.atk, m.def.hanh, by: m);
             if (_has(NmAffix.chill)) _statusHero(Status.slow, 0.3, 2.5);
           }
         }
@@ -3696,11 +3740,11 @@ class World {
     switch (s.kind) {
       case SkillKind.arc:
         fx.add(Fx(s.fx, m.x, m.y, life: 0.3, angle: ang, radius: s.range, spread: s.spread));
-        if (d < s.range + heroRadius) _hitHeroBySkill(dmg, r, s);
+        if (d < s.range + heroRadius) _hitHeroBySkill(dmg, r, s, m);
       case SkillKind.nova || SkillKind.aura:
         final hits = s.kind == SkillKind.aura ? math.min(4, s.ticks) * 0.5 : 1.0;
         fx.add(Fx(s.fx, m.x, m.y, life: s.ultimate ? 1.0 : 0.55, radius: s.radius));
-        if (d < s.radius + heroRadius) _hitHeroBySkill(dmg * hits, r, s);
+        if (d < s.radius + heroRadius) _hitHeroBySkill(dmg * hits, r, s, m);
       case SkillKind.projectile || SkillKind.radial:
         final n = math.max(1, s.count);
         final volley = <int, int>{};
@@ -3740,7 +3784,7 @@ class World {
         m.x += math.cos(ang) * go;
         m.y += math.sin(ang) * go;
         _clamp(m);
-        if (d <= s.range + heroRadius + m.radius) _hitHeroBySkill(dmg, r, s);
+        if (d <= s.range + heroRadius + m.radius) _hitHeroBySkill(dmg, r, s, m);
       case SkillKind.heal:
         final amount = m.maxHp * pw * 0.5;
         m.hp = math.min(m.maxHp, m.hp + amount);
@@ -3755,8 +3799,8 @@ class World {
     }
   }
 
-  void _hitHeroBySkill(double dmg, ArenaRival r, SkillDef s) {
-    _hurtHero(dmg, r.hanh);
+  void _hitHeroBySkill(double dmg, ArenaRival r, SkillDef s, Mob by) {
+    _hurtHero(dmg, r.hanh, by: by);
     _statusHero(s.status, s.statusPower, s.statusTime);
   }
 
@@ -3847,7 +3891,7 @@ class World {
         pr.dead = true;
         final v = pr.volley;
         final n = v == null ? 1 : (v[-1] = (v[-1] ?? 0) + 1);
-        _hurtHero(pr.power * volleyShare(n), pr.hanh ?? _hanhOfFx(pr.fx));
+        _hurtHero(pr.power * volleyShare(n), pr.hanh ?? _hanhOfFx(pr.fx), near: true);
         _statusHero(pr.status, pr.statusPower, pr.statusTime);
         fx.add(Fx('spark_${pr.fx}', pr.x, pr.y, life: 0.25));
       }
@@ -3888,7 +3932,7 @@ class World {
       } else {
         _shake(6);
         if (_d2(player.x, player.y, z.x, z.y) < _sq(z.r + heroRadius)) {
-          _hurtHero(z.power, _hanhOfFx(z.fx));
+          _hurtHero(z.power, _hanhOfFx(z.fx), near: true);
           _statusHero(z.status, z.statusPower, z.statusTime);
         }
       }
