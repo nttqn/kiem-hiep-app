@@ -58,13 +58,19 @@ const double banMenhBonus = 1.5;
 /// and did nothing: poison is about 6% of the sect's damage.
 const double mocGemCritDmg = 0.03;
 
+/// Uy lực kỹ năng a Thủy gem adds per tier unit (after 1.28.1; was 0.01).
+/// Bích Thủy Am, whose damage is nearly all skills, fully socketed at
+/// level 99 dealt 2.66M on Boss Thế Giới against Kim's and Hỏa's 7.35M and
+/// Mộc's 4.9M (its gem reworked the same day). With 0.03, 4.94M.
+const double thuyGemSkillDmg = 0.03;
+
 /// What one gem adds, before the bản mệnh multiplier.
 Map<Bonus, double> gemEffect(Gem g) {
   final t = gemPower(g.tier);
   return switch (g.hanh) {
     Hanh.kim => {Bonus.atkPct: 0.025 * t},
     Hanh.moc => {Bonus.crit: 0.008 * t, Bonus.critDmg: mocGemCritDmg * t},
-    Hanh.thuy => {Bonus.mpPct: 0.04 * t, Bonus.skillDmg: 0.01 * t},
+    Hanh.thuy => {Bonus.mpPct: 0.04 * t, Bonus.skillDmg: thuyGemSkillDmg * t},
     Hanh.hoa => {Bonus.critDmg: 0.05 * t},
     Hanh.tho => {Bonus.hpPct: 0.03 * t},
   };

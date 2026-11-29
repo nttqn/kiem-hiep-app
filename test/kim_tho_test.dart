@@ -10,7 +10,8 @@ import 'package:kiem_hiep/core/sects.dart';
 import 'package:kiem_hiep/core/world.dart';
 
 /// Kim Cang Tự (La Hán Trận pull, Phản chấn) and Huyền Thổ Quán (Hậu Thổ,
-/// Khiên nổ, Trấn Địa), and the Mộc gem's crit damage, after 1.28.1.
+/// Khiên nổ, Trấn Địa), the Mộc gem's crit damage and the Thủy gem's
+/// skill power, after 1.28.1.
 
 HeroData _hero(Hanh hanh, int level) {
   final h = HeroData(name: 'T', hanh: hanh);
@@ -142,5 +143,11 @@ void main() {
     }
     h.recompute();
     expect(h.stats.critDmg, greaterThan(cd0 + 0.18 * 1.5 * worn.gems.length - 1e-9));
+  });
+
+  test('Ngọc Thủy: three times the skill power it gave', () {
+    final e = gemEffect(const Gem(Hanh.thuy, 6));
+    expect(e[Bonus.mpPct], closeTo(0.24, 1e-9));
+    expect(e[Bonus.skillDmg], closeTo(0.18, 1e-9));
   });
 }
