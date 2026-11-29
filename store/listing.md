@@ -56,6 +56,34 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.29.0, ≤ 500 ký tự)
+1.29.0 · Cân bằng 5 môn phái
+• Huyền Thổ Quán: sinh lực cộng thêm công lực (Hậu Thổ); khiên nổ khi vỡ; Địa Chấn Quyết khiến địch chịu thêm 12% sát thương, kể cả boss.
+• Kim Cang Tự: La Hán Trận hút quái về sát thân; Kim Chung Tráo phản chấn sát thương.
+• Ngọc Mộc thêm sát thương chí mạng; ngọc Thủy uy lực kỹ năng gấp 3.
+• Lôi đài, Tỉ thí, Bang chiến: cùng lực chiến thì mọi phái cơ hội như nhau.
+
+## What's new (1.29.0, en-US)
+1.29.0 · Five-sect balance
+• Mystic Earth Abbey: bonus HP adds attack (Deep Earth); the shield bursts when it breaks; Earthquake Art makes foes take 12% more damage, bosses too.
+• Kim Cang Temple: Arhat Formation pulls monsters in; Golden Bell Shield sends damage back.
+• Wood gems add crit damage; Water gems give 3x skill power.
+• Arena, Spar, Guild War: at equal Power every sect has the same chance.
+
+## 更新內容（1.29.0，zh-TW）
+1.29.0 · 五大門派平衡
+• 玄土觀：額外氣血轉為攻擊（厚土）；土盾破碎時爆裂；地震訣使敵人多受 12% 傷害，首領亦然。
+• 金剛寺：羅漢陣將怪物吸到身前；金鐘罩反震傷害。
+• 木寶石新增暴擊傷害；水寶石技能威力 3 倍。
+• 擂台、切磋、幫戰：戰力相同時各派機會均等。
+
+## 업데이트 내용 (1.29.0, ko-KR)
+1.29.0 · 5대 문파 밸런스
+• 현토관: 추가 체력이 공격력으로(후토), 방패가 깨질 때 폭발, 지진결에 맞은 적은 피해 12% 더 받음(보스 포함).
+• 금강사: 나한진이 몬스터를 끌어당김, 금종조가 피해를 반사.
+• 목 보석에 치명타 피해 추가, 수 보석 스킬 위력 3배.
+• 뇌대·비무·방회전: 전투력이 같으면 모든 문파의 기회가 같음.
+
 ## Có gì mới (bản 1.28.1, ≤ 500 ký tự)
 1.28.1
 • Hoàn Tiên phẩm: tháo Tiên phẩm của món không dùng nữa, nhận lại 70% Tiên Ngọc. Nằm trong bảng Chuyển sao (nút ⇄), cạnh Hoàn sao.
