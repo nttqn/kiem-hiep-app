@@ -61,16 +61,18 @@ Hỗ trợ: trungsmail@gmail.com
 • Boss Hoàng Kim thêm 2 boss mới: Thanh Đằng Lão Quái (hệ Mộc) và Xích Diễm Ma Tôn (hệ Hỏa).
 • Boss Hoàng Kim nay xoay vòng đủ 5 hệ, mỗi ngày một boss: mỗi môn phái đều có ngày khắc chế boss.
 • Màn Boss Hoàng Kim hiện lịch 5 ngày tới và hệ đánh mạnh mỗi ngày.
-• Hoàn sao (trong nút Chuyển sao): tháo hết sao của một món, nhận lại 70% Hung Thú Tinh Phách và 50% Tinh Thạch.
+• Hoàn sao (nút Chuyển sao): tháo sao, nhận lại 70% Tinh Phách và 50% Tinh Thạch.
 • Trận đánh mượt hơn khi di chuyển; Chế độ máy yếu nhẹ hơn.
+• Bộ đồ: đổi bộ thì ngọc tự chuyển sang ô trống của món mới.
 
 ## What's new (1.28.0, en-US)
 1.28.0
 • Golden Boss: 2 new bosses, Green Vine Elder Fiend (Wood) and Crimson Flame Demon Lord (Fire).
-• Golden Bosses now rotate through all 5 elements, one a day: every sect gets a day with the advantage.
+• Golden Bosses rotate through all 5 elements: every sect gets its day.
 • The Golden Boss screen shows the next 5 days and which element hits hard.
-• Refund stars (in the Move stars button): take every star off a piece, get back 70% of its Beast Souls and 50% of its Star Stones.
+• Refund stars (Move stars button): get back 70% Beast Souls, 50% Star Stones.
 • Smoother battles while moving; lighter Low-end mode.
+• Gear Sets: gems move to the new pieces' empty sockets.
 
 ## 更新內容（1.28.0，zh-TW）
 1.28.0
@@ -79,6 +81,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 黃金首領畫面顯示未來 5 天的首領與傷害較高的屬性。
 • 退星（在轉移星級按鈕內）：移除裝備全部星級，返還 70% 凶獸精魄與 50% 星石。
 • 移動時戰鬥更流暢；低配模式更輕量。
+• 裝備組：換套時寶石自動移到新裝備的空孔。
 
 ## 업데이트 내용 (1.28.0, ko-KR)
 1.28.0
@@ -87,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 황금 보스 화면에 앞으로 5일 일정과 강한 계열 표시.
 • 별 환원(별 이전 버튼 안): 장비의 별을 모두 제거하고 흉수정백 70%, 성석 50% 반환.
 • 이동 중 전투가 더 부드러워지고 저사양 모드가 더 가벼워졌습니다.
+• 장비 세트: 교체 시 보석이 새 장비 빈 소켓으로 이동.
 
 ## Có gì mới (bản 1.27.0, ≤ 500 ký tự)
 1.27.0

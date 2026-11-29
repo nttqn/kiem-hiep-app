@@ -3709,5 +3709,7 @@
  "Tháo hết sao, nhận lại một phần:": "移除全部星級，返還部分材料：",
  "Tháo hết {star} sao của {itName} (món về ★0). Nhận lại {p0}% Hung Thú Tinh Phách và {p1}% Tinh Thạch đã dùng; lượng không hoàn. Lỗ khảm đã đục vẫn giữ.": "移除{itName}的全部 {star} 星（回到 ★0）。返還已用凶獸精魄的 {p0}% 與星石的 {p1}%；銀兩不返還。已鑿的孔保留。",
  "Đã hoàn sao: +{souls} Tinh Phách, +{stones} Tinh Thạch.": "已退星：+{souls} 凶獸精魄，+{stones} 星石。",
- "Chuyển sao · Hoàn sao": "轉移星級 · 退星"
+ "Chuyển sao · Hoàn sao": "轉移星級 · 退星",
+ "chuyển {p0} viên ngọc sang": "已轉移 {p0} 顆寶石",
+ "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "寶石隨身：換套裝時，新裝備的空孔會放入剛卸下裝備的寶石"
 }

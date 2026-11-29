@@ -45,8 +45,29 @@ class GearSet {
 
 /// What putting a set on did.
 class GearSetResult {
-  int changed = 0, missing = 0, tooHigh = 0;
+  int changed = 0, missing = 0, tooHigh = 0, gemsMoved = 0;
   bool points = false;
+}
+
+/// Ngọc theo người (1.28.0): fills [to]'s empty sockets with [from]'s
+/// gems, best tier first, and returns how many moved. Sockets already
+/// holding a gem keep it, so a set with gems of its own is left alone, and
+/// putting the old set back carries them home again. Taking a gem out is
+/// free anyway (it goes to the gem bag), so this only saves the clicks.
+int carryGems(Item from, Item to) {
+  final pool = [
+    for (var k = 0; k < from.gems.length; k++)
+      if (from.gems[k] != null) k,
+  ]..sort((a, b) => from.gems[b]!.tier.compareTo(from.gems[a]!.tier));
+  var n = 0;
+  for (var j = 0; j < to.gems.length && pool.isNotEmpty; j++) {
+    if (to.gems[j] != null) continue;
+    final k = pool.removeAt(0);
+    to.gems[j] = from.gems[k];
+    from.gems[k] = null;
+    n++;
+  }
+  return n;
 }
 
 extension GearSets on HeroData {
@@ -115,7 +136,9 @@ extension GearSets on HeroData {
       } else if (it.level > level) {
         r.tooHigh++;
       } else if (!identical(equip[e.key], it)) {
+        final old = equip[e.key];
         equipItem(it);
+        if (gearSetGems && old != null) r.gemsMoved += carryGems(old, it);
         r.changed++;
       }
     }

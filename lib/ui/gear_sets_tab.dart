@@ -47,6 +47,7 @@ class _GearSetsTabState extends State<GearSetsTab> {
     final notes = [
       if (r.missing > 0) tr('{p0} món không còn trong túi', {'p0': r.missing}),
       if (r.tooHigh > 0) tr('{p0} món chưa đủ cấp', {'p0': r.tooHigh}),
+      if (r.gemsMoved > 0) tr('chuyển {p0} viên ngọc sang', {'p0': r.gemsMoved}),
     ];
     _toast(tr('Đã mặc Bộ {p0}. Lực chiến {p1}.', {'p0': i + 1, 'p1': fmt(h.power)}) +
         (h.power != before ? ' (${h.power > before ? '+' : ''}${fmt(h.power - before)})' : '') +
@@ -80,7 +81,37 @@ class _GearSetsTabState extends State<GearSetsTab> {
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        // Ngọc theo người (1.28.0).
+        InkWell(
+          key: const ValueKey('gearSetGems'),
+          onTap: () {
+            setState(() => h.gearSetGems = !h.gearSetGems);
+            SaveService.instance.save();
+          },
+          child: Row(
+            children: [
+              SizedBox(
+                width: 28,
+                height: 26,
+                child: Checkbox(
+                  value: h.gearSetGems,
+                  activeColor: gold,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  onChanged: (v) {
+                    setState(() => h.gearSetGems = v ?? true);
+                    SaveService.instance.save();
+                  },
+                ),
+              ),
+              Expanded(
+                child: Text(tr('Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo'),
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: small.copyWith(fontSize: 11)),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
         Expanded(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -297,6 +297,10 @@ class HeroData {
   /// Bộ trang bị (1.27.0): the last [Item.uid] given, and the saved sets.
   int itemUid = 0;
   final List<GearSet?> gearSets = List.filled(gearSetCount, null);
+
+  /// Ngọc theo người (1.28.0, asked for by a top player): putting on a set
+  /// fills the incoming pieces' empty sockets from the pieces taken off.
+  bool gearSetGems = true;
   int get gold => _gold;
   set gold(int v) {
     final d = v - _gold;
@@ -3648,6 +3652,7 @@ class HeroData {
         if (dummyBest > 0) 'dmy': dummyBest,
         if (itemUid > 0) 'iuid': itemUid,
         if (gearSets.any((s) => s != null)) 'gsets': [for (final s in gearSets) s?.toJson()],
+        if (!gearSetGems) 'gsg': 0,
         'spent': spent,
         'free': freePoints,
         'sp': skillPoints,
@@ -3794,6 +3799,7 @@ class HeroData {
     if (dmy is num && dmy > 0) h.dummyBest = dmy.toInt();
     final iuid = m['iuid'];
     if (iuid is num && iuid > 0) h.itemUid = iuid.toInt();
+    if (m['gsg'] == 0) h.gearSetGems = false;
     final gsets = m['gsets'];
     if (gsets is List) {
       for (var i = 0; i < gsets.length && i < gearSetCount; i++) {
