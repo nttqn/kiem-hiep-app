@@ -56,6 +56,26 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.28.1, ≤ 500 ký tự)
+1.28.1
+• Hoàn Tiên phẩm: tháo Tiên phẩm của món không dùng nữa, nhận lại 70% Tiên Ngọc. Nằm trong bảng Chuyển sao (nút ⇄), cạnh Hoàn sao.
+• Ai đã nâng Tiên phẩm cho 2 bộ đồ giờ có thể lấy lại phần lớn Tiên Ngọc ở bộ không mặc.
+
+## What's new (1.28.1, en-US)
+1.28.1
+• Refund grade: take the Immortal grade off a piece you no longer use and get 70% of its Immortal Jade back. It is in the Move stars panel (⇄ button), next to Refund stars.
+• Forged Immortal grades on two gear sets? You can now win back most of the Jade on the set you don't wear.
+
+## 更新內容（1.28.1，zh-TW）
+1.28.1
+• 退仙品：移除不再使用裝備的仙品，返還 70% 仙玉。位於轉移星級面板（⇄ 按鈕），退星旁邊。
+• 為兩套裝備都提升過仙品的玩家，現在可以取回未穿戴那套的大部分仙玉。
+
+## 업데이트 내용 (1.28.1, ko-KR)
+1.28.1
+• 선품 환원: 쓰지 않는 장비의 선품을 제거하고 선옥 70% 반환. 별 이전 창(⇄ 버튼)의 별 환원 옆에 있습니다.
+• 장비 두 세트 모두 선품을 올렸다면, 착용하지 않는 세트의 선옥 대부분을 되찾을 수 있습니다.
+
 ## Có gì mới (bản 1.28.0, ≤ 500 ký tự)
 1.28.0
 • Boss Hoàng Kim thêm 2 boss mới: Thanh Đằng Lão Quái (hệ Mộc) và Xích Diễm Ma Tôn (hệ Hỏa).

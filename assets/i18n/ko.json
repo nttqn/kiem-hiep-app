@@ -3713,5 +3713,10 @@
  "chuyển {p0} viên ngọc sang": "보석 {p0}개 이동",
  "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "보석 따라가기: 세트 교체 시 새 장비의 빈 소켓에 벗은 장비의 보석을 옮김",
  "Đổi cả cường hóa và Tiên phẩm": "강화와 선품도 함께 교환",
- "Tiên phẩm {p0} thành {p1}": "선품 {p0} → {p1}"
+ "Tiên phẩm {p0} thành {p1}": "선품 {p0} → {p1}",
+ "Hoàn Tiên phẩm": "선품 환원",
+ "Về Tiên 0, nhận lại một phần:": "선품 0으로, 일부 반환:",
+ "Hoàn phẩm": "선품 환원",
+ "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "{itName}의 선품 {tien}을(를) 제거합니다(선품 0으로). 사용한 선옥의 {p0}%를 돌려받으며, 은량은 반환되지 않습니다.",
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "선품 환원 완료: 선옥 +{jade}."
 }

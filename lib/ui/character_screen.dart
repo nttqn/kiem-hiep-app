@@ -13,6 +13,7 @@ import '../core/items.dart';
 import '../core/manuals.dart';
 import '../core/sects.dart';
 import '../core/star_up.dart';
+import '../core/tien_khi.dart';
 import '../services/analytics.dart';
 import '../services/save.dart';
 import 'bag_screen.dart';
@@ -811,6 +812,7 @@ class _ItemDialogState extends State<ItemDialog> {
                   Text(tr('Không có món cùng loại phù hợp trong túi.'), style: small.copyWith(color: creamDim)),
                 for (final o in targets) _moveRow(ctx, it, o, withPlus),
                 if (it.star > 0) _refundRow(ctx, it),
+                if (it.tien > 0) _tienRefundRow(ctx, it),
               ],
             ),
             actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Thôi')))],
@@ -819,6 +821,7 @@ class _ItemDialogState extends State<ItemDialog> {
       ),
     );
     if (picked == 'refund') return _refundStars(it);
+    if (picked == 'tienRefund') return _refundTien(it);
     if (picked is! (Item, bool)) return;
     final (o, plus) = picked;
     final from = it.star, to = o.star;
@@ -918,6 +921,81 @@ class _ItemDialogState extends State<ItemDialog> {
     setState(() {
       _msg = tr('Đã hoàn sao: +{souls} Tinh Phách, +{stones} Tinh Thạch.', {'souls': souls, 'stones': stones});
       _msgColor = const Color(0xFFFFD34A);
+    });
+  }
+
+  /// Hoàn Tiên phẩm (1.28.1), under Hoàn sao in the same dialog.
+  Widget _tienRefundRow(BuildContext ctx, Item it) => Container(
+        margin: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.fromLTRB(8, 4, 6, 4),
+        decoration: BoxDecoration(
+          color: lacquerDeep,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: const Color(0xFF5AA08C)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tr('Hoàn Tiên phẩm'), style: bold.copyWith(fontSize: 13, color: const Color(0xFF8CE0C8))),
+                  Text(tr('Về Tiên 0, nhận lại một phần:'), style: small.copyWith(fontSize: 11)),
+                  MatCount(Mat.jade, '+${tienRefundJade(it)}', style: small.copyWith(fontSize: 11), size: 16),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            SizedBox(
+              width: 96,
+              child: LButton(
+                key: const ValueKey('tienRefund'),
+                label: tr('Hoàn phẩm'),
+                small: true,
+                color: const Color(0xFF2E6B5A),
+                onTap: () => Navigator.pop(ctx, 'tienRefund'),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  /// Hoàn Tiên phẩm (1.28.1): every phẩm off [it], part of the Tiên Ngọc
+  /// back, after a confirm.
+  Future<void> _refundTien(Item it) async {
+    final jade = tienRefundJade(it), tien = it.tien;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        backgroundColor: lacquer,
+        title: Text(tr('Hoàn Tiên phẩm'), style: titleStyle(18)),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+                tr('Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.',
+                    {'tien': tien, 'itName': tr(it.name), 'p0': (tienRefundPct * 100).round()}),
+                style: small.copyWith(fontSize: 12)),
+            const SizedBox(height: 6),
+            MatCount(Mat.jade, '+$jade', style: bold.copyWith(fontSize: 13), size: 18),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Thôi'))),
+          TextButton(
+              key: const ValueKey('tienRefundOk'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(tr('Hoàn phẩm'), style: const TextStyle(color: Color(0xFFFF8A7A)))),
+        ],
+      ),
+    );
+    if (ok != true || !h.refundTien(it)) return;
+    Analytics.instance.log('tien_refund', {'tien': tien, 'slot': it.slot.name, 'jade': jade});
+    SaveService.instance.save();
+    setState(() {
+      _msg = tr('Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.', {'jade': jade});
+      _msgColor = const Color(0xFF8CE0C8);
     });
   }
 
@@ -1031,7 +1109,7 @@ class _ItemDialogState extends State<ItemDialog> {
           // Chuyển sao: swap stars with another +max piece of this slot;
           // the same dialog holds Hoàn sao (1.28.0), so a starred piece
           // always has the button.
-          if (it.star > 0 || h.starMoveTargets(it).isNotEmpty || h.starMoveTargets(it, withPlus: true).isNotEmpty) ...[
+          if (it.star > 0 || it.tien > 0 || h.starMoveTargets(it).isNotEmpty || h.starMoveTargets(it, withPlus: true).isNotEmpty) ...[
             const SizedBox(width: 4),
             Tooltip(
               message: tr('Chuyển sao · Hoàn sao'),

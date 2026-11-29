@@ -3713,5 +3713,10 @@
  "chuyển {p0} viên ngọc sang": "已轉移 {p0} 顆寶石",
  "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "寶石隨身：換套裝時，新裝備的空孔會放入剛卸下裝備的寶石",
  "Đổi cả cường hóa và Tiên phẩm": "強化與仙品一併互換",
- "Tiên phẩm {p0} thành {p1}": "仙品 {p0} 變為 {p1}"
+ "Tiên phẩm {p0} thành {p1}": "仙品 {p0} 變為 {p1}",
+ "Hoàn Tiên phẩm": "退仙品",
+ "Về Tiên 0, nhận lại một phần:": "回到仙品 0，返還部分：",
+ "Hoàn phẩm": "退仙品",
+ "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "移除{itName}的仙品 {tien}（回到仙品 0）。返還已用仙玉的 {p0}%，銀兩不返還。",
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "已退仙品：+{jade} 仙玉。"
 }

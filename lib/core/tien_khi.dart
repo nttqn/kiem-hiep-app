@@ -48,6 +48,15 @@ int tienJadeSunk(Iterable<Item> items) {
   return n;
 }
 
+/// Hoàn Tiên phẩm (1.28.1): a player had forged Tiên phẩm into two whole
+/// sets before Chuyển sao could carry it, and only one set is worn; the
+/// other's Tiên Ngọc lay idle. Taking a piece's phẩm off gives back
+/// [tienRefundPct] of the Tiên Ngọc, no gold, so forging and refunding
+/// never makes anything.
+const double tienRefundPct = 0.7;
+
+int tienRefundJade(Item it) => (tienJadeSunk([it]) * tienRefundPct).floor();
+
 extension TienKhi on HeroData {
   /// Once (1.13.3): Ngộ Đạo reached before Tiên Ngọc existed (1.13.0) paid
   /// none. What the hero has had (in hand plus forged into its gear) is
@@ -63,6 +72,16 @@ extension TienKhi on HeroData {
     tienJade += owed;
     notices.add(Notice(tr('Bù {owed} Tiên Ngọc cho các tầng Ngộ Đạo đã đạt trước bản Tiên khí', {'owed': owed}), color: 0xFF8CE0C8, big: true));
     return owed;
+  }
+
+  /// Hoàn Tiên phẩm (1.28.1): takes every phẩm off [it] and pays back
+  /// [tienRefundJade] of it; false if it had none.
+  bool refundTien(Item it) {
+    if (it.tien <= 0) return false;
+    tienJade += tienRefundJade(it);
+    it.tien = 0;
+    recompute();
+    return true;
   }
 
   /// Forges [it] one phẩm up; false (nothing spent) when [tienBlock]ed.

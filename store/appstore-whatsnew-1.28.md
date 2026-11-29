@@ -1,6 +1,6 @@
-# App Store – "Có gì mới" cho iOS 1.28.0 (lên từ 1.25)
+# App Store – "Có gì mới" cho iOS 1.28.1 (lên từ 1.25)
 
-Gộp 1.26, 1.27 và 1.28. Giới hạn App Store 4000 ký tự. Không nhắc Android.
+Gộp 1.26, 1.27, 1.28 và 1.28.1. Giới hạn App Store 4000 ký tự. Không nhắc Android.
 
 ## Tiếng Việt (vi)
 
@@ -8,6 +8,7 @@ Gộp 1.26, 1.27 và 1.28. Giới hạn App Store 4000 ký tự. Không nhắc A
 • Bộ đồ: lưu 3 bộ trang bị kèm điểm tiềm năng, đổi bộ một chạm; ngọc tự chuyển sang ô trống của món mới.
 • Chuyển sao: đổi sao giữa hai món cùng loại, Hung Thú Tinh Phách giữ nguyên; có thể đổi cả cường hóa và Tiên phẩm.
 • Hoàn sao: tháo sao của món không dùng nữa, nhận lại 70% Tinh Phách và 50% Tinh Thạch.
+• Hoàn Tiên phẩm: tháo Tiên phẩm của món không dùng nữa, nhận lại 70% Tiên Ngọc.
 • Mộc nhân luyện công (Thử thách): đánh thử 30 giây, xem sát thương mỗi giây theo từng nguồn.
 • Song Bội Đan cộng thêm với sự kiện nhân kinh nghiệm: cuối tuần x2 + đan = x3.
 • Hộp Tinh Phách trong Ưu đãi: 5 Tinh Phách, tối đa 2 hộp mỗi tuần.
@@ -22,6 +23,7 @@ Gộp 1.26, 1.27 và 1.28. Giới hạn App Store 4000 ký tự. Không nhắc A
 • Gear Sets: save 3 builds with their potential points and switch in one tap; gems move to the new pieces' empty sockets.
 • Move stars: swap stars between two pieces of a slot, Beast Souls kept; enhancement and Immortal grade can move too.
 • Refund stars: take the stars off a piece you no longer use and get back 70% of its Beast Souls and 50% of its Star Stones.
+• Refund grade: take the Immortal grade off a piece you no longer use and get back 70% of its Immortal Jade.
 • Training Dummy (Challenges): hit it for 30 s and see your damage per second by source.
 • Double Pill now adds to EXP events: weekend x2 + pill = x3.
 • Beast Soul Box in Offers: 5 Beast Souls, up to 2 boxes a week.
@@ -36,6 +38,7 @@ Gộp 1.26, 1.27 và 1.28. Giới hạn App Store 4000 ký tự. Không nhắc A
 • 裝備組：儲存 3 組裝備與潛能點，一鍵切換；換套時寶石自動移到新裝備的空孔。
 • 轉移星級：同部位兩件裝備互換星級，凶獸精魄完整保留；可一併互換強化與仙品。
 • 退星：移除不再使用裝備的星級，返還 70% 凶獸精魄與 50% 星石。
+• 退仙品：移除不再使用裝備的仙品，返還 70% 仙玉。
 • 練功木人（挑戰）：攻擊 30 秒，查看各來源每秒傷害。
 • 雙倍丹可與經驗活動疊加：週末 x2 + 丹藥 = x3。
 • 優惠新增凶獸精魄寶盒：5 凶獸精魄，每週最多 2 盒。
@@ -50,6 +53,7 @@ Gộp 1.26, 1.27 và 1.28. Giới hạn App Store 4000 ký tự. Không nhắc A
 • 장비 세트: 장비와 잠재 포인트를 3세트까지 저장, 한 번에 교체. 교체 시 보석이 새 장비의 빈 소켓으로 이동.
 • 별 이전: 같은 부위 장비 두 개의 별 교환, 흉수정백 유지. 강화와 선품도 함께 교환 가능.
 • 별 환원: 쓰지 않는 장비의 별을 제거하고 흉수정백 70%, 성석 50% 반환.
+• 선품 환원: 쓰지 않는 장비의 선품을 제거하고 선옥 70% 반환.
 • 수련 목인(도전): 30초 공격 후 출처별 초당 피해 확인.
 • 쌍배단이 경험치 이벤트와 합산: 주말 2배 + 단약 = 3배.
 • 혜택에 흉수정백 상자 추가: 흉수정백 5개, 주 2개까지.

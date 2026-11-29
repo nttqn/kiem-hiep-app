@@ -3713,5 +3713,10 @@
  "chuyển {p0} viên ngọc sang": "{p0} gems moved over",
  "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "Gems follow you: switching sets fills the new pieces' empty sockets with gems from the pieces taken off",
  "Đổi cả cường hóa và Tiên phẩm": "Swap enhancement and Immortal grade too",
- "Tiên phẩm {p0} thành {p1}": "Immortal grade {p0} becomes {p1}"
+ "Tiên phẩm {p0} thành {p1}": "Immortal grade {p0} becomes {p1}",
+ "Hoàn Tiên phẩm": "Refund grade",
+ "Về Tiên 0, nhận lại một phần:": "Back to grade 0, get part back:",
+ "Hoàn phẩm": "Refund",
+ "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "Remove Immortal grade {tien} from {itName} (back to grade 0). Get back {p0}% of the Immortal Jade used; gold is not refunded.",
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "Grade refunded: +{jade} Immortal Jade."
 }
