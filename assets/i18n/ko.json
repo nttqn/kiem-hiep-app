@@ -3711,5 +3711,7 @@
  "Đã hoàn sao: +{souls} Tinh Phách, +{stones} Tinh Thạch.": "별 환원 완료: 흉수정백 +{souls}, 성석 +{stones}.",
  "Chuyển sao · Hoàn sao": "별 이전 · 별 환원",
  "chuyển {p0} viên ngọc sang": "보석 {p0}개 이동",
- "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "보석 따라가기: 세트 교체 시 새 장비의 빈 소켓에 벗은 장비의 보석을 옮김"
+ "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "보석 따라가기: 세트 교체 시 새 장비의 빈 소켓에 벗은 장비의 보석을 옮김",
+ "Đổi cả cường hóa và Tiên phẩm": "강화와 선품도 함께 교환",
+ "Tiên phẩm {p0} thành {p1}": "선품 {p0} → {p1}"
 }

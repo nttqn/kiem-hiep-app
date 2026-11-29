@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'hero.dart';
 import 'items.dart';
 import 'sects.dart';
+import 'tien_khi.dart';
 
 /// Thăng Tinh (1.8.0): a +[maxPlus] item rises ★1 to ★[maxStar]. Each star
 /// adds [starBasePct] to its base stats (items.dart) and a line of its
@@ -120,24 +121,38 @@ int plusMoveGold(Item a, Item b) {
   return (g * plusMoveFeePct).round();
 }
 
+/// Tiên phẩm goes along with Đổi cả cường hóa (1.28.0, asked for by the top
+/// spender: Tiên Ngọc is slow to come by). No Tiên Ngọc is lost or asked;
+/// the fee is [tienMoveFeePct] of the gold the phẩm in between cost.
+const double tienMoveFeePct = 0.3;
+
+int tienMoveGold(Item a, Item b) {
+  var g = 0;
+  for (var n = math.min(a.tien, b.tien) + 1; n <= math.max(a.tien, b.tien); n++) {
+    g += tienGoldCost(n);
+  }
+  return (g * tienMoveFeePct).round();
+}
+
 enum StarMoveBlock { same, slot, notMax, noStars, stones, gold }
 
 extension StarMove on HeroData {
   /// Pieces [it]'s stars could swap with: same slot and other stars; +max
-  /// unless [withPlus] swaps the + too (then a different + will do).
+  /// unless [withPlus] swaps the + and Tiên phẩm too (then a different +
+  /// or phẩm will do).
   List<Item> starMoveTargets(Item it, {bool withPlus = false}) => [
         if (equip[it.slot] case final w? when !identical(w, it)) w,
         ...bag.where((b) => !identical(b, it) && b.slot == it.slot),
-      ].where((o) => withPlus ? (o.star != it.star || o.plus != it.plus) : (o.plus >= maxPlus && o.star != it.star)).toList();
+      ].where((o) => withPlus ? (o.star != it.star || o.plus != it.plus || o.tien != it.tien) : (o.plus >= maxPlus && o.star != it.star)).toList();
 
   int starMoveGoldTotal(Item a, Item b, {bool withPlus = false}) =>
-      starMoveGold(a, b) + (withPlus ? plusMoveGold(a, b) : 0);
+      starMoveGold(a, b) + (withPlus ? plusMoveGold(a, b) + tienMoveGold(a, b) : 0);
 
   StarMoveBlock? starMoveBlock(Item a, Item b, {bool withPlus = false}) {
     if (identical(a, b)) return StarMoveBlock.same;
     if (a.slot != b.slot) return StarMoveBlock.slot;
     if (!withPlus && (a.plus < maxPlus || b.plus < maxPlus)) return StarMoveBlock.notMax;
-    if (a.star == b.star && (!withPlus || a.plus == b.plus)) return StarMoveBlock.noStars;
+    if (a.star == b.star && (!withPlus || (a.plus == b.plus && a.tien == b.tien))) return StarMoveBlock.noStars;
     if (starStones < starMoveStones(a, b)) return StarMoveBlock.stones;
     if (gold < starMoveGoldTotal(a, b, withPlus: withPlus)) return StarMoveBlock.gold;
     return null;
@@ -154,6 +169,9 @@ extension StarMove on HeroData {
       final p = a.plus;
       a.plus = b.plus;
       b.plus = p;
+      final t = a.tien;
+      a.tien = b.tien;
+      b.tien = t;
     }
     recompute();
     return true;

@@ -3711,5 +3711,7 @@
  "Đã hoàn sao: +{souls} Tinh Phách, +{stones} Tinh Thạch.": "Stars refunded: +{souls} Beast Souls, +{stones} Star Stones.",
  "Chuyển sao · Hoàn sao": "Move stars · Refund ★",
  "chuyển {p0} viên ngọc sang": "{p0} gems moved over",
- "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "Gems follow you: switching sets fills the new pieces' empty sockets with gems from the pieces taken off"
+ "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "Gems follow you: switching sets fills the new pieces' empty sockets with gems from the pieces taken off",
+ "Đổi cả cường hóa và Tiên phẩm": "Swap enhancement and Immortal grade too",
+ "Tiên phẩm {p0} thành {p1}": "Immortal grade {p0} becomes {p1}"
 }

@@ -3711,5 +3711,7 @@
  "Đã hoàn sao: +{souls} Tinh Phách, +{stones} Tinh Thạch.": "已退星：+{souls} 凶獸精魄，+{stones} 星石。",
  "Chuyển sao · Hoàn sao": "轉移星級 · 退星",
  "chuyển {p0} viên ngọc sang": "已轉移 {p0} 顆寶石",
- "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "寶石隨身：換套裝時，新裝備的空孔會放入剛卸下裝備的寶石"
+ "Ngọc theo người: khi đổi bộ, ô khảm trống của món mới nhận ngọc từ món vừa tháo": "寶石隨身：換套裝時，新裝備的空孔會放入剛卸下裝備的寶石",
+ "Đổi cả cường hóa và Tiên phẩm": "強化與仙品一併互換",
+ "Tiên phẩm {p0} thành {p1}": "仙品 {p0} 變為 {p1}"
 }

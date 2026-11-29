@@ -803,7 +803,7 @@ class _ItemDialogState extends State<ItemDialog> {
                   contentPadding: EdgeInsets.zero,
                   controlAffinity: ListTileControlAffinity.leading,
                   activeColor: gold,
-                  title: Text(tr('Đổi cả cường hóa'), style: bold.copyWith(fontSize: 13)),
+                  title: Text(tr('Đổi cả cường hóa và Tiên phẩm'), style: bold.copyWith(fontSize: 13)),
                   subtitle: Text(tr('Món kia không cần +{maxPlus}; thêm phí lượng.', {'maxPlus': maxPlus}), style: small.copyWith(fontSize: 11)),
                   onChanged: (v) => setD(() => withPlus = v ?? false),
                 ),
@@ -945,6 +945,9 @@ class _ItemDialogState extends State<ItemDialog> {
                         ? tr('{where} · Cấp {level} · +{p0} ★{p1} thành +{p2} ★{p3}', {'where': where, 'level': o.level, 'p0': o.plus, 'p1': o.star, 'p2': it.plus, 'p3': it.star})
                         : tr('{where} · Cấp {level} · ★{p0} thành ★{p1}', {'where': where, 'level': o.level, 'p0': o.star, 'p1': it.star}),
                     style: small.copyWith(fontSize: 11)),
+                if (withPlus && (o.tien > 0 || it.tien > 0))
+                  Text(tr('Tiên phẩm {p0} thành {p1}', {'p0': o.tien, 'p1': it.tien}),
+                      style: small.copyWith(fontSize: 11, color: const Color(0xFF8CE0C8))),
                 Wrap(
                   spacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
