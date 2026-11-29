@@ -326,11 +326,11 @@
  "Thái Cực Kiếm Khí": "태극검기",
  "Kiếm khí hình bán nguyệt xuyên qua hàng quái.": "반달 모양의 검기가 몬스터 무리를 관통한다.",
  "Thổ Linh Hộ Thể": "토령호체",
- "Khiên đất hấp thụ sát thương.": "흙의 방패가 피해를 흡수한다.",
+ "Khiên đất hấp thụ sát thương. Khi khiên vỡ hoặc hết giờ sẽ nổ tung, gây sát thương bằng sức chứa của khiên lên quái xung quanh.": "흙의 방패가 피해를 흡수한다. 방패가 깨지거나 시간이 다하면 폭발하여 방패 용량만큼의 피해를 주변 몬스터에게 준다.",
  "Địa Chấn Quyết": "지진결",
- "Gai đá trồi lên thành hàng, làm choáng quái.": "바위 가시가 줄지어 솟아올라 몬스터를 기절시킨다.",
+ "Gai đá trồi lên thành hàng, làm choáng quái. Kẻ trúng bị Trấn Địa: chịu thêm 12% sát thương trong 4 giây, kể cả boss.": "바위 가시가 줄지어 솟아올라 몬스터를 기절시킨다. 맞은 적은 진지(鎭地) 상태가 되어 4초간 받는 피해가 12% 증가한다. 보스 포함.",
  "Đạo Pháp Tự Nhiên": "도법자연",
- "Nội tại: tăng sinh lực và hồi phục.": "패시브: 체력과 회복 증가.",
+ "Nội tại: tăng sinh lực và hồi phục. Thiên phú môn phái Hậu Thổ: mỗi 1% sinh lực cộng thêm cho 0,25% công lực.": "패시브: 체력과 회복 증가. 문파 천부 후토: 추가 체력 1%마다 공격력 0.25% 증가.",
  "Lưỡng Nghi Kiếm Trận": "양의검진",
  "Phi kiếm xoay quanh thân, liên tục chém quái lại gần.": "비검이 몸 주위를 돌며 다가오는 몬스터를 계속 벤다.",
  "Thái Cực Tâm Pháp": "태극심법",
@@ -3718,5 +3718,6 @@
  "Về Tiên 0, nhận lại một phần:": "선품 0으로, 일부 반환:",
  "Hoàn phẩm": "선품 환원",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "{itName}의 선품 {tien}을(를) 제거합니다(선품 0으로). 사용한 선옥의 {p0}%를 돌려받으며, 은량은 반환되지 않습니다.",
- "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "선품 환원 완료: 선옥 +{jade}."
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "선품 환원 완료: 선옥 +{jade}.",
+ "Khiên nổ!": "방패 폭발!"
 }

@@ -326,11 +326,11 @@
  "Thái Cực Kiếm Khí": "太極劍氣",
  "Kiếm khí hình bán nguyệt xuyên qua hàng quái.": "半月形劍氣貫穿怪群。",
  "Thổ Linh Hộ Thể": "土靈護體",
- "Khiên đất hấp thụ sát thương.": "土盾吸收傷害。",
+ "Khiên đất hấp thụ sát thương. Khi khiên vỡ hoặc hết giờ sẽ nổ tung, gây sát thương bằng sức chứa của khiên lên quái xung quanh.": "土盾吸收傷害。土盾破碎或時間結束時爆裂，對周圍怪物造成等同土盾容量的傷害。",
  "Địa Chấn Quyết": "地震訣",
- "Gai đá trồi lên thành hàng, làm choáng quái.": "石刺成排破土而出，擊暈怪物。",
+ "Gai đá trồi lên thành hàng, làm choáng quái. Kẻ trúng bị Trấn Địa: chịu thêm 12% sát thương trong 4 giây, kể cả boss.": "石刺成排破土而出，擊暈怪物。被擊中者陷入鎮地：4 秒內所受傷害增加 12%，首領亦然。",
  "Đạo Pháp Tự Nhiên": "道法自然",
- "Nội tại: tăng sinh lực và hồi phục.": "被動：提升氣血與回復。",
+ "Nội tại: tăng sinh lực và hồi phục. Thiên phú môn phái Hậu Thổ: mỗi 1% sinh lực cộng thêm cho 0,25% công lực.": "被動：提升氣血與回復。門派天賦厚土：每 1% 額外氣血另加 0.25% 攻擊。",
  "Lưỡng Nghi Kiếm Trận": "兩儀劍陣",
  "Phi kiếm xoay quanh thân, liên tục chém quái lại gần.": "飛劍環繞周身，持續斬擊靠近的怪物。",
  "Thái Cực Tâm Pháp": "太極心法",
@@ -3718,5 +3718,6 @@
  "Về Tiên 0, nhận lại một phần:": "回到仙品 0，返還部分：",
  "Hoàn phẩm": "退仙品",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "移除{itName}的仙品 {tien}（回到仙品 0）。返還已用仙玉的 {p0}%，銀兩不返還。",
- "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "已退仙品：+{jade} 仙玉。"
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "已退仙品：+{jade} 仙玉。",
+ "Khiên nổ!": "土盾爆裂！"
 }

@@ -326,11 +326,11 @@
  "Thái Cực Kiếm Khí": "Taiji Sword Qi",
  "Kiếm khí hình bán nguyệt xuyên qua hàng quái.": "A crescent of sword qi that cuts through a line of monsters.",
  "Thổ Linh Hộ Thể": "Earth Spirit Guard",
- "Khiên đất hấp thụ sát thương.": "An earth shield absorbs damage.",
+ "Khiên đất hấp thụ sát thương. Khi khiên vỡ hoặc hết giờ sẽ nổ tung, gây sát thương bằng sức chứa của khiên lên quái xung quanh.": "An earth shield absorbs damage. When it breaks or runs out it bursts, dealing damage equal to its full size to nearby monsters.",
  "Địa Chấn Quyết": "Earthquake Art",
- "Gai đá trồi lên thành hàng, làm choáng quái.": "A line of stone spikes erupts, stunning monsters.",
+ "Gai đá trồi lên thành hàng, làm choáng quái. Kẻ trúng bị Trấn Địa: chịu thêm 12% sát thương trong 4 giây, kể cả boss.": "A line of stone spikes erupts, stunning monsters. Those hit are Earthbound: they take 12% more damage for 4 seconds, bosses included.",
  "Đạo Pháp Tự Nhiên": "Natural Way",
- "Nội tại: tăng sinh lực và hồi phục.": "Passive: more HP and regeneration.",
+ "Nội tại: tăng sinh lực và hồi phục. Thiên phú môn phái Hậu Thổ: mỗi 1% sinh lực cộng thêm cho 0,25% công lực.": "Passive: more HP and regeneration. Sect talent, Deep Earth: every 1% bonus HP also gives 0.25% attack.",
  "Lưỡng Nghi Kiếm Trận": "Twin Forces Sword Array",
  "Phi kiếm xoay quanh thân, liên tục chém quái lại gần.": "Flying swords circle you, slashing monsters that come close.",
  "Thái Cực Tâm Pháp": "Taiji Heart Method",
@@ -3718,5 +3718,6 @@
  "Về Tiên 0, nhận lại một phần:": "Back to grade 0, get part back:",
  "Hoàn phẩm": "Refund",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "Remove Immortal grade {tien} from {itName} (back to grade 0). Get back {p0}% of the Immortal Jade used; gold is not refunded.",
- "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "Grade refunded: +{jade} Immortal Jade."
+ "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "Grade refunded: +{jade} Immortal Jade.",
+ "Khiên nổ!": "Shield burst!"
 }

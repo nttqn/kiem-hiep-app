@@ -742,7 +742,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'tho2',
         name: 'Thổ Linh Hộ Thể',
-        desc: 'Khiên đất hấp thụ sát thương.',
+        desc: 'Khiên đất hấp thụ sát thương. Khi khiên vỡ hoặc hết giờ sẽ nổ tung, gây sát thương bằng sức chứa của khiên lên quái xung quanh.',
         kind: SkillKind.shield,
         unlock: 5,
         cooldown: 20,
@@ -755,7 +755,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'tho3',
         name: 'Địa Chấn Quyết',
-        desc: 'Gai đá trồi lên thành hàng, làm choáng quái.',
+        desc: 'Gai đá trồi lên thành hàng, làm choáng quái. Kẻ trúng bị Trấn Địa: chịu thêm 12% sát thương trong 4 giây, kể cả boss.',
         kind: SkillKind.line,
         unlock: 10,
         cooldown: 8,
@@ -772,7 +772,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'tho4',
         name: 'Đạo Pháp Tự Nhiên',
-        desc: 'Nội tại: tăng sinh lực và hồi phục.',
+        desc: 'Nội tại: tăng sinh lực và hồi phục. Thiên phú môn phái Hậu Thổ: mỗi 1% sinh lực cộng thêm cho 0,25% công lực.',
         kind: SkillKind.passive,
         unlock: 15,
         passive: {Bonus.hpPct: 0.035, Bonus.regen: 0.002},
@@ -821,3 +821,22 @@ const sects = <SectDef>[
 ];
 
 SectDef sectOf(Hanh h) => sects[h.index];
+
+// Huyền Thổ Quán's sect talents (after 1.28.1). The five-sect simulation
+// (test/sect_compare_sim_test.dart) had Thổ last on boss damage, farm speed
+// and lực chiến at every level: its gems, rank and passives all give HP,
+// and HP never turned into damage.
+
+/// Hậu Thổ: each 1% sinh lực bonus also gives this much công lực.
+const double hauThoAtk = 0.25;
+
+/// Khiên nổ: when Thổ Linh Hộ Thể breaks or runs out it bursts around the
+/// hero for its full size (times this) as skill damage.
+const double khienNoMul = 1.0;
+const double khienNoRadius = 200;
+
+/// Trấn Địa: whatever Địa Chấn Quyết hits takes this much more damage from
+/// every source for [tranDiaTime] seconds (bosses too: they shrug off the
+/// stun, not this).
+const double tranDiaAmp = 0.12;
+const double tranDiaTime = 4;

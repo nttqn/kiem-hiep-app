@@ -1092,7 +1092,9 @@ class HeroData {
     st.overDodge = math.max(0, dodgeRaw - dodgeCap);
     st.overAspd = math.max(0, aspdRaw - aspdCap);
     st.maxHp *= 1 + overDodgeHp(st.overDodge);
-    st.atk = raw * (1 + b(Bonus.atkPct) + st.overAspd * overAspdToAtk);
+    // Huyền Thổ Quán's Hậu Thổ: its HP bonus counts toward attack too.
+    final hauTho = hanh == Hanh.tho ? b(Bonus.hpPct) * hauThoAtk : 0.0;
+    st.atk = raw * (1 + b(Bonus.atkPct) + st.overAspd * overAspdToAtk + hauTho);
     st.def = (2 + 1.5 * l + a[2] * 0.5 + g(Stat.def)) * (1 + b(Bonus.defPct));
     st.crit = math.min(critCap, critRaw);
     st.critDmg = 1.5 + critDmgSoftCap(g(Stat.critDmg) + b(Bonus.critDmg) + st.overCrit * overCritToCritDmg);

@@ -197,6 +197,9 @@ class Mob extends Actor {
   double rivalNext = 1.5;
   double guardUntil = 0, guardPct = 0;
 
+  /// Trấn Địa (Địa Chấn Quyết): takes [tranDiaAmp] more damage until then.
+  double tranUntil = 0;
+
   /// Bosses and elites: bigger loot, a name bar, a screen shake.
   bool get big => def.boss || elite;
 
@@ -270,9 +273,13 @@ class Zone {
     this.knock = 0,
     this.visualOnly = false,
     this.hanh,
+    this.tran = false,
   }) : life = delay + interval * math.max(0, ticks - 1) + (fx == 'buddhaPalm' || fx == 'fireLine' ? 0.8 : 0.4);
 
   final bool fromHero;
+
+  /// Leaves Trấn Địa on what it hits (the hero's own Địa Chấn Quyết).
+  final bool tran;
 
   /// Phase for khắc bonuses on the hero's side; null means the hero's.
   final Hanh? hanh;
@@ -401,6 +408,10 @@ class Player extends Actor {
   double potCd = 0;
   double guardUntil = 0, guardPct = 0;
   double shield = 0, shieldUntil = 0;
+
+  /// Khiên nổ: the size of the hero's own Thổ Linh Hộ Thể, which bursts
+  /// when it breaks or runs out (0 when none is armed).
+  double shieldBoom = 0;
   double hotPerSec = 0, hotUntil = 0;
   double auraUntil = 0, auraNext = 0, auraInterval = 0;
   SkillDef? aura;
@@ -2313,7 +2324,10 @@ class World {
         p.hp + st.hpRegen * (calm ? 4 : 1) * dt + _hot(dt) +
             (realmBuffs.contains(RealmBuff.vigor) ? p.maxHp * 0.02 * dt : 0));
     p.mp = math.min(st.maxMp, p.mp + st.mpRegen * (calm ? 2 : 1) * dt);
-    if (time > p.shieldUntil) p.shield = 0;
+    if (time > p.shieldUntil) {
+      p.shield = 0;
+      if (p.shieldBoom > 0) _khienNo();
+    }
 
     if (p.dashT > 0) {
       _stepDash(dt);
@@ -2688,6 +2702,7 @@ class World {
             status: s.status,
             statusPower: s.statusPower,
             statusTime: s.statusTime,
+            tran: s.id == 'tho3',
           ));
         }
       case SkillKind.dash:
@@ -2722,9 +2737,27 @@ class World {
       case SkillKind.shield:
         p.shield = pw * p.maxHp;
         p.shieldUntil = time + s.duration;
+        if (hero.hanh == Hanh.tho) p.shieldBoom = p.shield;
         fx.add(Fx(s.fx, p.x, p.y, life: s.duration, onHero: true));
       case SkillKind.passive:
         break;
+    }
+  }
+
+  /// Khiên nổ: Huyền Thổ Quán's shield bursts as it breaks or runs out.
+  void _khienNo() {
+    final p = player;
+    final size = p.shieldBoom;
+    p.shieldBoom = 0;
+    if (size <= 0 || !p.alive || finished) return;
+    fx.add(Fx('quake', p.x, p.y, life: 0.55, radius: khienNoRadius));
+    _shake(5);
+    _text(p.x, p.y - 74, tr('Khiên nổ!'), Hanh.tho.color, big: true);
+    final mult = size * khienNoMul / math.max(1, st.atk);
+    for (final m in List<Mob>.of(mobs)) {
+      if (m.alive && _d2(m.x, m.y, p.x, p.y) < _sq(khienNoRadius + m.radius)) {
+        _hitMob(m, mult, skill: true);
+      }
     }
   }
 
@@ -3106,6 +3139,7 @@ class World {
   void _damageMob(Mob m, double dmg, int color,
       {bool big = false, bool small = false}) {
     if (time < m.guardUntil) dmg *= 1 - m.guardPct;
+    if (time < m.tranUntil) dmg *= 1 + tranDiaAmp;
     if (m.rival != null && _tm(TmAffix.iron)) dmg *= 0.75;
     if (m.rival != null && _tm(TmAffix.thorns)) _thorns += dmg * 0.1;
     if (dmg > bestHit) bestHit = dmg;
@@ -3349,6 +3383,7 @@ class World {
       final take = math.min(p.shield, dmg);
       p.shield -= take;
       dmg -= take;
+      if (p.shield <= 0 && p.shieldBoom > 0) _khienNo();
     }
     p.lastHurt = time;
     if (dmg <= 0) return;
@@ -3817,6 +3852,7 @@ class World {
                 statusTime: z.statusTime,
                 knock: z.knock,
                 as: z.hanh);
+            if (z.tran && m.alive) m.tranUntil = time + tranDiaTime;
           }
         }
       } else {
