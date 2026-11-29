@@ -1312,7 +1312,7 @@
  "Thiên": "천",
  "{hanhLabel} Ngọc {p0}": "{hanhLabel} 보석 ({p0})",
  "Công lực {p0}": "공격력 {p0}",
- "Chí mạng {p0}": "치명타 {p0}",
+ "Chí mạng {p0}, ST chí mạng {p1}": "치명타 {p0}, 치명타 피해 {p1}",
  "Nội lực {p0}, uy lực kỹ năng {p1}": "내력 {p0}, 스킬 위력 {p1}",
  "ST chí mạng {p0}": "치명타 피해 {p0}",
  "Sinh lực {p0}": "체력 {p0}",

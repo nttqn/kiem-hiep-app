@@ -6,10 +6,11 @@ import 'package:kiem_hiep/core/gems.dart';
 import 'package:kiem_hiep/core/hanh.dart';
 import 'package:kiem_hiep/core/hero.dart';
 import 'package:kiem_hiep/core/items.dart';
+import 'package:kiem_hiep/core/sects.dart';
 import 'package:kiem_hiep/core/world.dart';
 
 /// Kim Cang Tự (La Hán Trận pull, Phản chấn) and Huyền Thổ Quán (Hậu Thổ,
-/// Khiên nổ, Trấn Địa), after 1.28.1.
+/// Khiên nổ, Trấn Địa), and the Mộc gem's crit damage, after 1.28.1.
 
 HeroData _hero(Hanh hanh, int level) {
   final h = HeroData(name: 'T', hanh: hanh);
@@ -123,5 +124,23 @@ void main() {
     _step(w, 0.6, noAttack: m);
     expect(m.tranUntil, greaterThan(w.time));
     expect(m.tranUntil, lessThanOrEqualTo(w.time + 4));
+  });
+
+  test('Ngọc Mộc: chí mạng and crit damage, which a capped hero still uses', () {
+    final e = gemEffect(const Gem(Hanh.moc, 6));
+    expect(e[Bonus.crit], closeTo(0.048, 1e-9));
+    expect(e[Bonus.critDmg], closeTo(0.18, 1e-9));
+    final h = _hero(Hanh.moc, 99);
+    final it = makeItem(slot: Slot.weapon, level: 99, rarity: Rarity.legend, sect: h.sect, rng: math.Random(2));
+    h.addItem(it);
+    h.autoEquip();
+    h.recompute();
+    final cd0 = h.stats.critDmg;
+    final worn = h.equip[Slot.weapon]!;
+    for (var i = 0; i < worn.gems.length; i++) {
+      worn.gems[i] = const Gem(Hanh.moc, 6);
+    }
+    h.recompute();
+    expect(h.stats.critDmg, greaterThan(cd0 + 0.18 * 1.5 * worn.gems.length - 1e-9));
   });
 }

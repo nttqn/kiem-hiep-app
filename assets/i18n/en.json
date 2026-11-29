@@ -1312,7 +1312,7 @@
  "Thiên": "Heavenly",
  "{hanhLabel} Ngọc {p0}": "{hanhLabel} Gem ({p0})",
  "Công lực {p0}": "Attack {p0}",
- "Chí mạng {p0}": "Crit {p0}",
+ "Chí mạng {p0}, ST chí mạng {p1}": "Crit {p0}, Crit DMG {p1}",
  "Nội lực {p0}, uy lực kỹ năng {p1}": "Qi {p0}, skill power {p1}",
  "ST chí mạng {p0}": "Crit DMG {p0}",
  "Sinh lực {p0}": "HP {p0}",

@@ -50,12 +50,20 @@ class Gem {
 /// Gems of the hero's own phase (bản mệnh) are half again as strong.
 const double banMenhBonus = 1.5;
 
+/// Crit damage a Mộc gem adds per tier unit, beside its chí mạng (after
+/// 1.28.1). Its chí mạng alone was spent once a hero reached the 60% cap
+/// (past it each 1% is only 0.5% crit damage): fully socketed at level 99
+/// a Bách Độc Môn hero dealt 2.0M on Boss Thế Giới against Kim's 7.3M,
+/// Hỏa's 6.7M and Thổ's 5.1M. With it 5.1M. Uy lực độc was tried first
+/// and did nothing: poison is about 6% of the sect's damage.
+const double mocGemCritDmg = 0.03;
+
 /// What one gem adds, before the bản mệnh multiplier.
 Map<Bonus, double> gemEffect(Gem g) {
   final t = gemPower(g.tier);
   return switch (g.hanh) {
     Hanh.kim => {Bonus.atkPct: 0.025 * t},
-    Hanh.moc => {Bonus.crit: 0.008 * t},
+    Hanh.moc => {Bonus.crit: 0.008 * t, Bonus.critDmg: mocGemCritDmg * t},
     Hanh.thuy => {Bonus.mpPct: 0.04 * t, Bonus.skillDmg: 0.01 * t},
     Hanh.hoa => {Bonus.critDmg: 0.05 * t},
     Hanh.tho => {Bonus.hpPct: 0.03 * t},
@@ -69,7 +77,7 @@ String gemEffectText(Gem g, {bool banMenh = false}) {
   final e = gemEffect(g);
   return switch (g.hanh) {
     Hanh.kim => tr('Công lực {p0}', {'p0': pct(e[Bonus.atkPct]!)}),
-    Hanh.moc => tr('Chí mạng {p0}', {'p0': pct(e[Bonus.crit]!)}),
+    Hanh.moc => tr('Chí mạng {p0}, ST chí mạng {p1}', {'p0': pct(e[Bonus.crit]!), 'p1': pct(e[Bonus.critDmg]!)}),
     Hanh.thuy => tr('Nội lực {p0}, uy lực kỹ năng {p1}', {'p0': pct(e[Bonus.mpPct]!), 'p1': pct(e[Bonus.skillDmg]!)}),
     Hanh.hoa => tr('ST chí mạng {p0}', {'p0': pct(e[Bonus.critDmg]!)}),
     Hanh.tho => tr('Sinh lực {p0}', {'p0': pct(e[Bonus.hpPct]!)}),
