@@ -11,7 +11,7 @@ import 'i18n.dart';
 /// (needs this level or any rebirth); and the rewards `gold`, `shards`
 /// (Mảnh Hoàng Kim), `iron` (Thần Thiết), `gems` with `gemTier`, `pages`
 /// (bí kíp pages, once bí kíp is open), `hpPots`, `mpPots`, `jade` (Tiên
-/// Ngọc, 1.13.1). 1.22: `title_zh_Hant` / `body_zh_Hant` for players in
+/// Ngọc, 1.13.1), `souls` (Hung Thú Tinh Phách, 1.28.1). 1.22: `title_zh_Hant` / `body_zh_Hant` for players in
 /// that language, and `lang` (`"vi"`, `"zh_Hant"`) to post a gift to one
 /// language only. One document stays one gift whatever the language.
 class MailDef {
@@ -31,12 +31,13 @@ class MailDef {
     this.hpPots = 0,
     this.mpPots = 0,
     this.jade = 0,
+    this.souls = 0,
     this.uid = '',
     this.card = 0,
   });
 
   final String id, title, body, from, until;
-  final int minLevel, gold, shards, iron, gems, gemTier, pages, hpPots, mpPots, jade;
+  final int minLevel, gold, shards, iron, gems, gemTier, pages, hpPots, mpPots, jade, souls;
 
   /// Only for this account (its Firebase uid, the part of a leaderboard row
   /// id before "_"); empty for everyone. Days of Nguyệt thẻ given (1.8.0).
@@ -57,6 +58,7 @@ class MailDef {
         if (hpPots > 0) tr('{hpPots} bình máu', {'hpPots': hpPots}),
         if (mpPots > 0) tr('{mpPots} bình nội lực', {'mpPots': mpPots}),
         if (jade > 0) tr('{jade} Tiên Ngọc', {'jade': jade}),
+        if (souls > 0) tr('{souls} Hung Thú Tinh Phách', {'souls': souls}),
         if (card > 0) tr('{card} ngày Nguyệt thẻ', {'card': card}),
       ];
 
@@ -94,6 +96,7 @@ class MailDef {
       hpPots: n('hpPots', 999),
       mpPots: n('mpPots', 999),
       jade: n('jade', 200),
+      souls: n('souls', 20),
       uid: m['uid'] is String ? (m['uid'] as String).trim() : '',
       card: n('card', 90),
     );
@@ -143,5 +146,6 @@ MailDef? giftCodeFromMap(String key, Map<String, dynamic> m) {
           hpPots: d.hpPots,
           mpPots: d.mpPots,
           jade: d.jade,
+          souls: d.souls,
         );
 }

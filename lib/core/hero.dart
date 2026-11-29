@@ -3612,6 +3612,7 @@ class HeroData {
     hpPots += m.hpPots;
     mpPots += m.mpPots;
     tienJade += m.jade;
+    beastSouls += m.souls;
     if (m.jade > 0) mailJade.add(m.id);
     if (m.card > 0) addCardDays(day, m.card);
     final lines = [
@@ -3622,6 +3623,7 @@ class HeroData {
       if (m.hpPots > 0) tr('+{hpPots} bình máu', {'hpPots': m.hpPots}),
       if (m.mpPots > 0) tr('+{mpPots} bình nội lực', {'mpPots': m.mpPots}),
       if (m.jade > 0) tr('+{jade} Tiên Ngọc', {'jade': m.jade}),
+      if (m.souls > 0) tr('+{souls} Hung Thú Tinh Phách', {'souls': m.souls}),
     ];
     for (var i = 0; i < m.gems; i++) {
       final g = Gem(Hanh.values[rng.nextInt(5)], m.gemTier);
