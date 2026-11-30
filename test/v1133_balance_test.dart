@@ -88,13 +88,13 @@ void ledgerTests() {
 }
 
 void pillTests() {
-  test('Uống đầy takes buff pills up to six hours and stops', () {
+  test('Uống đầy takes buff pills up to twelve hours and stops', () {
     final h = HeroData(name: 'P', hanh: Hanh.kim)..level = 30;
     final p = pillById['songboi']!;
-    h.pills[p.id] = 25;
+    h.pills[p.id] = 40;
     expect(h.fillPill(p), maxBuffMinutes ~/ p.minutes);
     expect(h.buffLeft(p.id), maxBuffMinutes * 60);
-    expect(h.pills[p.id], 25 - 18);
+    expect(h.pills[p.id], 40 - 36);
     expect(h.fillPill(p), 0);
   });
 }
