@@ -52,12 +52,16 @@ class AutoConfig {
   /// at dungeon quests.
   bool questGo = true;
 
+  /// La Hán Trận throws monsters out instead of pulling them in (1.30.0),
+  /// cast by hand or not. Kim Cang Tự only.
+  bool laHanPush = false;
+
   bool get isDefault =>
       target == AutoTarget.quest && skillsOff.isEmpty && hpPot == 0.42 && mpPot == 0.22 && loot && saveUltimate &&
       questGo;
 
   List<Object> toJson() =>
-      [target.index, skillsOff.toList(), hpPot, mpPot, loot, saveUltimate, points, gear, questGo];
+      [target.index, skillsOff.toList(), hpPot, mpPot, loot, saveUltimate, points, gear, questGo, laHanPush];
 
   static AutoConfig fromJson(Object? raw) {
     final c = AutoConfig();
@@ -76,6 +80,7 @@ class AutoConfig {
     c.points = raw.length > 7 && raw[6] == true;
     c.gear = raw.length > 7 && raw[7] == true;
     c.questGo = raw.length <= 8 || raw[8] != false;
+    c.laHanPush = raw.length > 9 && raw[9] == true;
     return c;
   }
 }

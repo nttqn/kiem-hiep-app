@@ -23,6 +23,8 @@ import 'lore.dart';
 import 'manuals.dart';
 import 'newbie.dart';
 import 'nightmare.dart';
+import 'luan_kiem.dart';
+import 'pet_evolve.dart';
 import 'pets.dart';
 import 'realm.dart';
 import 'scenery.dart';
@@ -110,8 +112,12 @@ enum MobState { idle, wander, chase, leash }
 
 /// The hero's spirit beast following them around.
 class PetActor {
-  PetActor(this.def, this.x, this.y);
+  PetActor(this.def, this.x, this.y, [this.stage = 0]);
   final PetDef def;
+
+  /// Evolutions, and seconds to the next thần thông.
+  final int stage;
+  double powerCd = 4;
   double x, y;
   double face = 1;
   double walk = 0;
@@ -682,7 +688,7 @@ class World {
 
   void _spawnPet() {
     final def = petById[hero.activePet];
-    pet = def == null ? null : PetActor(def, player.x - 40, player.y + 10);
+    pet = def == null ? null : PetActor(def, player.x - 40, player.y + 10, hero.petStage(def.id));
   }
 
   void _updatePet(double dt) {
@@ -706,6 +712,7 @@ class World {
     } else {
       pt.moving = false;
     }
+    _petPower(pt, dt);
     pt.cd -= dt;
     if (pt.cd > 0 || !p.alive) return;
     Mob? best;
@@ -737,6 +744,54 @@ class World {
     ));
   }
 
+  /// An evolved pet's thần thông (1.30.0), by itself while foes are near.
+  /// Not in duels: the other side's copy has no pet to answer with.
+  void _petPower(PetActor pt, double dt) {
+    if (pt.stage <= 0 || (dungeon?.isArena ?? false)) return;
+    pt.powerCd -= dt;
+    if (pt.powerCd > 0 || !player.alive) return;
+    Mob? near;
+    var bd = petRange * petRange;
+    for (final m in mobs) {
+      if (!m.alive) continue;
+      final dd = _d2(m.x, m.y, pt.x, pt.y);
+      if (dd < bd) {
+        bd = dd;
+        near = m;
+      }
+    }
+    if (near == null) return;
+    final p = player;
+    final v = petPowerValue[pt.def.power]![pt.stage];
+    switch (pt.def.power) {
+      case PetPower.heal:
+        if (p.hp > p.maxHp * 0.97) return;
+        final got = p.maxHp * v;
+        p.hp = math.min(p.maxHp, p.hp + got);
+        _text(p.x, p.y - 60, '+${got.round()}', 0xFF7CF08A);
+        fx.add(Fx('potionHp', p.x, p.y, life: 0.6, onHero: true));
+      case PetPower.shield:
+        if (p.shield >= p.maxHp * v) return;
+        p.shield = p.maxHp * v;
+        p.shieldUntil = math.max(p.shieldUntil, time + petShieldTime);
+        fx.add(Fx('spark_mob_${pt.def.hanh.name}', p.x, p.y - 20, life: 0.5));
+      case PetPower.mana:
+        p.mp = math.min(st.maxMp, p.mp + st.maxMp * v);
+        for (var i = 0; i < p.cd.length; i++) {
+          if (p.cd[i] > 0) p.cd[i] = math.max(0, p.cd[i] - petManaCd(pt.stage));
+        }
+        fx.add(Fx('potionMp', p.x, p.y, life: 0.6, onHero: true));
+      case PetPower.strike:
+        fx.add(Fx('spark_mob_${pt.def.hanh.name}', near.x, near.y - 20, life: 0.6));
+        final tx = near.x, ty = near.y;
+        for (final m in mobs.toList()) {
+          if (m.alive && _d2(m.x, m.y, tx, ty) < petStrikeRadius * petStrikeRadius) _hitMob(m, v, as: pt.def.hanh);
+        }
+    }
+    pt.powerCd = petPowerEvery[pt.stage];
+    pt.attackAnim = 1;
+  }
+
   // ------------------------------------------------------------ hiệp khách
 
   /// The hiệp khách along, if any (field and ordinary dungeons only).
@@ -744,7 +799,7 @@ class World {
 
   bool get _companionAllowed {
     final d = dungeon;
-    return d == null || !(d.isTower || d.isWorldBoss || d.isArena || d.isMaVuc);
+    return d == null || !(d.isTower || d.isWorldBoss || d.isArena || d.isMaVuc || d.isFair);
   }
 
   void _spawnCompanion() {
@@ -885,7 +940,8 @@ class World {
         status: k.status,
         statusPower: k.statusPower,
         statusTime: k.statusTime,
-        knock: k.knock,
+        // A companion pushes: its pull would drag monsters onto the hero.
+        knock: k.knock < 0 ? laHanPush : k.knock,
         as: h);
     void hitAround(double x, double y, double r, double power) {
       for (final m in mobs) {
@@ -1117,6 +1173,10 @@ class World {
   void _spawnWave() {
     final d = dungeon!;
     wave++;
+    if (d.isFair) {
+      _spawnFair(d);
+      return;
+    }
     if (wave >= d.waves.length) {
       bossWave = true;
       if (d.isWorldBoss) {
@@ -1239,6 +1299,24 @@ class World {
     boss = m;
     introBoss = m;
     events.add(GameEvent(EvKind.boss, text: tr('{defName} giáng thế!', {'defName': tr(def.name)}), color: 0xFFFF6A4A, big: true));
+  }
+
+  /// Luận Kiếm: the next of the week's three bosses, the same for all.
+  void _spawnFair(DungeonDef d) {
+    final i = wave.clamp(0, lkBosses - 1);
+    bossWave = i == lkBosses - 1;
+    final def = mobById[lkWeekOf(d.fair).bosses[i]]!;
+    final m = Mob(_uid++, def, 99, width * 0.66, height / 2)..state = MobState.chase;
+    m.maxHp = mobHpAt(99) * lkHpMul[i] * lkSectHp[hero.hanh.index];
+    m.hp = m.maxHp;
+    m.atk = mobAtkAt(99) * lkAtkMul[i] * lkSectAtk[hero.hanh.index];
+    m.bossCd = 3;
+    beastEnraged = false;
+    mobs.removeWhere((o) => !o.alive);
+    mobs.add(m);
+    boss = m;
+    introBoss = m;
+    events.add(GameEvent(EvKind.boss, text: tr('{defName} xuất hiện!', {'defName': tr(def.name)}), color: 0xFFFF6A4A, big: true));
   }
 
   /// Hung Thú: the land's beast grown huge, its HP and attack set by the
@@ -2306,6 +2384,11 @@ class World {
         if (!finished) {
           finished = true;
           finishTime = time;
+          // Luận Kiếm pays the real hero (PlayScreen), not the model here.
+          if (d.isFair) {
+            events.add(GameEvent(EvKind.cleared, value: 3));
+            return;
+          }
           if (d.isTower) {
             rewardLines = hero.towerReward(d.floor, rng);
             events.add(GameEvent(EvKind.cleared, value: 3));
@@ -2790,7 +2873,7 @@ class World {
     }
     if (p.bellHits >= phanChanPerSec) return;
     p.bellHits++;
-    _hitMob(m, st.def * phanChanDef / math.max(1, st.atk));
+    _hitMob(m, st.def * (m.rival != null ? phanChanRivalDef : phanChanDef) / math.max(1, st.atk));
   }
 
   /// The living monster nearest the hero, within reach of a blow sent back.
@@ -2887,7 +2970,7 @@ class World {
                         ? 'kiep'
                     : d.isMaVuc
                         ? 'mavuc'
-                    : d.isBeast
+                    : d.isBeast || d.isFair
                         ? 'beast'
                     : d.isArena
                         ? (d.daiHoi ? 'daihoi' : 'arena')
@@ -3144,6 +3227,18 @@ class World {
   // ------------------------------------------------------------ damage
 
   void _hitSkill(Mob m, SkillDef s, double pw) {
+    if (s.knock < 0) {
+      // La Hán Trận: pull and stun, or the old push when the player chose it.
+      final push = _cfg.laHanPush;
+      final stun = !push && m.rival == null && (s.status == Status.none || s.status == Status.stun);
+      _hitMob(m, pw,
+          skill: true,
+          status: stun ? Status.stun : s.status,
+          statusPower: s.statusPower,
+          statusTime: stun ? math.max(laHanStun, s.statusTime) : s.statusTime,
+          knock: push ? laHanPush : s.knock);
+      return;
+    }
     _hitMob(m, pw,
         skill: true,
         status: s.status,
@@ -3274,7 +3369,8 @@ class World {
       hitStop = math.max(hitStop, 0.07);
     }
     // A beaten challenger pays through the duel result only.
-    if (m.rival != null) {
+    // Luận Kiếm's bosses drop nothing.
+    if (m.rival != null || (dungeon?.isFair ?? false)) {
       _shake(10);
       return;
     }
@@ -3374,6 +3470,10 @@ class World {
       ));
     }
     if (mode == WorldMode.field) {
+      final ln = hero.rollPetSoul(m.level, m.big, rng);
+      if (ln > 0) {
+        events.add(GameEvent(EvKind.loot, text: tr('Nhặt được {n} Linh Nguyên', {'n': ln}), color: 0xFFB8F0C8));
+      }
       if (hero.rollTreasureMap(vnDayKey(), m.big, rng)) {
         events.add(GameEvent(EvKind.loot, text: tr('Nhặt được Tàng Bảo Đồ ({tbdMaps})', {'tbdMaps': hero.tbdMaps}), color: 0xFFFFD34A));
       }
@@ -3631,7 +3731,7 @@ class World {
         if (m.rival != null) {
           if ((dungeon?.isTamMa ?? false) || (dungeon?.isKiep ?? false)) _tamMaTick(m, dt);
           _rivalSkills(m);
-        } else if (m == boss && (dungeon?.isBeast ?? false)) {
+        } else if (m == boss && ((dungeon?.isBeast ?? false) || (dungeon?.isFair ?? false))) {
           _beastSkill(m, dt);
         } else if (m.def.boss) {
           _bossSkill(m, dt);

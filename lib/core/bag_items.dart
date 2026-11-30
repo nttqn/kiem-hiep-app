@@ -5,6 +5,7 @@ import 'festival.dart';
 import 'gems.dart';
 import 'hero.dart';
 import 'ngo_dao.dart';
+import 'pet_evolve.dart';
 import 'tang_bao.dart' show tbdDailyDrops, tbdMaxHeld;
 import 'world_boss.dart' show vnDayKey;
 import 'i18n.dart';
@@ -224,6 +225,17 @@ List<BagEntry> bagEntries(HeroData h) {
         art: 'mat_soul',
         use: tr('Cùng Tinh Thạch để Thăng Tinh hai sao cuối (★4, ★5).'),
         source: tr('Hạ Thượng Cổ Hung Thú lần đầu mỗi tuần ở mỗi độ khó, Lệnh Bài, Gói Thăng Tinh, quà sự kiện.'),
+      ),
+    if (h.petSouls > 0 || h.petStages.isNotEmpty)
+      BagEntry(
+        id: 'petsoul',
+        name: tr('Linh Nguyên'),
+        kind: BagKind.mat,
+        count: h.petSouls,
+        color: 0xFFB8F0C8,
+        art: 'mat_linhnguyen',
+        use: tr('Tiến hóa linh thú đã đạt cấp tối đa (Đồng hành → Linh thú).'),
+        source: tr('Quái cấp {lv} trở lên ngoài bản đồ luyện công thỉnh thoảng rơi, boss và tinh anh luôn rơi; vượt Bí cảnh được {n} viên.', {'lv': petSoulMobLevel, 'n': petSoulRealm}),
       ),
     if (h.tienJade > 0 || h.daoOpen)
       BagEntry(

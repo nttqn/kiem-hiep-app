@@ -44,6 +44,7 @@ import 'monthly.dart';
 import 'mount_skins.dart';
 import 'mounts.dart';
 import 'nightmare.dart';
+import 'pet_evolve.dart';
 import 'pets.dart';
 import 'premium.dart';
 import 'realm.dart';
@@ -418,6 +419,18 @@ class HeroData {
   final Map<String, int> gemBag = {};
   final Map<String, int> petLevels = {};
   String activePet = '';
+
+  /// Evolutions by pet, and Linh Nguyên held (pet_evolve.dart, 1.30.0).
+  final Map<String, int> petStages = {};
+  int petSouls = 0;
+
+  /// Luận Kiếm (luan_kiem.dart, 1.30.0): the week, its best time (tenths of
+  /// a second, 0 none) and milestones paid, the day and its tries, the last
+  /// finished week and time with whether its place is still to be paid, and
+  /// weeks with every milestone.
+  int lkWeek = 0, lkBest = 0, lkPaid = 0, lkTries = 0, lkLastWeek = 0, lkLastBest = 0, lkFull = 0;
+  String lkDay = '';
+  bool lkRankDue = false;
   final Map<String, int> bossKillsById = {};
 
   /// When each field's boss last fell (ms, by map id), so leaving and
@@ -926,6 +939,9 @@ class HeroData {
             if (g != null) g.hanh,
       }.length;
 
+  /// Vòng Ngũ Hành of the worn gems.
+  (int, double) get gemRing => ngoRing([for (final it in equip.values) ...it.gems]);
+
   /// Passives plus socketed gems, the gem set bonus and the pet's bonus.
   Map<Bonus, double> allBonuses() {
     final out = passiveBonuses();
@@ -933,7 +949,7 @@ class HeroData {
         m.forEach((k, v) => out[k] = (out[k] ?? 0) + v * mul);
     for (final it in equip.values) {
       for (final g in it.gems) {
-        if (g != null) add(gemEffect(g), g.hanh == hanh ? banMenhBonus : 1);
+        if (g != null) add(gemGives(g, banMenh: g.hanh == hanh));
       }
     }
     add(setBonus(gemPhases));
@@ -1036,7 +1052,7 @@ class HeroData {
 
   bool levelPet(PetDef p) {
     final lv = petLevels[p.id];
-    if (lv == null || lv >= maxPetLevel || gold < petLevelCost(lv)) return false;
+    if (lv == null || lv >= petCap(p.id) || gold < petLevelCost(lv)) return false;
     gold -= petLevelCost(lv);
     petLevels[p.id] = lv + 1;
     recompute();
@@ -1095,6 +1111,9 @@ class HeroData {
     // Huyền Thổ Quán's Hậu Thổ: its HP bonus counts toward attack too.
     final hauTho = hanh == Hanh.tho ? b(Bonus.hpPct) * hauThoAtk : 0.0;
     st.atk = raw * (1 + b(Bonus.atkPct) + st.overAspd * overAspdToAtk + hauTho);
+    final ring = 1 + gemRing.$2;
+    st.atk *= ring;
+    st.maxHp *= ring;
     st.def = (2 + 1.5 * l + a[2] * 0.5 + g(Stat.def)) * (1 + b(Bonus.defPct));
     st.crit = math.min(critCap, critRaw);
     st.critDmg = 1.5 + critDmgSoftCap(g(Stat.critDmg) + b(Bonus.critDmg) + st.overCrit * overCritToCritDmg);
@@ -1609,6 +1628,7 @@ class HeroData {
         CostumeSource.week => weekChest,
         CostumeSource.bloodSea => bloodSeaBossKills >= c.need,
         CostumeSource.fish => c.need == 1 && fishAllLegends,
+        CostumeSource.luanKiem => lkFull >= c.need,
         CostumeSource.worldBoss || CostumeSource.gold || CostumeSource.pass || CostumeSource.fest || CostumeSource.firstPay => false,
       };
 
@@ -3301,6 +3321,10 @@ class HeroData {
       lines.add('${tr(it.name)} [${tr(it.rarity.label)}]');
     }
     if (manualOpen && rng.nextDouble() < 0.5) lines.add(gainManualPage(rng));
+    if (d.level >= petSoulMobLevel) {
+      petSouls += petSoulRealm;
+      lines.add(tr('+{n} Linh Nguyên', {'n': petSoulRealm}));
+    }
     gainExp(xp);
     return lines;
   }
@@ -3689,6 +3713,8 @@ class HeroData {
         'gemBag': gemBag,
         'pets': petLevels,
         'pet': activePet,
+        if (petSouls > 0 || petStages.isNotEmpty) 'pe': [petSouls, petStages],
+        if (lkWeek > 0) 'lk': [lkWeek, lkBest, lkPaid, lkDay, lkTries, lkLastWeek, lkLastBest, lkRankDue, lkFull],
         'bossKillsById': bossKillsById,
         'rebirths': rebirths,
         'meridians': meridianPts,
@@ -3874,8 +3900,28 @@ class HeroData {
     (m['gemBag'] as Map? ?? const {}).forEach((k, v) {
       if (Gem.parse(k) != null && v is int && v > 0) h.gemBag['$k'] = v;
     });
+    final pe = m['pe'];
+    if (pe is List && pe.length >= 2 && pe[0] is int && pe[1] is Map) {
+      h.petSouls = math.max(0, pe[0] as int);
+      (pe[1] as Map).forEach((k, v) {
+        if (petById.containsKey(k) && v is int && v > 0) h.petStages['$k'] = v.clamp(0, maxPetStage);
+      });
+    }
+    final lk = m['lk'];
+    if (lk is List && lk.length >= 9 && lk[3] is String) {
+      int n(int i) => lk[i] is int ? math.max(0, lk[i] as int) : 0;
+      h.lkWeek = n(0);
+      h.lkBest = n(1);
+      h.lkPaid = n(2);
+      h.lkDay = lk[3] as String;
+      h.lkTries = n(4);
+      h.lkLastWeek = n(5);
+      h.lkLastBest = n(6);
+      h.lkRankDue = lk[7] == true;
+      h.lkFull = n(8);
+    }
     (m['pets'] as Map? ?? const {}).forEach((k, v) {
-      if (petById.containsKey(k) && v is int) h.petLevels['$k'] = v.clamp(1, maxPetLevel);
+      if (petById.containsKey(k) && v is int) h.petLevels['$k'] = v.clamp(1, petLevelCap(h.petStages['$k'] ?? 0));
     });
     final pet = m['pet'] as String? ?? '';
     h.activePet = h.petLevels.containsKey(pet) ? pet : '';

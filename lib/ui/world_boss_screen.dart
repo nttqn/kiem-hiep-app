@@ -13,6 +13,7 @@ import '../core/gold_sets.dart';
 import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/hung_thu.dart';
+import '../core/luan_kiem.dart';
 import '../core/ma_vuc.dart';
 import '../core/tam_ma.dart';
 import '../core/tower.dart';
@@ -26,6 +27,7 @@ import 'cloud_panel.dart';
 import 'endgame_screens.dart';
 import 'gold_boss_screen.dart';
 import 'hero_card.dart';
+import 'luan_kiem_screen.dart';
 import 'play_screen.dart';
 import 'sub_screen.dart';
 import 'theme.dart';
@@ -65,6 +67,7 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
     h.htRoll(vnDayKey());
     final beast = beastOfWeek(h.htWeek);
     h.gbRollDay(vnDayKey());
+    h.lkRoll(vnDayKey());
     final gb = goldBossOf();
     final gbSession = goldBossSessionAt();
     final cards = <Widget>[
@@ -141,6 +144,21 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
           _go(PlayScreen.dungeon(dummyDef()));
         },
       ),
+      // 1.30.0: a weekly time trial on equal terms.
+      _card(
+        title: tr('Luận Kiếm'),
+        icon: Icons.sports_martial_arts,
+        lines: [
+          tr('Kỷ lục tuần: {t} · Lượt còn: {n}', {'t': h.lkBest > 0 ? lkTimeLabel(h.lkBest) : '-', 'n': h.lkTriesLeft}),
+          tr('Ai cũng cùng cấp, cùng đồ: hơn nhau ở tay nghề. Mỗi phái một bảng.'),
+          tr('Thưởng Thần Thiết, Tinh Thạch, danh hiệu, ngoại trang.'),
+        ],
+        art: const Icon(Icons.sports_martial_arts, size: 110, color: Color(0xFF9FD8FF)),
+        button: h.lkOpen ? tr('Vào Luận Kiếm') : tr('Mở ở cấp {lv}', {'lv': lkOpenLevel}),
+        enabled: h.lkOpen,
+        isNew: true,
+        onTap: () => _go(const LuanKiemScreen()),
+      ),
       // 1.8.0: the endgame.
       _card(
         title: tr('Tâm Ma'),
@@ -185,9 +203,9 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
         onTap: () => _go(const MaVucScreen()),
       ),
     ];
-    // Thường ngày has five cards (Boss Hoàng Kim first, Mộc nhân last);
+    // Thường ngày has six cards (Boss Hoàng Kim first, Luận Kiếm last);
     // the row slides.
-    final shown = _tab == 0 ? cards.sublist(0, 5) : cards.sublist(5, 8);
+    final shown = _tab == 0 ? cards.sublist(0, 6) : cards.sublist(6, 9);
     Widget chip(int i, String label, {bool isNew = false}) => Padding(
           padding: const EdgeInsets.only(left: 6),
           child: GestureDetector(

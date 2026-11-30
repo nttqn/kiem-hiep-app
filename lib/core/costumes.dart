@@ -5,7 +5,7 @@ import 'i18n.dart';
 /// Ngoại trang: outfits that only change how the hero looks. Each one is
 /// earned once (tower, rebirth, level 99, Boss Thế Giới, a Lôi đài season)
 /// or bought with gold, and kept for good.
-enum CostumeSource { tower, rebirth, level, worldBoss, gold, arena, sect, abyss, week, bloodSea, pass, fest, firstPay, fish }
+enum CostumeSource { tower, rebirth, level, worldBoss, gold, arena, sect, abyss, week, bloodSea, pass, fest, firstPay, fish, luanKiem }
 
 class CostumeDef {
   const CostumeDef({
@@ -49,6 +49,7 @@ class CostumeDef {
         CostumeSource.pass => tr('Lệnh Bài: bậc 30 nhánh Hào Kiệt (mùa {p0}, {p1}, {p2}…)', {'p0': need + 1, 'p1': need + 4, 'p2': need + 7}),
         CostumeSource.fest => tr('Đổi ở cửa hàng lễ hội'),
         CostumeSource.firstPay => tr('Quà nạp đầu (mua bất kỳ gói nào trong Ưu đãi)'),
+        CostumeSource.luanKiem => tr('Luận Kiếm: đạt đủ mốc trong {need} tuần', {'need': need}),
         CostumeSource.fish => need == 0 ? tr('Đổi 600 Ngư tệ ở Ngư phủ') : tr('Câu được đủ 13 loài cá Huyền thoại'),
       };
 }
@@ -203,6 +204,13 @@ const costumes = <CostumeDef>[
     source: CostumeSource.fish, need: 1,
     robe: 0xFFC8402A, trim: 0xFFFFD34A, pants: 0xFF2A1A3A, cape: 0xFF2A6AC8, glow: 0xFF8AD8FF,
     aura: 0xFFFFE08A, armor: 3,
+  ),
+  // Luận Kiếm (1.30.0): every milestone in lkCostumeWeeks weeks.
+  CostumeDef(
+    id: 'lk_bachy', name: 'Luận Kiếm Bạch Y', desc: 'Bạch y viền mực, thanh thoát như nét kiếm của người thắng bằng tay nghề.',
+    source: CostumeSource.luanKiem, need: 4,
+    robe: 0xFFF2F0E8, trim: 0xFF1E2430, pants: 0xFF3A4252, cape: 0xFF2A3448, glow: 0xFFBFE0FF,
+    aura: 0xFFDCEBFF, armor: 3,
   ),
 ];
 

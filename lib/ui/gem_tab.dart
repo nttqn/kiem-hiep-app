@@ -196,8 +196,31 @@ class _GemTabState extends State<GemTab> {
                       ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(setBonusText(phases),
-                          style: bold.copyWith(fontSize: 12.5, color: phases >= 3 ? goldLight : creamDim)),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _ringInfo,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(setBonusText(phases),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: bold.copyWith(fontSize: 12, color: phases >= 3 ? goldLight : creamDim)),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(ringText(h.gemRing),
+                                  style: bold.copyWith(fontSize: 11.5, color: h.gemRing.$1 > 0 ? const Color(0xFF8CE07A) : creamDim)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: _ringInfo,
+                      child: const Padding(
+                        padding: EdgeInsets.only(left: 4),
+                        child: Icon(Icons.info_outline, size: 18, color: goldLight),
+                      ),
                     ),
                   ],
                 ),
@@ -223,6 +246,43 @@ class _GemTabState extends State<GemTab> {
           ),
         ),
       ],
+    );
+  }
+
+  void _ringInfo() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: lacquer,
+        title: Text(tr('Vòng Ngũ Hành'), style: titleStyle(20)),
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    tr('Cứ đủ 5 ngọc khác hệ (Kim, Mộc, Thủy, Hỏa, Thổ) trên đồ đang mặc là một bộ, tối đa {max} bộ. '
+                        'Bộ ngọc Thiên tăng {p}% công lực và sinh lực, nhân sau cùng; bộ có ngọc thấp hơn tính theo viên thấp nhất.',
+                        {'max': ringMax, 'p': (ringBonus * 100).round()}),
+                    style: body),
+                const SizedBox(height: 8),
+                for (final hn in Hanh.values)
+                  Text(
+                      tr('{hanh}: {n} viên', {
+                        'hanh': tr(hn.label),
+                        'n': h.equip.values.fold<int>(0, (a, it) => a + it.gems.where((g) => g?.hanh == hn).length)
+                      }),
+                      style: small.copyWith(color: cream)),
+                const SizedBox(height: 8),
+                Text(ringText(h.gemRing), style: bold.copyWith(color: goldLight)),
+              ],
+            ),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng')))],
+      ),
     );
   }
 

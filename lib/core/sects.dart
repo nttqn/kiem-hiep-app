@@ -272,7 +272,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'kim2',
         name: 'Kim Chung Tráo',
-        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại kẻ đánh sát thương bằng phòng thủ của bản thân.',
+        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại quái và boss sát thương bằng 8 lần phòng thủ (cao thủ: 1 lần).',
         kind: SkillKind.guard,
         unlock: 5,
         cooldown: 22,
@@ -285,7 +285,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'kim3',
         name: 'La Hán Trận',
-        desc: 'Dậm đất chấn động, hút quái xung quanh về sát thân.',
+        desc: 'Dậm đất chấn động, hút quái xung quanh về sát thân và làm choáng 1 giây; hoặc chọn Đẩy để hất quái ra xa.',
         kind: SkillKind.nova,
         unlock: 10,
         cooldown: 6,
@@ -293,7 +293,7 @@ const sects = <SectDef>[
         power: 2.2,
         powerPerLv: 0.18,
         radius: 155,
-        // Negative: a pull (see laHanPullTo).
+        // Negative: a pull (see laHanPullTo and World._hitSkill).
         knock: -1,
         fx: 'quake',
       ),
@@ -849,9 +849,18 @@ const double tranDiaTime = 4;
 /// Phản chấn: each hit the hero takes under their own Kim Chung Tráo sends
 /// this many times their phòng thủ back at the attacker (or the nearest
 /// monster, for missiles and ground skills), at most [phanChanPerSec] a
-/// second.
-const double phanChanDef = 1.0;
+/// second. 1.0 until 1.30.0: about 1% of the hero's damage in Ma Vực; at 8
+/// it is 5-9% there, and Boss Thế Giới hardly changes. Rivals (Lôi đài,
+/// Tâm Ma) still take 1x: at 8 Kim won nearly every even duel.
+const double phanChanDef = 8.0;
+const double phanChanRivalDef = 1.0;
 const int phanChanPerSec = 6;
 
 /// La Hán Trận pulls what it hits in to this far from the hero.
 const double laHanPullTo = 50;
+
+/// What it pulls is stunned this long (1.30.0; bosses shrug most of it off,
+/// rivals all of it), or with AutoConfig.laHanPush it throws monsters this
+/// far out instead, as before 1.29.0.
+const double laHanStun = 1.0;
+const double laHanPush = 120;

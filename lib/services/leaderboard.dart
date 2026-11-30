@@ -12,6 +12,7 @@ import '../core/hoard_check.dart';
 import '../core/gold_boss.dart';
 import '../core/hung_thu.dart';
 import '../core/ledger.dart';
+import '../core/luan_kiem.dart';
 import '../core/ma_vuc.dart';
 import '../core/star_up.dart' show starSoulCost;
 import '../core/tam_ma.dart';
@@ -633,15 +634,119 @@ class Leaderboard extends ChangeNotifier {
       _sentHunt.remove(id);
       _sentAt.remove(id);
       _bossSent.removeWhere((k, _) => k.endsWith('/$id'));
+      _lkSent.removeWhere((k, _) => k.endsWith('/$id'));
       // Each on its own: a row that is not there must not keep the next
       // one from going.
-      for (final doc in [_col.doc(id), _boss(vnDayKey()).doc(id), _boss(vnDayKey(), golden: true).doc(id)]) {
+      final week = huntWeekOf(vnDayKey());
+      for (final doc in [
+        _col.doc(id),
+        _boss(vnDayKey()).doc(id),
+        _boss(vnDayKey(), golden: true).doc(id),
+        for (final hn in Hanh.values) _lk(week, hn.index).doc(id),
+      ]) {
         try {
           await doc.delete();
         } catch (_) {}
       }
     }
     _topCache.clear();
+  }
+
+  // ------------------------------------------------------- Luận Kiếm
+
+  /// The week's Luận Kiếm board of a sect: `luankiem/{week}/h{hanh}/{row}`
+  /// (1.30.0), times in tenths, fastest first. A board of its own, so the
+  /// main rows' rules stay under their expression limit.
+  CollectionReference<Map<String, dynamic>> _lk(int week, int hanh) =>
+      FirebaseFirestore.instance.collection('luankiem').doc('$week').collection('h$hanh');
+
+  final Map<String, int> _lkSent = {};
+  final Map<String, (DateTime, List<LbEntry>)> _lkCache = {};
+
+  /// Rows to show for the Luận Kiếm board in the dev build.
+  List<LbEntry>? debugLk;
+
+  /// Writes [h]'s best time of its Luận Kiếm week.
+  Future<void> submitLk(int slot, HeroData h) async {
+    final uid = myUid;
+    if (hidden || uid == null || debugLk != null || h.lkBest < lkMinTenths || h.lkWeek <= 0) return;
+    if (hoardReason(h) != null || bannedHero(await _bans(), heroTag(h.seed))) return;
+    final key = '${h.lkWeek}/${uid}_$slot';
+    if (_lkSent[key] == h.lkBest) return;
+    try {
+      await _lk(h.lkWeek, h.hanh.index).doc('${uid}_$slot').set({
+        'uid': uid,
+        'name': h.name.length > 24 ? h.name.substring(0, 24) : h.name,
+        'hanh': h.hanh.index,
+        'level': h.level,
+        'rebirths': h.rebirths,
+        'ds': h.lkBest,
+        'hs': heroTag(h.seed),
+        'updated': FieldValue.serverTimestamp(),
+      }).timeout(const Duration(seconds: 8));
+      _lkSent[key] = h.lkBest;
+      _lkCache.clear();
+    } catch (e) {
+      debugPrint('luan kiem submit failed: $e');
+    }
+  }
+
+  /// The fastest [limit] of a week and sect (the time carried in
+  /// [LbEntry.power]).
+  Future<List<LbEntry>> topLk(int week, int hanh, {int limit = 50}) async {
+    final dbg = debugLk;
+    if (dbg != null) return (dbg.where((e) => e.hanh == hanh).toList()..sort((a, b) => a.power.compareTo(b.power))).take(limit).toList();
+    final key = '$week/$hanh';
+    final cached = _lkCache[key];
+    if (cached != null && DateTime.now().difference(cached.$1) < _bossFresh) return cached.$2;
+    final bans = await _bans();
+    final snap = await _lk(week, hanh)
+        .where('ds', isGreaterThanOrEqualTo: lkMinTenths)
+        .orderBy('ds')
+        .limit(limit)
+        .get()
+        .timeout(const Duration(seconds: 15));
+    final seen = <int>{};
+    final rows = [
+      for (final d in snap.docs)
+        if (!bannedDoc(bans, d.id, d.data()) && _firstOf(seen, d.data()['hs'])) ?LbEntry.fromDoc(d.id, {...d.data(), 'power': d.data()['ds']}),
+    ];
+    _lkCache[key] = (DateTime.now(), rows);
+    return rows;
+  }
+
+  /// One row a hero: a save copied onto several accounts shows once.
+  static bool _firstOf(Set<int> seen, Object? hs) => hs is! num || hs == 0 || seen.add(hs.toInt());
+
+  Future<int?> placeLk(int week, int hanh, int ds) async {
+    final dbg = debugLk;
+    if (dbg != null) return dbg.where((e) => e.hanh == hanh && e.power < ds).length + 1;
+    try {
+      final agg = await _lk(week, hanh)
+          .where('ds', isGreaterThanOrEqualTo: lkMinTenths)
+          .where('ds', isLessThan: ds)
+          .count()
+          .get()
+          .timeout(const Duration(seconds: 10));
+      return (agg.count ?? 0) + 1;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Place of [h]'s finished week, 0 when its row is not on that board (not
+  /// signed in then, hidden, another time), null when it can't be read now.
+  Future<int?> placeLkWeek(int slot, HeroData h) async {
+    final uid = myUid;
+    if (debugLk != null) return 2;
+    if (uid == null) return null;
+    try {
+      final mine = await _lk(h.lkLastWeek, h.hanh.index).doc('${uid}_$slot').get().timeout(const Duration(seconds: 10));
+      if (!mine.exists || (mine.data()?['ds'] as num?)?.toInt() != h.lkLastBest) return 0;
+    } catch (_) {
+      return null;
+    }
+    return placeLk(h.lkLastWeek, h.hanh.index, h.lkLastBest);
   }
 
   Future<void> setHidden(bool v) async {

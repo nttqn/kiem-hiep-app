@@ -20,6 +20,7 @@ import '../services/analytics.dart';
 import '../services/guild.dart';
 import '../services/leaderboard.dart';
 import '../core/hero.dart';
+import '../core/luan_kiem.dart';
 import '../core/ma_vuc.dart';
 import '../core/tam_ma.dart';
 import '../core/world.dart';
@@ -75,7 +76,10 @@ class _Toast {
 }
 
 class _PlayScreenState extends State<PlayScreen> {
-  late final HeroData hero = SaveService.instance.hero;
+  /// Who fights: the player's hero, or Luận Kiếm's model of them.
+  late final HeroData hero = widget.dungeon?.fairHero ?? SaveService.instance.hero;
+
+  bool get _fair => widget.dungeon?.isFair ?? false;
   late final World world;
   late final BattleGame game;
   final List<_Toast> _toasts = [];
@@ -157,7 +161,7 @@ class _PlayScreenState extends State<PlayScreen> {
         hero.currentMain?.target == d.id;
     final name = widget.dungeon?.name ?? widget.map!.name;
     _splash = !PlayScreen.debugHideHud &&
-        (d == null || !(d.isTower || d.isWorldBoss || d.isArena || d.isDummy));
+        (d == null || !(d.isTower || d.isWorldBoss || d.isArena || d.isDummy || d.isFair));
     if (_splash) {
       game.halted = true;
     } else {
@@ -261,7 +265,7 @@ class _PlayScreenState extends State<PlayScreen> {
       }
     }
     world.payBossOnLeave();
-    if (!_logged) _logRun(RunResult.left);
+    if (!_logged && !_fair) _logRun(RunResult.left);
     SaveService.instance.save();
     super.dispose();
   }
@@ -506,6 +510,9 @@ class _PlayScreenState extends State<PlayScreen> {
       case EvKind.wave || EvKind.boss:
         SoundService.instance.cue('gong');
         _showBanner(e.text, Color(e.color));
+      case EvKind.heroDied when _fair:
+        // No second wind here: a fall ends the run.
+        world.giveUp();
       case EvKind.heroDied:
         _resultAt = _now;
         setState(() => _dead = true);
@@ -515,6 +522,16 @@ class _PlayScreenState extends State<PlayScreen> {
         hero.dummyBest = math.max(hero.dummyBest, dps);
         SaveService.instance.save();
         Analytics.instance.log('dummy_run', {'dps': dps, 'level': hero.level});
+        _resultAt = _now;
+        setState(() => _cleared = true);
+      case EvKind.cleared when _fair:
+        // Luận Kiếm: the model hero fought, the real one is paid.
+        final real = SaveService.instance.hero;
+        world.rewardLines = real.lkResult(world.finishTime, widget.dungeon!.fair, math.Random());
+        _logged = true;
+        SaveService.instance.save();
+        Leaderboard.instance.submitLk(SaveService.instance.active, real);
+        Analytics.instance.log('luan_kiem_clear', {'sec': world.finishTime.round(), 'level': real.level, 'hanh': real.hanh.index});
         _resultAt = _now;
         setState(() => _cleared = true);
       case EvKind.cleared:
@@ -538,6 +555,11 @@ class _PlayScreenState extends State<PlayScreen> {
           _cleared = true;
           _stars = e.value.round();
         });
+      case EvKind.failed when _fair:
+        _logged = true;
+        Analytics.instance.log('luan_kiem_fail', {'boss': world.wave + 1, 'hanh': hero.hanh.index});
+        _resultAt = _now;
+        setState(() => _cleared = false);
       case EvKind.failed:
         _logRun(RunResult.lost);
         SaveService.instance.save();
@@ -639,7 +661,7 @@ class _PlayScreenState extends State<PlayScreen> {
   /// Túi đồ over the battle: the fight waits, held keys and the stick are
   /// let go, and gear put on there counts as soon as it closes.
   Future<void> _openBag() async {
-    if (_bagOpen || _dead || _cleared != null || _paused || _fishing || _splash) return;
+    if (_fair || _bagOpen || _dead || _cleared != null || _paused || _fishing || _splash) return;
     setState(() => _bagOpen = true);
     game.halted = true;
     _keys.clear();
@@ -960,7 +982,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      QuestTracker(hero: hero),
+                      if (!_fair) QuestTracker(hero: hero),
                       if (_questGo case final g? when widget.dungeon == null) ...[
                         const SizedBox(height: 4),
                         _questGoView(g),
@@ -1019,7 +1041,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 RoundIcon(icon: Icons.forum_outlined, onTap: () => _setChat(!_chat)),
                 const SizedBox(width: 6),
               ],
-              Badge(
+              if (!_fair) Badge(
                 // Full: pickups are being sold, worth a look.
                 isLabelVisible: hero.bag.length >= bagSize,
                 label: Text(tr('Đầy')),
@@ -1039,7 +1061,7 @@ class _PlayScreenState extends State<PlayScreen> {
             ],
           )),
         ),
-        Positioned(left: 60, right: 60, bottom: 2, child: ExpStrip(hero: hero)),
+        if (!_fair) Positioned(left: 60, right: 60, bottom: 2, child: ExpStrip(hero: hero)),
         // Tàng Bảo Đồ: read one here, or a reminder of where the spot is.
         if (world.canReadMap)
           Positioned(
@@ -1425,6 +1447,7 @@ class _PlayScreenState extends State<PlayScreen> {
     if (d.isTamMa) return _climbResult(ok, d);
     if (d.isMaVuc) return _climbResult(ok, d);
     if (d.isBeast) return _beastResult(ok, d);
+    if (d.isFair) return _fairResult(ok);
     if (d.isArena) return _arenaResult(ok, d);
     if (d.isRealm) return _realmResult(ok, d);
     return _dim(
@@ -1866,6 +1889,53 @@ class _PlayScreenState extends State<PlayScreen> {
                       onTap: () {
                         if (!RunGate.take()) return;
                         Navigator.of(context).pushReplacement(fadeRoute(PlayScreen.dungeon(dummyDef())));
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Luận Kiếm: the time, what it paid, and another go.
+  Widget _fairResult(bool ok) {
+    final real = SaveService.instance.hero;
+    final left = real.lkTriesLeft;
+    return _dim(
+      Panel(
+        padding: const EdgeInsets.all(16),
+        child: SizedBox(
+          width: 400,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(ok ? tr('Luận Kiếm hoàn thành!') : tr('Luận Kiếm thất bại'),
+                    style: titleStyle(26, color: ok ? goldLight : const Color(0xFFFF7A6A)), textAlign: TextAlign.center),
+                const SizedBox(height: 4),
+                if (ok) Text(lkTimeLabel((world.finishTime * 10).round()), style: titleStyle(36, color: const Color(0xFFFF9A5A))),
+                if (real.lkBest > 0) Text(tr('Kỷ lục tuần: {t}', {'t': lkTimeLabel(real.lkBest)}), style: small),
+                const SizedBox(height: 6),
+                if (ok) for (final l in world.rewardLines) Text(l, style: bold.copyWith(color: cream)),
+                if (!ok) Text(tr('Né vùng đỏ và giữ bình máu cho boss cuối.'), style: body, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    LButton(label: tr('Về'), onTap: _leave),
+                    const SizedBox(width: 10),
+                    LButton(
+                      label: left > 0 ? tr('Đánh lại ({left})', {'left': left}) : tr('Hết lượt hôm nay'),
+                      color: jade,
+                      enabled: left > 0,
+                      onTap: () {
+                        if (!RunGate.take() || !real.lkStart(vnDayKey())) return;
+                        SaveService.instance.save();
+                        Navigator.of(context).pushReplacement(fadeRoute(PlayScreen.dungeon(lkDungeon(real, real.lkWeek))));
                       },
                     ),
                   ],

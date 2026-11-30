@@ -225,6 +225,8 @@ class TopInfo extends StatelessWidget {
                       Text(
                         d.isWorldBoss || d.isDummy
                             ? tr('Sát thương {p0}', {'p0': fmt((d.isDummy ? world.dummyReport.total : world.bossDamage).round())})
+                            : d.isFair
+                            ? tr('Boss {n}/{p0}', {'n': (world.wave + 1).clamp(1, d.waves.length), 'p0': d.waves.length})
                             : d.isRealm
                             ? tr('{p0}'
                                 ' · Rương {chestsOpened}/{realmChests} · {p1}%', {'p0': world.lairOpen ? tr('Đầu lĩnh') : tr('Trận nhãn {pillarsLit}/{realmPillars}', {'pillarsLit': world.pillarsLit, 'realmPillars': realmPillars}), 'chestsOpened': world.chestsOpened, 'realmChests': realmChests, 'p1': (world.explored * 100).floor()})
@@ -245,7 +247,7 @@ class TopInfo extends StatelessWidget {
                               : ' ${world.timeLeft.ceil()}s',
                           style: bold.copyWith(fontSize: 13, color: world.timeLeft < 30 ? hpRed : cream)),
                       const SizedBox(width: 6),
-                      for (var i = 0; i < (d.isTower || d.isWorldBoss || d.isArena || d.isRealm || d.isDummy ? 0 : 3); i++)
+                      for (var i = 0; i < (d.isTower || d.isWorldBoss || d.isArena || d.isRealm || d.isDummy || d.isFair ? 0 : 3); i++)
                         Icon(
                           world.time <= (i == 0 ? d.timeLimit : (i == 1 ? d.twoStar : d.threeStar))
                               ? Icons.star

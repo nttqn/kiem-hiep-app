@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiem_hiep/core/auto_config.dart';
 import 'package:kiem_hiep/core/content.dart';
 import 'package:kiem_hiep/core/gems.dart';
 import 'package:kiem_hiep/core/hanh.dart';
@@ -91,6 +92,30 @@ void main() {
     expect(_dist(w, m), greaterThan(30));
   });
 
+  test('La Hán Trận stuns what it pulls; set to push it throws out and does not stun', () {
+    for (final push in [false, true]) {
+      final h = _hero(Hanh.kim, 20);
+      h.autoCfg.laHanPush = push;
+      final (w, m) = _field(h, 110);
+      w.input.skills.add(2);
+      _step(w, 0.3, noAttack: m);
+      if (push) {
+        expect(_dist(w, m), greaterThan(130));
+        expect(m.stunUntil, lessThan(w.time));
+      } else {
+        expect(_dist(w, m), lessThan(100));
+        expect(m.stunUntil, greaterThan(w.time));
+        expect(m.stunUntil, lessThanOrEqualTo(w.time + laHanStun));
+      }
+    }
+  });
+
+  test('La Hán Trận: the choice is saved, old saves pull', () {
+    final c = AutoConfig()..laHanPush = true;
+    expect(AutoConfig.fromJson(c.toJson()).laHanPush, isTrue);
+    expect(AutoConfig.fromJson(AutoConfig().toJson().sublist(0, 9)).laHanPush, isFalse);
+  });
+
   test('Phản chấn: blows on Kim Chung Tráo hurt the attacker', () {
     double lost(bool bell) {
       final h = _hero(Hanh.kim, 20);
@@ -145,9 +170,46 @@ void main() {
     expect(h.stats.critDmg, greaterThan(cd0 + 0.18 * 1.5 * worn.gems.length - 1e-9));
   });
 
-  test('Ngọc Thủy: three times the skill power it gave', () {
+  test('Ngọc Thủy: 0.018 a tier, Bích Thủy Am keeps 0.045', () {
     final e = gemEffect(const Gem(Hanh.thuy, 6));
     expect(e[Bonus.mpPct], closeTo(0.24, 1e-9));
-    expect(e[Bonus.skillDmg], closeTo(0.18, 1e-9));
+    expect(e[Bonus.skillDmg], closeTo(0.108, 1e-9));
+    final own = gemGives(const Gem(Hanh.thuy, 6), banMenh: true);
+    expect(own[Bonus.skillDmg], closeTo(0.27, 1e-9));
+    expect(own[Bonus.mpPct], closeTo(0.36, 1e-9));
+    expect(gemGives(const Gem(Hanh.kim, 6), banMenh: true)[Bonus.atkPct], closeTo(0.225, 1e-9));
+  });
+
+  test('Vòng Ngũ Hành: full sets count, by their lowest gem, at most six', () {
+    List<Gem> set(int n, int tier) => [for (final hn in Hanh.values) ...List.filled(n, Gem(hn, tier))];
+    expect(ngoRing(const []), (0, 0.0));
+    expect(ngoRing(List.filled(31, const Gem(Hanh.thuy, 8))).$1, 0);
+    expect(ngoRing(set(2, 8)).$2, closeTo(0.14, 1e-9));
+    expect(ngoRing(set(8, 8)).$1, 6);
+    expect(ngoRing(set(8, 8)).$2, closeTo(0.42, 1e-9));
+    // One Thô gem drags its own set down, not the other.
+    final l = set(2, 8)..remove(const Gem(Hanh.tho, 8));
+    final r = ngoRing([...l, const Gem(Hanh.tho, 1)]);
+    expect(r.$1, 2);
+    expect(r.$2, closeTo(0.07 + 0.07 / 9.5, 1e-9));
+  });
+
+  test('Vòng Ngũ Hành multiplies attack and HP', () {
+    final h = _hero(Hanh.kim, 60);
+    for (final s in Slot.values) {
+      h.equip[s] = makeItem(slot: s, level: 60, rarity: Rarity.legend, sect: h.sect, rng: math.Random(1));
+    }
+    final worn = h.equip.values.toList();
+    for (var i = 0; i < 5; i++) {
+      worn[i].gems[0] = Gem(Hanh.values[i], 8);
+    }
+    h.recompute();
+    final a = h.stats.atk, hp = h.stats.maxHp;
+    expect(h.gemRing.$1, 1);
+    // Thổ swapped for a lesser one: hpPct moves too, so only attack is compared.
+    worn[4].gems[0] = const Gem(Hanh.tho, 1);
+    h.recompute();
+    expect(a / h.stats.atk, closeTo(1.07 / (1 + 0.07 / 9.5), 1e-6));
+    expect(hp, greaterThan(h.stats.maxHp));
   });
 }

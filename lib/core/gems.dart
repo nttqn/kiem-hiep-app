@@ -62,7 +62,52 @@ const double mocGemCritDmg = 0.03;
 /// Bích Thủy Am, whose damage is nearly all skills, fully socketed at
 /// level 99 dealt 2.66M on Boss Thế Giới against Kim's and Hỏa's 7.35M and
 /// Mộc's 4.9M (its gem reworked the same day). With 0.03, 4.94M.
-const double thuyGemSkillDmg = 0.03;
+///
+/// That made it the best gem for every sect (a Bách Độc Môn lv99 hero with
+/// 31 Thiên sockets: all Thủy 12.2M lực chiến against all Kim's 7.3M, twice
+/// the damage), so 1.30.0 gives 0.018 and Bích Thủy Am alone keeps its 0.045
+/// through [thuyGemOwn].
+const double thuyGemSkillDmg = 0.018;
+
+/// What a Bích Thủy Am hero multiplies the skill power of Thủy gems by, in
+/// place of [banMenhBonus].
+const double thuyGemOwn = 2.5;
+
+/// What a gem gives a hero of its own phase ([banMenh]) or another.
+Map<Bonus, double> gemGives(Gem g, {required bool banMenh}) {
+  final e = gemEffect(g);
+  if (!banMenh) return e;
+  return {
+    for (final k in e.keys) k: e[k]! * (g.hanh == Hanh.thuy && k == Bonus.skillDmg ? thuyGemOwn : banMenhBonus),
+  };
+}
+
+/// Vòng Ngũ Hành (1.30.0): every full set of five gems, one of each phase,
+/// multiplies attack and HP in the end, by this for Thiên gems and less for
+/// a lower one (the set counts as its lowest gem). Makes all five phases
+/// worth a socket; until then nothing but Kim, Thủy and Hỏa was.
+const double ringBonus = 0.07;
+const int ringMax = 6;
+
+/// Full sets among [gems] and what they add.
+(int, double) ngoRing(Iterable<Gem?> gems) {
+  final by = [for (var i = 0; i < Hanh.values.length; i++) <int>[]];
+  for (final g in gems) {
+    if (g != null) by[g.hanh.index].add(g.tier);
+  }
+  for (final l in by) {
+    l.sort((a, b) => b - a);
+  }
+  final n = by.fold(ringMax, (m, l) => l.length < m ? l.length : m);
+  var sum = 0.0;
+  for (var k = 0; k < n; k++) {
+    sum += ringBonus * by.map((l) => gemPower(l[k])).reduce((a, b) => a < b ? a : b) / gemPower(maxGemTier);
+  }
+  return (n, sum);
+}
+
+String ringText((int, double) ring) => tr('Vòng Ngũ Hành {n}/{max}: +{p}%',
+    {'n': ring.$1, 'max': ringMax, 'p': (ring.$2 * 100).toStringAsFixed(1)});
 
 /// What one gem adds, before the bản mệnh multiplier.
 Map<Bonus, double> gemEffect(Gem g) {
@@ -78,9 +123,8 @@ Map<Bonus, double> gemEffect(Gem g) {
 
 /// Short description of a gem's effect for the UI.
 String gemEffectText(Gem g, {bool banMenh = false}) {
-  final m = banMenh ? banMenhBonus : 1.0;
-  String pct(double v) => '+${(v * m * 100).toStringAsFixed(v * m * 100 < 10 ? 1 : 0)}%';
-  final e = gemEffect(g);
+  String pct(double v) => '+${(v * 100).toStringAsFixed(v * 100 < 10 ? 1 : 0)}%';
+  final e = gemGives(g, banMenh: banMenh);
   return switch (g.hanh) {
     Hanh.kim => tr('Công lực {p0}', {'p0': pct(e[Bonus.atkPct]!)}),
     Hanh.moc => tr('Chí mạng {p0}, ST chí mạng {p1}', {'p0': pct(e[Bonus.crit]!), 'p1': pct(e[Bonus.critDmg]!)}),

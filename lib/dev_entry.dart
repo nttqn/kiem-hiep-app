@@ -65,6 +65,7 @@ import 'core/stats.dart';
 import 'core/weekly_hunt.dart';
 import 'core/world_boss.dart';
 import 'services/leaderboard.dart';
+import 'core/luan_kiem.dart';
 import 'core/tower.dart';
 import 'core/items.dart';
 import 'services/save.dart';
@@ -81,6 +82,7 @@ import 'ui/shop_screen.dart';
 import 'ui/manor_screen.dart';
 import 'ui/stats_screen.dart';
 import 'ui/endgame_screens.dart';
+import 'ui/luan_kiem_screen.dart';
 import 'core/hung_thu.dart';
 import 'core/ma_vuc.dart';
 import 'core/tam_ma.dart';
@@ -364,8 +366,11 @@ Future<void> main() async {
       if (q['pets'] == 'all') {
         for (final (id, lv) in [('turtle', 9), ('fox', 12), ('kylin', 15), ('dragon', 20)]) {
           h.petLevels[id] = lv;
+          if (q['evo'] == '1') h.petLevels[id] = 20 + lv;
+          if (q['evo'] == '1') h.petStages[id] = lv > 10 ? 2 : 1;
         }
       }
+      if (q['evo'] == '1') h.petSouls = 400;
       h.activePet = q['pet'] ?? 'tiger';
       h.recompute();
     }
@@ -664,6 +669,8 @@ Future<void> main() async {
     'tamma' => const TamMaScreen(),
     'mavuc' => const MaVucScreen(),
     'beast' => const BeastScreen(),
+    'luankiem' => const LuanKiemScreen(),
+    'lkfight' => PlayScreen.dungeon(lkDungeon(SaveService.instance.hero, int.tryParse(q['f'] ?? '') ?? huntWeekOf(vnDayKey()))),
     'tmfight' => PlayScreen.dungeon(tamMaDef(SaveService.instance.hero, int.tryParse(q['f'] ?? '') ?? 12)),
     'mvfight' => PlayScreen.dungeon(maVucFloor(int.tryParse(q['f'] ?? '') ?? 10, huntWeekOf(vnDayKey()))),
     'htfight' => PlayScreen.dungeon(beastDungeon(int.tryParse(q['f'] ?? '') ?? 2, huntWeekOf(vnDayKey()))),

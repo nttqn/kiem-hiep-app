@@ -252,6 +252,34 @@ service cloud.firestore {
       allow delete: if request.auth != null && (resource == null || resource.data.uid == request.auth.uid);
     }
 
+    // Luận Kiếm (1.30.0): one board per week and sect, times in tenths of a
+    // second. Only the week now (server time, Vietnam, counted as on the
+    // main board), no time under lkMinTenths (lib/core/luan_kiem.dart).
+    match /luankiem/{week}/{sect}/{id} {
+      function weekNow() {
+        return math.floor((request.time.toMillis() + 25200000 - 1792972800000) / 604800000) + 1;
+      }
+      function goodTime(d) {
+        return d.uid == request.auth.uid
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 24
+          && d.hanh is int && d.hanh >= 0 && d.hanh <= 4
+          && sect == 'h' + string(d.hanh)
+          && d.level is int && d.level >= 1 && d.level <= 99
+          && d.rebirths is int && d.rebirths >= 0 && d.rebirths <= 6
+          && (d.rebirths > 0 || d.level >= 40)
+          && d.ds is int && d.ds >= 400 && d.ds <= 2410
+          && d.keys().hasOnly(['uid', 'name', 'hanh', 'level', 'rebirths', 'ds', 'hs', 'updated']);
+      }
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && week.matches('[0-9]{1,4}')
+        && int(week) == weekNow()
+        && id in [request.auth.uid + '_0', request.auth.uid + '_1', request.auth.uid + '_2', request.auth.uid + '_3', request.auth.uid + '_4']
+        && goodTime(request.resource.data)
+        && !exists(/databases/$(database)/documents/lbBans/$(request.auth.uid));
+      allow delete: if request.auth != null && (resource == null || resource.data.uid == request.auth.uid);
+    }
+
     // ------------------------------------------------ Bang hội (1.13.0)
 
     // The board rows ({uid}_{slot}) of the signed-in player.

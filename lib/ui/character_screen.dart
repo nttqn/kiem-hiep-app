@@ -28,6 +28,7 @@ import 'manual_dialog.dart';
 import 'refine_tab.dart';
 import 'rename_dialog.dart';
 import 'sub_screen.dart';
+import 'stronger_dialog.dart';
 import 'theme.dart';
 import 'wardrobe_tab.dart';
 import '../core/i18n.dart';
@@ -199,7 +200,25 @@ class _CharacterScreenState extends State<CharacterScreen> {
                     ),
                   ],
                 ),
-                Text(tr('Cấp {level} · Lực chiến {p0}', {'level': h.level, 'p0': fmt(h.power)}), style: small.copyWith(color: goldLight)),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(tr('Cấp {level} · Lực chiến {p0}', {'level': h.level, 'p0': fmt(h.power)}),
+                          style: small.copyWith(color: goldLight)),
+                    ),
+                    // 1.30.0: what to raise next.
+                    LButton(
+                      label: tr('Mạnh hơn'),
+                      icon: Icons.trending_up,
+                      small: true,
+                      color: jade,
+                      onTap: () async {
+                        await showStrongerDialog(context);
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Expanded(
                   child: ListView(
@@ -490,7 +509,9 @@ class _CharacterScreenState extends State<CharacterScreen> {
                         style: small.copyWith(color: locked ? const Color(0xFFFF8A7A) : cream)),
                   ],
                 ),
-                if (h.manualOf(sk.id) case final k?)
+                if (sk.knock < 0 && !locked)
+                  _laHanChip()
+                else if (h.manualOf(sk.id) case final k?)
                   Text(tr('Bí kíp {p0} · tầng {p1}', {'p0': tr(manualKinds[k]!.name), 'p1': h.manualLevel(manualKey(sk.id, k))}),
                       style: small.copyWith(fontSize: 11, color: const Color(0xFFE0C8FF)),
                       maxLines: 1,
@@ -521,6 +542,34 @@ class _CharacterScreenState extends State<CharacterScreen> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  /// La Hán Trận pulls or pushes: tap to switch (also in Cài đặt tự đánh).
+  Widget _laHanChip() {
+    final push = h.autoCfg.laHanPush;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        h.autoCfg.laHanPush = !push;
+        _changed();
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+        decoration: BoxDecoration(
+          color: push ? const Color(0xFF8A6A1A) : jade,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: goldLight.withValues(alpha: 0.6)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(push ? tr('Đẩy') : tr('Hút'), style: small.copyWith(fontSize: 11, color: cream)),
+            const SizedBox(width: 2),
+            const Icon(Icons.swap_horiz, size: 13, color: cream),
+          ],
+        ),
       ),
     );
   }

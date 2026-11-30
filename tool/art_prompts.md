@@ -268,3 +268,23 @@ Gửi kèm `gbSpear.webp` (hoặc `gbLady.webp`) và nói "match this style exac
 > charcoal-black cape with glowing ember edges, wielding a broad curved saber
 > whose blade glows orange like molten metal, flame wisps and sparks swirling
 > at his feet. Menacing, regal, boss presence.
+
+## Linh thú tiến hóa + Linh Nguyên (1.30.0)
+
+13 pictures, one per file. Save as `art_in/pet_<id>_1.png`, `pet_<id>_2.png` and `art_in/mat_linhnguyen.png`; until then the game shows the plain pet in a glow of its phase. Attach the matching pet_<id> picture as reference so it is clearly the same animal grown up.
+
+Shared style line: "Full body, side view facing right, painted wuxia game art, crisp dark outline, rich colours, same style as the attached reference, transparent background, no text, no ground shadow, square 1024x1024."
+
+- pet_crane_1 Vân Hạc: an adult white crane, gold-tipped wings half open, wisps of cloud round its legs.
+- pet_crane_2 Cửu Tiêu Vân Hạc: a majestic crane, wings wide, long golden tail plumes, jade crown, halo of golden cloud.
+- pet_tiger_1 Hắc Vân Hổ: a grown black tiger, green-glowing stripes, dark cloud at its paws.
+- pet_tiger_2 U Minh Hổ Vương: a huge black tiger king, green spirit flames on back and tail, jade plates on its brow.
+- pet_turtle_1 Huyền Giáp Quy: an adult tortoise, spiked stone shell with gold trigrams.
+- pet_turtle_2 Huyền Vũ Thần Quy: the Black Warrior, giant tortoise with a snake coiled on its shell, glowing gold runes.
+- pet_fox_1 Tam Vĩ Tuyết Hồ: a slender snow fox with three tails, ice-blue tips, frost sparkles.
+- pet_fox_2 Cửu Vĩ Tuyết Hồ: a regal nine-tailed snow fox, tails fanned, ice crystals floating, blue moon mark on its brow.
+- pet_kylin_1 Xích Diễm Kỳ Lân: a young adult red qilin, flaming mane, golden horns.
+- pet_kylin_2 Thánh Hỏa Kỳ Lân: a great qilin in white-gold holy fire, golden scales, long antlers.
+- pet_dragon_1 Ngân Long: a silver dragon, longer body, small antlers, pale lightning.
+- pet_dragon_2 Cửu Thiên Thần Long: a mighty white-gold eastern dragon, great antlers, golden mane, coiling through clouds.
+- mat_linhnguyen: item icon, a glowing pale-green spirit orb with a paw-shaped light inside, soft leaves of light round it, transparent background, 512x512.

@@ -59,6 +59,8 @@ import 'prologue.dart';
 import 'shop_screen.dart';
 import '../core/premium.dart';
 import '../services/purchase.dart';
+import 'luan_kiem_screen.dart' show settleLuanKiem;
+import 'stronger_dialog.dart';
 import 'theme.dart';
 import 'title_screen.dart';
 import 'week_goals_dialog.dart';
@@ -115,6 +117,7 @@ class _TownScreenState extends State<TownScreen> {
     if (mounted && h.newbieReady(vnDayKey())) await showNewbieDialog(context);
     await _huntReward();
     await _fishReward();
+    await _lkReward();
     // Bought on the title screen, before a hero was open.
     // ...and purchases a sync gave back (a save from another phone had lost them).
     final back = CloudSave.instance.restoredGrants.join('\n');
@@ -228,6 +231,13 @@ class _TownScreenState extends State<TownScreen> {
     await SaveService.instance.save();
     if (lines.isEmpty || !mounted) return;
     await _gotDialog(tr('Thưởng Câu cá tuần'), lines.first, lines.skip(1).toList());
+  }
+
+  /// Last week's Luận Kiếm place and its reward (1.30.0).
+  Future<void> _lkReward() async {
+    final lines = await settleLuanKiem();
+    if (lines.isEmpty || !mounted) return;
+    await _gotDialog(tr('Thưởng Luận Kiếm'), lines.first, lines.skip(1).toList());
   }
 
   /// Last week's Săn quái place and its reward, once the board can be
@@ -519,7 +529,17 @@ class _TownScreenState extends State<TownScreen> {
                   ),
                 ),
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng')))],
+        actions: [
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await showStrongerDialog(context);
+              if (mounted) setState(() {});
+            },
+            child: Text(tr('Gợi ý mạnh hơn')),
+          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng'))),
+        ],
       ),
     );
   }

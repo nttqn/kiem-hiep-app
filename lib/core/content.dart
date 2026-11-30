@@ -1,6 +1,7 @@
 import 'arena.dart';
 import 'gold_boss.dart';
 import 'hanh.dart';
+import 'hero.dart' show HeroData;
 import 'luan_hoi.dart';
 import 'i18n.dart';
 
@@ -575,6 +576,8 @@ class DungeonDef {
     this.beast = 0,
     this.beastName = '',
     this.dummy = false,
+    this.fair = 0,
+    this.fairHero,
   });
 
   final String id;
@@ -655,6 +658,12 @@ class DungeonDef {
   /// Mộc nhân luyện công (1.27.0, dummy.dart).
   final bool dummy;
   bool get isDummy => dummy;
+
+  /// Luận Kiếm week (1.30.0, luan_kiem.dart, 0 for none), fought as
+  /// [fairHero] in place of the player's own hero.
+  final int fair;
+  final HeroData? fairHero;
+  bool get isFair => fair > 0;
 
   MapDef get map => mapById[mapId]!;
 

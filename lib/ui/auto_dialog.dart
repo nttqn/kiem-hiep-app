@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/auto_config.dart';
+import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../services/save.dart';
 import 'theme.dart';
@@ -62,6 +63,13 @@ Future<void> showAutoSettings(BuildContext context, HeroData h) async {
                         set(() => c.skillsOff.contains(i) ? c.skillsOff.remove(i) : c.skillsOff.add(i));
                       }),
                 ]),
+                if (h.hanh == Hanh.kim) ...[
+                  head(tr('La Hán Trận')),
+                  Wrap(children: [
+                    chip(tr('Hút quái về, choáng 1 giây'), !c.laHanPush, () => set(() => c.laHanPush = false)),
+                    chip(tr('Đẩy quái ra xa'), c.laHanPush, () => set(() => c.laHanPush = true)),
+                  ]),
+                ],
                 head(tr('Uống thuốc Sinh lực khi dưới')),
                 Wrap(children: [
                   for (final v in autoHpSteps) chip(pct(v), c.hpPot == v, () => set(() => c.hpPot = v)),
@@ -89,7 +97,8 @@ Future<void> showAutoSettings(BuildContext context, HeroData h) async {
                 ? null
                 : () => set(() => h.autoCfg = AutoConfig()
                   ..points = c.points
-                  ..gear = c.gear),
+                  ..gear = c.gear
+                  ..laHanPush = c.laHanPush),
             child: Text(tr('Mặc định')),
           ),
           TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Xong'))),
