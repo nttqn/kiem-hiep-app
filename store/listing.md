@@ -62,6 +62,7 @@ Hỗ trợ: trungsmail@gmail.com
 • Kim Cang Tự: La Hán Trận hút quái về sát thân; Kim Chung Tráo phản chấn sát thương.
 • Ngọc Mộc thêm sát thương chí mạng; ngọc Thủy uy lực kỹ năng gấp 3.
 • Lôi đài, Tỉ thí, Bang chiến: cùng lực chiến thì mọi phái cơ hội như nhau.
+• Song Bội Đan và đan bùa lợi khác: cộng dồn tối đa 12 giờ (trước 6).
 
 ## What's new (1.29.0, en-US)
 1.29.0 · Five-sect balance
@@ -69,6 +70,7 @@ Hỗ trợ: trungsmail@gmail.com
 • Kim Cang Temple: Arhat Formation pulls monsters in; Golden Bell Shield sends damage back.
 • Wood gems add crit damage; Water gems give 3x skill power.
 • Arena, Spar, Guild War: at equal Power every sect has the same chance.
+• Double Pill and other buff pills: time now stacks up to 12 hours (was 6).
 
 ## 更新內容（1.29.0，zh-TW）
 1.29.0 · 五大門派平衡
@@ -76,6 +78,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 金剛寺：羅漢陣將怪物吸到身前；金鐘罩反震傷害。
 • 木寶石新增暴擊傷害；水寶石技能威力 3 倍。
 • 擂台、切磋、幫戰：戰力相同時各派機會均等。
+• 雙倍丹及其他增益丹藥：時間最多累積 12 小時（原為 6 小時）。
 
 ## 업데이트 내용 (1.29.0, ko-KR)
 1.29.0 · 5대 문파 밸런스
@@ -83,6 +86,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 금강사: 나한진이 몬스터를 끌어당김, 금종조가 피해를 반사.
 • 목 보석에 치명타 피해 추가, 수 보석 스킬 위력 3배.
 • 뇌대·비무·방회전: 전투력이 같으면 모든 문파의 기회가 같음.
+• 쌍배단 등 버프 단약: 시간이 최대 12시간까지 누적(기존 6시간).
 
 ## Có gì mới (bản 1.28.1, ≤ 500 ký tự)
 1.28.1
