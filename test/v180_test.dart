@@ -345,6 +345,18 @@ void main() {
       expect(h.convertGem(const Gem(Hanh.kim, 5), Hanh.hoa, 1), isFalse, reason: 'one left');
     });
 
+    test('Chuyển hệ: Thiên goes one for one, for a million lượng each', () {
+      final h = _hero()..gold = 2500000;
+      h.addGem(const Gem(Hanh.kim, 8), 3);
+      expect(h.convertGem(const Gem(Hanh.kim, 8), Hanh.thuy, 3), isFalse, reason: 'gold for two only');
+      expect(h.convertGem(const Gem(Hanh.kim, 8), Hanh.thuy, 2), isTrue);
+      expect(h.gemCount(const Gem(Hanh.kim, 8)), 1);
+      expect(h.gemCount(const Gem(Hanh.thuy, 8)), 2);
+      expect(h.gold, 500000);
+      expect(convertRatio(7), 2);
+      expect(convertCost(7), 4900);
+    });
+
     test('Luyện hóa: Thần/Tiên/Thánh into Tinh Thạch, 50 a week', () {
       final h = _hero();
       h.addGem(const Gem(Hanh.tho, 5), 1000);

@@ -3719,5 +3719,7 @@
  "Hoàn phẩm": "Refund",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "Remove Immortal grade {tien} from {itName} (back to grade 0). Get back {p0}% of the Immortal Jade used; gold is not refunded.",
  "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "Grade refunded: +{jade} Immortal Jade.",
- "Khiên nổ!": "Shield burst!"
+ "Khiên nổ!": "Shield burst!",
+ "Đổi {p0} {gName} lấy {n} {p1}, tốn {cost} lượng?": "Trade {p0} {gName} for {n} {p1}, for {cost} gold?",
+ "Sang:": "To:"
 }

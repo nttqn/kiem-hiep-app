@@ -3719,5 +3719,7 @@
  "Hoàn phẩm": "선품 환원",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "{itName}의 선품 {tien}을(를) 제거합니다(선품 0으로). 사용한 선옥의 {p0}%를 돌려받으며, 은량은 반환되지 않습니다.",
  "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "선품 환원 완료: 선옥 +{jade}.",
- "Khiên nổ!": "방패 폭발!"
+ "Khiên nổ!": "방패 폭발!",
+ "Đổi {p0} {gName} lấy {n} {p1}, tốn {cost} lượng?": "{gName} {p0}개를 {p1} {n}개로 교환하고 {cost}냥을 쓰시겠습니까?",
+ "Sang:": "교환 대상:"
 }

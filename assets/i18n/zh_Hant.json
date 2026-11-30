@@ -3719,5 +3719,7 @@
  "Hoàn phẩm": "退仙品",
  "Tháo Tiên {tien} của {itName} (món về Tiên 0). Nhận lại {p0}% Tiên Ngọc đã dùng; lượng không hoàn.": "移除{itName}的仙品 {tien}（回到仙品 0）。返還已用仙玉的 {p0}%，銀兩不返還。",
  "Đã hoàn Tiên phẩm: +{jade} Tiên Ngọc.": "已退仙品：+{jade} 仙玉。",
- "Khiên nổ!": "土盾爆裂！"
+ "Khiên nổ!": "土盾爆裂！",
+ "Đổi {p0} {gName} lấy {n} {p1}, tốn {cost} lượng?": "以 {p0} 顆{gName}換 {n} 顆{p1}，花費 {cost} 兩？",
+ "Sang:": "換為："
 }

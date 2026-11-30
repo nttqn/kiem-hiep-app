@@ -24,8 +24,12 @@ class FusePlan {
 // ---------------------------------------------------------------- chuyển hệ
 
 /// Gems of one phase given for one of another, and the gold for each made.
-const int convertRatio = 2;
-int convertCost(int tier) => 100 * tier * tier;
+/// Thiên (after 1.29.0, players' request) goes one for one: each has a
+/// Tinh Phách in it and 1.29.0 changed what Mộc and Thủy gems are worth.
+/// Its fee keeps it from being swapped back and forth every day. Lower
+/// tiers stay two for one, so the bag's other phases don't all count.
+int convertRatio(int tier) => tier >= maxGemTier ? 1 : 2;
+int convertCost(int tier) => tier >= maxGemTier ? 1000000 : 100 * tier * tier;
 
 // ---------------------------------------------------------------- luyện hóa
 
@@ -92,13 +96,13 @@ extension GemExtras on HeroData {
     return true;
   }
 
-  /// [n] gems of [to] for [convertRatio]·n of [from] (same tier).
+  /// [n] gems of [to] for [convertRatio] times n of [from] (same tier).
   bool convertGem(Gem from, Hanh to, int n) {
     if (n <= 0 || to == from.hanh) return false;
     final cost = convertCost(from.tier) * n;
-    if (gold < cost || gemCount(from) < n * convertRatio) return false;
+    if (gold < cost || gemCount(from) < n * convertRatio(from.tier)) return false;
     gold -= cost;
-    takeGem(from, n * convertRatio);
+    takeGem(from, n * convertRatio(from.tier));
     addGem(Gem(to, from.tier), n);
     return true;
   }

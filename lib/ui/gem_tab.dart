@@ -440,15 +440,46 @@ class _GemTabState extends State<GemTab> {
     });
   }
 
-  /// Chuyển hệ: two gems of one phase for one of another, same tier.
+  /// Chuyển hệ: gems of one phase for another, same tier: two for one, or
+  /// one for one for Thiên (asks first, as the fee is high).
   Future<void> _convertDialog() async {
     var from = Hanh.values.firstWhere((hn) => hn != h.hanh);
     var to = h.hanh;
     var tier = 5;
+    Future<void> convert(Gem g, Hanh to, int n, StateSetter set) async {
+      final p = {
+        'p0': n * convertRatio(g.tier),
+        'gName': tr(g.name),
+        'n': n,
+        'p1': tr(Gem(to, g.tier).name),
+      };
+      if (g.tier >= maxGemTier) {
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            backgroundColor: lacquer,
+            title: Text(tr('Chuyển hệ ngọc'), style: titleStyle(20)),
+            content: Text(
+                tr('Đổi {p0} {gName} lấy {n} {p1}, tốn {cost} lượng?', {...p, 'cost': fmt(convertCost(g.tier) * n)}),
+                style: body),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
+              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Đổi'))),
+            ],
+          ),
+        );
+        if (ok != true || !mounted) return;
+      }
+      if (h.convertGem(g, to, n)) {
+        _changed(tr('Đã đổi {p0} {gName} lấy {n} {p1}.', p));
+        set(() {});
+      }
+    }
+
     await _dialog(tr('Chuyển hệ ngọc'), (set) {
       final g = Gem(from, tier);
       final have = h.gemCount(g);
-      final most = have ~/ convertRatio;
+      final most = have ~/ convertRatio(tier);
       Widget go(int n) => Padding(
             padding: const EdgeInsets.only(right: 6),
             child: LButton(
@@ -456,28 +487,23 @@ class _GemTabState extends State<GemTab> {
               small: true,
               color: const Color(0xFF3A6A8A),
               enabled: n > 0 && n <= most && h.gold >= convertCost(tier) * n && from != to,
-              onTap: () {
-                if (h.convertGem(g, to, n)) {
-                  _changed(tr('Đã đổi {p0} {gName} lấy {n} {p1}.', {'p0': n * convertRatio, 'gName': tr(g.name), 'n': n, 'p1': tr(Gem(to, tier).name)}));
-                  set(() {});
-                }
-              },
+              onTap: () => convert(g, to, n, set),
             ),
           );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(tr('{convertRatio} viên hệ này đổi 1 viên hệ khác cùng bậc, thêm {p0} lượng mỗi viên.', {'convertRatio': convertRatio, 'p0': fmt(convertCost(tier))}), style: body),
+          Text(tr('{convertRatio} viên hệ này đổi 1 viên hệ khác cùng bậc, thêm {p0} lượng mỗi viên.', {'convertRatio': convertRatio(tier), 'p0': fmt(convertCost(tier))}), style: body),
           const SizedBox(height: 6),
           Text(tr('Bậc:'), style: body),
-          Wrap(children: [for (var t = 1; t <= maxGemTier; t++) _choice(gemTierNames[t - 1], tier == t, () => set(() => tier = t))]),
+          Wrap(children: [for (var t = 1; t <= maxGemTier; t++) _choice(tr(gemTierNames[t - 1]), tier == t, () => set(() => tier = t))]),
           Text(tr('Đổi từ:'), style: body),
           Wrap(children: [
             for (final hn in Hanh.values)
               _choice('${tr(hn.label)} (${h.gemCount(Gem(hn, tier))})', from == hn, () => set(() => from = hn), color: hanhColor(hn)),
           ]),
-          Text('Sang:', style: body),
+          Text(tr('Sang:'), style: body),
           Wrap(children: [
             for (final hn in Hanh.values)
               if (hn != from)
@@ -485,6 +511,8 @@ class _GemTabState extends State<GemTab> {
           ]),
           const SizedBox(height: 6),
           Row(children: [go(1), go(10), go(most)]),
+          if (most > 0 && h.gold < convertCost(tier))
+            Text(tr('Thiếu lượng'), style: small.copyWith(color: const Color(0xFFFF9A8A))),
         ],
       );
     });
