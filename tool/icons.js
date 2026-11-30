@@ -19,6 +19,7 @@ const sheets = {
   pills: ['pill_songboi', 'pill_tubao', 'pill_cuongluc', 'pill_kimcang', 'pill_taytuy'],
   // Single icons.
   pill_hoixuan: ['pill_hoixuan'],
+  mat_linhnguyen: ['mat_linhnguyen'],
   consumables: ['item_hp', 'item_mp', 'item_tienngoc', 'item_tbd'],
   herbs: ['herb_1', 'herb_2', 'herb_3', 'herb_4', 'herb_5'],
   skills_kim: ['sk_kim1', 'sk_kim2', 'sk_kim3', 'sk_kim4', 'sk_kim5', 'sk_kim6', 'sk_kim7'],
