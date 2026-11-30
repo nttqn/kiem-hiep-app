@@ -3819,5 +3819,13 @@
  "Vòng Ngũ Hành": "오행환",
  "Cứ đủ 5 ngọc khác hệ (Kim, Mộc, Thủy, Hỏa, Thổ) trên đồ đang mặc là một bộ, tối đa {max} bộ. Bộ ngọc Thiên tăng {p}% công lực và sinh lực, nhân sau cùng; bộ có ngọc thấp hơn tính theo viên thấp nhất.": "착용 장비에 서로 다른 오행(금·목·수·화·토) 보석 5개가 모일 때마다 한 세트, 최대 {max}세트. 천 단계 세트는 최종 공격력과 생명력 +{p}%. 낮은 보석이 있으면 가장 낮은 보석 기준으로 계산.",
  "{hanh}: {n} viên": "{hanh}: {n}개",
- "Vòng Ngũ Hành {n}/{max}: +{p}%": "오행환 {n}/{max}: +{p}%"
+ "Vòng Ngũ Hành {n}/{max}: +{p}%": "오행환 {n}/{max}: +{p}%",
+ "Hồi chiêu thực tế: {p0}s (đã giảm {p1}%)": "실제 재사용 대기: {p0}초({p1}% 감소)",
+ "Tầm đánh: {p0}": "사거리: {p0}",
+ "Bán kính: {p0}": "반경: {p0}",
+ "Xuyên qua mục tiêu": "대상을 관통",
+ "Choáng {p0}s (boss kháng phần lớn)": "{p0}초 기절(보스는 대부분 저항)",
+ "Làm chậm {p0}% trong {p1}s": "{p1}초간 {p0}% 감속",
+ "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "중독: {p1}초간 매초 공격력의 {p0}%",
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "화상: {p1}초간 매초 공격력의 {p0}%"
 }

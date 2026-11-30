@@ -3819,5 +3819,13 @@
  "Vòng Ngũ Hành": "五行環",
  "Cứ đủ 5 ngọc khác hệ (Kim, Mộc, Thủy, Hỏa, Thổ) trên đồ đang mặc là một bộ, tối đa {max} bộ. Bộ ngọc Thiên tăng {p}% công lực và sinh lực, nhân sau cùng; bộ có ngọc thấp hơn tính theo viên thấp nhất.": "所穿裝備上每湊齊 5 顆不同五行的寶石（金、木、水、火、土）為一組，最多 {max} 組。天階一組最終攻擊與生命 +{p}%；含較低階寶石的組以最低一顆計算。",
  "{hanh}: {n} viên": "{hanh}：{n} 顆",
- "Vòng Ngũ Hành {n}/{max}: +{p}%": "五行環 {n}/{max}：+{p}%"
+ "Vòng Ngũ Hành {n}/{max}: +{p}%": "五行環 {n}/{max}：+{p}%",
+ "Hồi chiêu thực tế: {p0}s (đã giảm {p1}%)": "實際冷卻：{p0} 秒（已縮短 {p1}%）",
+ "Tầm đánh: {p0}": "攻擊距離：{p0}",
+ "Bán kính: {p0}": "半徑：{p0}",
+ "Xuyên qua mục tiêu": "貫穿目標",
+ "Choáng {p0}s (boss kháng phần lớn)": "暈眩 {p0} 秒（首領抵抗大半）",
+ "Làm chậm {p0}% trong {p1}s": "減速 {p0}%，持續 {p1} 秒",
+ "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "中毒：每秒 {p0}% 攻擊，持續 {p1} 秒",
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "灼燒：每秒 {p0}% 攻擊，持續 {p1} 秒"
 }

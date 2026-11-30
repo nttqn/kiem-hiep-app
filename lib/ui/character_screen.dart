@@ -27,6 +27,7 @@ import 'gold_tab.dart';
 import 'manual_dialog.dart';
 import 'refine_tab.dart';
 import 'rename_dialog.dart';
+import 'skill_dialog.dart';
 import 'sub_screen.dart';
 import 'stronger_dialog.dart';
 import 'theme.dart';
@@ -484,7 +485,12 @@ class _CharacterScreenState extends State<CharacterScreen> {
     final sk = s.skills[i];
     final lv = h.skillLv[i];
     final locked = !h.skillOpen(i);
-    return Panel(
+    void info() => showSkillInfo(context, h, i, _skillNumbers);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: info,
+      onLongPress: info,
+      child: Panel(
       padding: const EdgeInsets.all(8),
       border: sk.ultimate ? (locked ? const Color(0xFF8A3A2A) : seal) : (lv > 0 ? gold : const Color(0xFF6A5A4A)),
       child: Row(
@@ -492,7 +498,21 @@ class _CharacterScreenState extends State<CharacterScreen> {
           SizedBox(
             width: 52,
             height: 52,
-            child: SkillIcon(sk, h.hanh, locked: locked),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SkillIcon(sk, h.hanh, locked: locked),
+                // Tap the card for the full description.
+                const Positioned(
+                  right: -1,
+                  bottom: -1,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: lacquer),
+                    child: Icon(Icons.info, size: 18, color: goldLight),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -542,6 +562,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
             ],
           ),
         ],
+      ),
       ),
     );
   }

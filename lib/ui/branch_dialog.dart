@@ -86,7 +86,7 @@ Widget _card(BuildContext context, HeroData h, BranchDef b, int i, VoidCallback 
         Text(tr(b.desc), style: small.copyWith(fontSize: 11)),
         const SizedBox(height: 4),
         for (final m in b.mods)
-          Text('• ${skills[m.skill]?.name ?? m.skill}: ${m.note}', style: small.copyWith(fontSize: 11, color: cream)),
+          Text('• ${tr(skills[m.skill]?.name ?? m.skill)}: ${tr(m.note)}', style: small.copyWith(fontSize: 11, color: cream)),
         const SizedBox(height: 4),
         Text(
           tr('Nội công: {p0}', {'p0': [for (final e in branchBonus(b, taken ? h.branchLv : 1).entries) branchBonusLabel(e.key, e.value)].join(', ')}),

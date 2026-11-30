@@ -3819,5 +3819,13 @@
  "Vòng Ngũ Hành": "Five-Element Ring",
  "Cứ đủ 5 ngọc khác hệ (Kim, Mộc, Thủy, Hỏa, Thổ) trên đồ đang mặc là một bộ, tối đa {max} bộ. Bộ ngọc Thiên tăng {p}% công lực và sinh lực, nhân sau cùng; bộ có ngọc thấp hơn tính theo viên thấp nhất.": "Every 5 gems of different elements (Metal, Wood, Water, Fire, Earth) on worn gear make a set, up to {max} sets. A Heavenly set multiplies final attack and HP by +{p}%; a set with lower gems counts as its lowest one.",
  "{hanh}: {n} viên": "{hanh}: {n}",
- "Vòng Ngũ Hành {n}/{max}: +{p}%": "Five-Element Ring {n}/{max}: +{p}%"
+ "Vòng Ngũ Hành {n}/{max}: +{p}%": "Five-Element Ring {n}/{max}: +{p}%",
+ "Hồi chiêu thực tế: {p0}s (đã giảm {p1}%)": "Actual cooldown: {p0}s ({p1}% shorter)",
+ "Tầm đánh: {p0}": "Range: {p0}",
+ "Bán kính: {p0}": "Radius: {p0}",
+ "Xuyên qua mục tiêu": "Pierces targets",
+ "Choáng {p0}s (boss kháng phần lớn)": "Stuns for {p0}s (bosses resist most of it)",
+ "Làm chậm {p0}% trong {p1}s": "Slows by {p0}% for {p1}s",
+ "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "Poison: {p0}% attack per second for {p1}s",
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "Burn: {p0}% attack per second for {p1}s"
 }

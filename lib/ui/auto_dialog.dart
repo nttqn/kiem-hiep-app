@@ -53,13 +53,13 @@ Future<void> showAutoSettings(BuildContext context, HeroData h) async {
                 head(tr('Ưu tiên mục tiêu')),
                 Wrap(children: [
                   for (final t in AutoTarget.values)
-                    chip(autoTargetNames[t]!, c.target == t, () => set(() => c.target = t)),
+                    chip(tr(autoTargetNames[t]!), c.target == t, () => set(() => c.target = t)),
                 ]),
                 head(tr('Chiêu được dùng khi tự đánh (chạm để bật/tắt)')),
                 Wrap(children: [
                   for (var i = 0; i < sk.length; i++)
                     if (!sk[i].isPassive)
-                      chip(sk[i].name, !c.skillsOff.contains(i), () {
+                      chip(tr(sk[i].name), !c.skillsOff.contains(i), () {
                         set(() => c.skillsOff.contains(i) ? c.skillsOff.remove(i) : c.skillsOff.add(i));
                       }),
                 ]),
