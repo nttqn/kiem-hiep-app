@@ -25,14 +25,45 @@ class UpdateService {
   static final UpdateService instance = UpdateService._();
 
   bool _checked = false;
+  bool _busy = false;
 
+  /// The last `min` read from the server, kept so that a phone that is slow
+  /// or offline at start is still held back.
+  static const _minKey = 'app_min';
+
+  /// Called whenever the title screen opens. The required-update check runs
+  /// every time, the offer of a newer build once a start.
   Future<void> check(BuildContext context) async {
-    if (_checked || kIsWeb || !Platform.isAndroid) return;
-    _checked = true;
+    if (_busy || kIsWeb || !Platform.isAndroid) return;
+    _busy = true;
+    try {
+      await _check(context);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<void> _check(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!context.mounted) return;
+    // The remembered `min` blocks at once, before a hero can be opened; the
+    // server's answer lifts it if the developer has lowered `min` since.
+    if (mustUpdate(appVersion, prefs.getString(_minKey))) {
+      final min = _fetchMin(prefs);
+      await _block(context, null, lift: min.then((m) => m != null && !mustUpdate(appVersion, m)));
+      return;
+    }
     // Read first and on its own (1.16.2): before, `min` was only read once
     // Play said a newer build was out, which lags a day or more, and the
     // Play sheet could be closed to keep playing.
-    final min = await _minVersion();
+    final min = await _fetchMin(prefs);
+    if (mustUpdate(appVersion, min)) {
+      // Already in a hero: the remembered `min` blocks the next title screen.
+      if (context.mounted) await _block(context, null);
+      return;
+    }
+    if (_checked) return;
+    _checked = true;
     AppUpdateInfo? info;
     try {
       info = await InAppUpdate.checkForUpdate().timeout(const Duration(seconds: 8));
@@ -40,14 +71,9 @@ class UpdateService {
       // Not installed from Play (a sideloaded or debug build), or offline.
       debugPrint('update check: $e');
     }
-    if (mustUpdate(appVersion, min)) {
-      if (context.mounted) await _block(context, info);
-      return;
-    }
     if (info == null) return;
     final available = info.updateAvailability == UpdateAvailability.updateAvailable;
     if (!available) return;
-    final prefs = await SharedPreferences.getInstance();
     final today = vnDayKey();
     final plan = updatePlan(
       available: true,
@@ -109,28 +135,38 @@ class UpdateService {
   /// screen is covered by a dialog that Back and taps outside cannot close.
   /// "Cập nhật" runs Play's update when Play already knows of it, otherwise
   /// opens the game's Play page; coming back without updating stays here.
-  Future<void> _block(BuildContext context, AppUpdateInfo? info) async {
+  ///
+  /// [lift] answering true takes the dialog down again.
+  Future<void> _block(BuildContext context, AppUpdateInfo? info, {Future<bool>? lift}) async {
     Analytics.instance.log('update_prompt', {'force': 1, 'hard': 1});
-    await SaveService.instance.save();
-    if (!context.mounted) return;
+    final nav = Navigator.of(context, rootNavigator: true);
+    ModalRoute<void>? mine;
+    // Its own route, not a pop: a sync choice may have opened above it.
+    lift?.then((ok) {
+      final r = mine;
+      if (ok && r != null && r.isActive && nav.mounted) nav.removeRoute(r);
+    });
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => PopScope(
-        canPop: false,
-        child: AlertDialog(
-          backgroundColor: lacquer,
-          title: Text(tr('Cần cập nhật'), style: titleStyle(20)),
-          content: Text(
-            tr('Phiên bản {appVersion} đã cũ. Hãy cập nhật bản mới trên Google Play để tiếp tục chơi. '
-            'Nhân vật và đồ đạc được giữ nguyên.', {'appVersion': appVersion}),
-            style: body,
+      builder: (ctx) {
+        mine = ModalRoute.of(ctx);
+        return PopScope(
+          canPop: false,
+          child: AlertDialog(
+            backgroundColor: lacquer,
+            title: Text(tr('Cần cập nhật'), style: titleStyle(20)),
+            content: Text(
+              tr('Phiên bản {appVersion} đã cũ. Hãy cập nhật bản mới trên Google Play để tiếp tục chơi. '
+              'Nhân vật và đồ đạc được giữ nguyên.', {'appVersion': appVersion}),
+              style: body,
+            ),
+            actions: [
+              TextButton(onPressed: () => _updateNow(info), child: Text(tr('Cập nhật'))),
+            ],
           ),
-          actions: [
-            TextButton(onPressed: () => _updateNow(info), child: Text(tr('Cập nhật'))),
-          ],
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -158,14 +194,26 @@ class UpdateService {
     }
   }
 
-  Future<String?> _minVersion() async {
+  /// `min` from the server, remembered; null when it can't be read. Waits
+  /// for Firebase first: until 1.30.0 this ran in the title screen's first
+  /// frame, before Firebase was up, so a cold start never saw `min`.
+  Future<String?> _fetchMin(SharedPreferences prefs) async {
+    await CloudSave.instance.ready;
     if (!CloudSave.instance.available) return null;
-    try {
-      final doc = await FirebaseFirestore.instance.doc('config/app').get().timeout(const Duration(seconds: 6));
-      final v = doc.data()?['min'];
-      return v is String ? v : null;
-    } catch (_) {
-      return null;
+    for (var i = 0; i < 2; i++) {
+      try {
+        final doc = await FirebaseFirestore.instance
+            .doc('config/app')
+            .get(const GetOptions(source: Source.server))
+            .timeout(const Duration(seconds: 10));
+        final v = doc.data()?['min'];
+        final min = v is String ? v.trim() : '';
+        await prefs.setString(_minKey, min);
+        return min;
+      } catch (e) {
+        debugPrint('min version: $e');
+      }
     }
+    return null;
   }
 }

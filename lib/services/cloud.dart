@@ -9,9 +9,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../app_version.dart';
 import '../core/clock.dart';
 import '../core/hero.dart';
 import '../core/premium.dart';
+import '../core/version.dart';
 import 'analytics.dart';
 import 'chat.dart';
 import 'leaderboard.dart';
@@ -37,6 +39,9 @@ class CloudSave extends ChangeNotifier {
   User? user;
   String? message;
   DateTime? lastSync;
+
+  /// The cloud copies were read and compared since signing in.
+  bool _pulled = false;
 
   /// Slots whose newer cloud copy waits for the player to choose.
   final List<int> conflicts = [];
@@ -71,8 +76,18 @@ class CloudSave extends ChangeNotifier {
 
   bool get isApplePlatform => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
+  final Completer<void> _ready = Completer<void>();
+
+  /// Done once [init] knows whether Firebase is there ([available]).
+  Future<void> get ready => _ready.future;
+
+  void _readyDone() {
+    if (!_ready.isCompleted) _ready.complete();
+  }
+
   Future<void> init() async {
     if (kIsWeb) {
+      _readyDone();
       _clockDone();
       return;
     }
@@ -84,9 +99,11 @@ class CloudSave extends ChangeNotifier {
       await Firebase.initializeApp(options: isApplePlatform ? _iosOptions : null)
           .timeout(const Duration(seconds: 8));
       available = true;
+      _readyDone();
       unawaited(Analytics.instance.setLang(currentLang.code));
     } catch (e) {
       debugPrint('cloud save off: $e');
+      _readyDone();
       _clockDone();
       return;
     }
@@ -214,6 +231,7 @@ class CloudSave extends ChangeNotifier {
       if (_googleReady) await GoogleSignIn.instance.signOut();
     } catch (_) {}
     user = null;
+    _pulled = false;
     conflicts.clear();
     switchPending = false;
     cloudSlots.clear();
@@ -314,6 +332,7 @@ class CloudSave extends ChangeNotifier {
         playSeconds: (m['playSeconds'] as num?)?.toDouble() ?? 0,
         rebirths: (m['rebirths'] as num?)?.toInt() ?? 0,
         oldNames: [for (final v in m['oldNames'] as List? ?? const []) '$v'],
+        ver: (m['ver'] as num?)?.toInt() ?? 0,
       )
     );
   }
@@ -335,6 +354,7 @@ class CloudSave extends ChangeNotifier {
     if (!available || user == null || busy) return;
     final save = SaveService.instance;
     final uid = user!.uid;
+    _pulled = false;
     if (save.owner != uid) {
       // Another account's heroes are here: ask before anything moves.
       if (save.owner != null && save.hasHeroes) {
@@ -372,6 +392,7 @@ class CloudSave extends ChangeNotifier {
       final local = [for (final h in save.slots) h == null ? null : _info(h)];
       final plan = planSync(local, [for (var i = 0; i < slotCount; i++) cloudSlots[i]]);
       conflicts.clear();
+      _pulled = true;
       for (var i = 0; i < slotCount; i++) {
         switch (plan[i]) {
           case SlotAction.upload:
@@ -381,7 +402,7 @@ class CloudSave extends ChangeNotifier {
           case SlotAction.ask:
             conflicts.add(i);
           case SlotAction.none:
-            break;
+            if (save.slots[i] != null && _newerThanGame(i)) message = _newerMessage;
         }
       }
       await _reapplyGrants();
@@ -470,16 +491,33 @@ class CloudSave extends ChangeNotifier {
     }
   }
 
+  /// The cloud copy of [slot] was written by a newer version of the game:
+  /// this one would clip it, and firestore.rules would refuse the write.
+  bool _newerThanGame(int slot) => (cloudSlots[slot]?.ver ?? 0) > saveVersionOf(appVersion);
+
+  String get _newerMessage => tr('Bản lưu trên mây do phiên bản mới hơn ghi. Hãy cập nhật game để lưu tiếp lên mây.');
+
   Future<void> _upload(int slot, HeroData h) async {
     // Never into an account these heroes do not belong to.
     if (SaveService.instance.owner != user?.uid) return;
     // Nor a hero another phone has taken over (1.8.1).
     if (Presence.instance.blocks(slot)) return;
+    if (_newerThanGame(slot)) {
+      message = _newerMessage;
+      return;
+    }
+    // Only once compared with the cloud: uploaded blind, the copy keeps its
+    // own number and the rules refuse it over a newer one.
+    final now = saveVersionOf(appVersion);
+    if (_pulled && !conflicts.contains(slot) && h.saveVer < now) {
+      h.saveVer = now;
+      await SaveService.instance.writeSlot(slot);
+    }
     final info = _info(h);
     final old = cloudSlots[slot];
     if (old == null || old.data != info.data) {
       if (old != null && wouldLose(old, info)) await _stash(slot, old);
-      await _slots.doc('$slot').set(_doc(info));
+      await _slots.doc('$slot').set({..._doc(info), if (info.ver > 0) 'ver': info.ver});
       cloudSlots[slot] = info;
     }
     await Leaderboard.instance.submit(slot, h);

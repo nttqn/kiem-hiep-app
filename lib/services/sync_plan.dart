@@ -4,8 +4,10 @@ library;
 
 import 'dart:convert';
 
+import '../app_version.dart';
 import '../core/hero.dart';
 import '../core/i18n.dart';
+import '../core/version.dart';
 
 /// The few facts about one copy of a slot that sync decisions need.
 class SlotInfo {
@@ -18,6 +20,7 @@ class SlotInfo {
     this.playSeconds = 0,
     this.rebirths = 0,
     this.oldNames = const [],
+    this.ver = 0,
   });
 
   factory SlotInfo.ofHero(HeroData h) => SlotInfo(
@@ -29,6 +32,7 @@ class SlotInfo {
         playSeconds: h.playSeconds,
         rebirths: h.rebirths,
         oldNames: h.oldNames,
+        ver: h.saveVer,
       );
 
   /// Ms since epoch of the last write.
@@ -44,6 +48,9 @@ class SlotInfo {
 
   /// Names the hero wore before a rename.
   final List<String> oldNames;
+
+  /// Save number of the game that wrote it ([saveVersionOf]).
+  final int ver;
 
   /// "Cấp 50", with the rebirth count when there is one.
   String get levelText => rebirths > 0 ? tr('Cấp {level} · Chuyển sinh {rebirths}', {'level': level, 'rebirths': rebirths}) : tr('Cấp {level}', {'level': level});
@@ -97,6 +104,10 @@ SlotAction _plan(SlotInfo? l, SlotInfo? c) {
   if (l == null) return SlotAction.restore;
   if (l.data == c.data) return SlotAction.none;
   if (c.savedAt > l.savedAt) return SlotAction.ask;
+  // Written by a newer game than the device copy (1.30.1): a newer game than
+  // this one is left alone, else the player chooses (an older game may have
+  // clipped the device copy before the update).
+  if (c.ver > l.ver) return c.ver > saveVersionOf(appVersion) ? SlotAction.none : SlotAction.ask;
   return wouldLose(c, l) ? SlotAction.ask : SlotAction.upload;
 }
 

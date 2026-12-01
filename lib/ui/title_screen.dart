@@ -52,8 +52,7 @@ class _TitleScreenState extends State<TitleScreen> {
     CloudSave.instance.addListener(_checkConflicts);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkConflicts();
-      // A newer build on Play, unless a sync choice is waiting first.
-      if (!CloudSave.instance.needsChoice) UpdateService.instance.check(context);
+      UpdateService.instance.check(context);
     });
   }
 

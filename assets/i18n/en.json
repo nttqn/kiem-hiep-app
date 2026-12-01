@@ -3827,5 +3827,6 @@
  "Choáng {p0}s (boss kháng phần lớn)": "Stuns for {p0}s (bosses resist most of it)",
  "Làm chậm {p0}% trong {p1}s": "Slows by {p0}% for {p1}s",
  "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "Poison: {p0}% attack per second for {p1}s",
- "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "Burn: {p0}% attack per second for {p1}s"
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "Burn: {p0}% attack per second for {p1}s",
+  "Bản lưu trên mây do phiên bản mới hơn ghi. Hãy cập nhật game để lưu tiếp lên mây.": "The cloud save was written by a newer version. Update the game to keep saving to the cloud."
 }

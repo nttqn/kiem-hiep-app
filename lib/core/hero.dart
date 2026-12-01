@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../app_version.dart';
 import 'activity.dart';
 import 'alchemy.dart';
 import 'arena.dart';
@@ -61,6 +62,7 @@ import 'world_boss.dart';
 import 'sects.dart';
 import 'stats.dart';
 import 'unlocks.dart';
+import 'version.dart';
 import 'i18n.dart';
 import 'newcomer.dart';
 
@@ -403,6 +405,11 @@ class HeroData {
   /// When this save was last written (ms since epoch); cloud sync keeps
   /// whichever copy is newer.
   int savedAt = 0;
+
+  /// The save number ([saveVersionOf]) this copy is known to be whole at:
+  /// raised once the cloud copy has been compared, so a copy an older game
+  /// has clipped still counts as older after the update. 0: before 1.30.1.
+  int saveVer = 0;
 
   /// The last dungeon payout, so a rewarded ad can pay it again.
   // Retention: login gift cycle, records for achievements, worn title.
@@ -3668,6 +3675,7 @@ class HeroData {
 
   Map<String, dynamic> toJson() => {
         'v': 1,
+        if (saveVer > 0) 'av': saveVer,
         'name': name,
         'hanh': hanh.index,
         'female': female,
@@ -3889,6 +3897,7 @@ class HeroData {
     }
     h.seed = m['seed'] as int? ?? 0;
     h.savedAt = m['savedAt'] as int? ?? 0;
+    h.saveVer = math.min((m['av'] as num?)?.toInt() ?? 0, saveVersionOf(appVersion));
     h.lastLoginDate = m['loginDate'] as String? ?? '';
     h.loginDay = (m['loginDay'] as int? ?? 0) % 7;
     h.bossKills = m['bossKills'] as int? ?? 0;

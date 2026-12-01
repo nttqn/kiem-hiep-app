@@ -10,6 +10,16 @@ int compareVersions(String a, String b) {
   return 0;
 }
 
+/// The number a save carries for the game that wrote it ('1.30.1' is 130):
+/// an older game drops or clips what a newer one added, so it must not
+/// replace a newer game's cloud copy (1.30.1, firestore.rules `ver`).
+/// Patches share a number: a patch must add nothing an earlier one drops.
+int saveVersionOf(String v) {
+  final p = v.trim().split('.');
+  int part(int i) => i < p.length ? int.tryParse(p[i]) ?? 0 : 0;
+  return part(0) * 100 + part(1);
+}
+
 /// What to do about a newer build in the store: nothing, offer it (the
 /// player may wait a day), or require it (this version is below [min], the
 /// oldest the developer still lets play).

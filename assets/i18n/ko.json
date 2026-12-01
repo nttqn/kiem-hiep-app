@@ -3827,5 +3827,6 @@
  "Choáng {p0}s (boss kháng phần lớn)": "{p0}초 기절(보스는 대부분 저항)",
  "Làm chậm {p0}% trong {p1}s": "{p1}초간 {p0}% 감속",
  "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "중독: {p1}초간 매초 공격력의 {p0}%",
- "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "화상: {p1}초간 매초 공격력의 {p0}%"
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "화상: {p1}초간 매초 공격력의 {p0}%",
+  "Bản lưu trên mây do phiên bản mới hơn ghi. Hãy cập nhật game để lưu tiếp lên mây.": "클라우드 저장은 더 새로운 버전에서 저장되었습니다. 계속 클라우드에 저장하려면 게임을 업데이트하세요."
 }

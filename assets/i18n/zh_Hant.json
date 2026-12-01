@@ -3827,5 +3827,6 @@
  "Choáng {p0}s (boss kháng phần lớn)": "暈眩 {p0} 秒（首領抵抗大半）",
  "Làm chậm {p0}% trong {p1}s": "減速 {p0}%，持續 {p1} 秒",
  "Trúng độc: mỗi giây {p0}% công lực, trong {p1}s": "中毒：每秒 {p0}% 攻擊，持續 {p1} 秒",
- "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "灼燒：每秒 {p0}% 攻擊，持續 {p1} 秒"
+ "Thiêu đốt: mỗi giây {p0}% công lực, trong {p1}s": "灼燒：每秒 {p0}% 攻擊，持續 {p1} 秒",
+  "Bản lưu trên mây do phiên bản mới hơn ghi. Hãy cập nhật game để lưu tiếp lên mây.": "雲端存檔由較新版本寫入。請更新遊戲以繼續儲存到雲端。"
 }
