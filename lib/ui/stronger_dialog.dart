@@ -9,8 +9,10 @@ import 'pet_screen.dart';
 import 'theme.dart';
 
 /// Gợi ý mạnh hơn (1.30.0): the best things to do right now for lực chiến,
-/// what each gives, and a door to where it is done.
-Future<void> showStrongerDialog(BuildContext context) async {
+/// what each gives, and a door to where it is done. [onTab]: already on the
+/// character screen, so its tabs are switched to instead of a second one
+/// being opened over it (1.30.1: that froze or crashed a phone).
+Future<void> showStrongerDialog(BuildContext context, {void Function(int tab, bool forge)? onTab}) async {
   final h = SaveService.instance.hero;
   Analytics.instance.log('stronger_open', {'level': h.level, 'cs': h.rebirths});
   final tips = strongTips(h);
@@ -72,6 +74,10 @@ Future<void> showStrongerDialog(BuildContext context) async {
     ));
     return;
   }
+  // The dialog is gone before anything opens, and a new page does not fade:
+  // the dialog, the screen under it and the page were all blended at once.
+  await Future<void>.delayed(const Duration(milliseconds: 220));
+  if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;
   final Widget page = switch (pick.kind) {
     StrongKind.points || StrongKind.equip => const CharacterScreen(tab: 0),
     StrongKind.skills || StrongKind.branch => const CharacterScreen(tab: 1),
@@ -83,5 +89,9 @@ Future<void> showStrongerDialog(BuildContext context) async {
     StrongKind.pet => const PetScreen(),
     StrongKind.mount => const PetScreen(tab: 1),
   };
-  await Navigator.of(context).push(fadeRoute(page));
+  if (page is CharacterScreen && onTab != null) {
+    onTab(page.tab, page.forge);
+    return;
+  }
+  await Navigator.of(context).push(plainRoute(page));
 }

@@ -878,6 +878,13 @@ Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
       transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
     );
 
+/// Opens at once, nothing blended.
+Route<T> plainRoute<T>(Widget page) => PageRouteBuilder<T>(
+      pageBuilder: (_, _, _) => page,
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+    );
+
 /// A pill-shaped tab switch for a screen's title bar.
 Widget tabChip(String name, bool on, VoidCallback onTap) => Padding(
       padding: const EdgeInsets.only(left: 6),

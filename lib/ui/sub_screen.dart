@@ -31,7 +31,8 @@ class SubScreen extends StatelessWidget {
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () => Navigator.pop(context),
+                        // maybePop: a screen may step back within itself first (PopScope).
+                        onPressed: () => Navigator.maybePop(context),
                         icon: const Icon(Icons.arrow_back, color: goldLight),
                       ),
                       // 1.25: the title on a painted paper scroll.

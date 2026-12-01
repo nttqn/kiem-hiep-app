@@ -45,6 +45,10 @@ class CharacterScreen extends StatefulWidget {
 
 class _CharacterScreenState extends State<CharacterScreen> {
   late int _tab = widget.tab;
+  late bool _forge = widget.forge;
+
+  /// Where a Gợi ý mạnh hơn step was taken from: Back returns there first.
+  int? _from;
   HeroData get h => SaveService.instance.hero;
 
   void _changed() {
@@ -55,10 +59,20 @@ class _CharacterScreenState extends State<CharacterScreen> {
   @override
   Widget build(BuildContext context) {
     const names = ['Thuộc tính', 'Kỹ năng', 'Hành trang', 'Khảm ngọc', 'Tẩy luyện', 'Ngoại trang', 'Hoàng Kim', 'Thần binh', 'Luyện thể', 'Khắc ấn', 'Bộ đồ'];
-    return SubScreen(
-      title: widget.forge && _tab >= 2 ? tr('Thợ rèn') : tr('Nhân vật'),
+    return PopScope(
+      canPop: _from == null,
+      onPopInvokedWithResult: (popped, _) {
+        if (popped || _from == null) return;
+        setState(() {
+          _tab = _from!;
+          _forge = widget.forge;
+          _from = null;
+        });
+      },
+      child: SubScreen(
+        title: _forge && _tab >= 2 ? tr('Thợ rèn') : tr('Nhân vật'),
       actions: [
-        for (final i in widget.forge ? [2, 3, 4, if (h.goldOpen) 9, 6, 7] : [0, 1, 10, 3, 5, if (h.rebirths > 0) 8])
+        for (final i in _forge ? [2, 3, 4, if (h.goldOpen) 9, 6, 7] : [0, 1, 10, 3, 5, if (h.rebirths > 0) 8])
           Padding(
             padding: const EdgeInsets.only(left: 6),
             child: TabChip(
@@ -70,14 +84,17 @@ class _CharacterScreenState extends State<CharacterScreen> {
                 6 => h.hkFresh ? 1 : 0,
                 _ => 0,
               },
-              onTap: () => setState(() => _tab = i),
+              onTap: () => setState(() {
+                _tab = i;
+                if (_forge == widget.forge) _from = null;
+              }),
             ),
           ),
       ],
       child: switch (_tab) {
         0 => _attrs(),
         1 => _skills(),
-        2 => GearBagView(forge: widget.forge, onChanged: () => setState(() {})),
+        2 => GearBagView(forge: _forge, onChanged: () => setState(() {})),
         3 => GemTab(onChanged: () => setState(() {}), openItem: _itemDialog),
         5 => WardrobeTab(onChanged: () => setState(() {})),
         6 => GoldTab(onChanged: () => setState(() {})),
@@ -87,6 +104,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
         10 => GearSetsTab(onChanged: () => setState(() {})),
         _ => RefineTab(onChanged: () => setState(() {})),
       },
+      ),
     );
   }
 
@@ -214,7 +232,13 @@ class _CharacterScreenState extends State<CharacterScreen> {
                       small: true,
                       color: jade,
                       onTap: () async {
-                        await showStrongerDialog(context);
+                        await showStrongerDialog(context, onTab: (tab, forge) {
+                          setState(() {
+                            _from = _tab == tab && _forge == forge ? null : _tab;
+                            _tab = tab;
+                            _forge = forge;
+                          });
+                        });
                         if (mounted) setState(() {});
                       },
                     ),
@@ -654,7 +678,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
   Future<void> _itemDialog(Item it) async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => ItemDialog(item: it, forge: widget.forge),
+      builder: (ctx) => ItemDialog(item: it, forge: _forge),
     );
     _changed();
   }
