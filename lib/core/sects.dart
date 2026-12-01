@@ -272,7 +272,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'kim2',
         name: 'Kim Chung Tráo',
-        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại quái và boss sát thương bằng 8 lần phòng thủ (cao thủ: 1 lần).',
+        desc: 'Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại quái và boss sát thương kỹ năng bằng 8 lần phòng thủ cộng 1 lần công lực, mỗi chuyển sinh thêm 0,5 lần (tối đa 4 lần). Cao thủ: chỉ 1 lần phòng thủ.',
         kind: SkillKind.guard,
         unlock: 5,
         cooldown: 22,
@@ -852,7 +852,15 @@ const double tranDiaTime = 4;
 /// second. 1.0 until 1.30.0: about 1% of the hero's damage in Ma Vực; at 8
 /// it is 5-9% there, and Boss Thế Giới hardly changes. Rivals (Lôi đài,
 /// Tâm Ma) still take 1x: at 8 Kim won nearly every even duel.
+///
+/// 1.30.1: plus [phanChanAtk] times công lực, as skill damage, by rebirths
+/// (young Kim heroes already led on bosses, and their fights stay as were). Defence stays
+/// near 6,000 while attack passes 90,000 at the top, so there the blows came
+/// to 1% of the hero's boss damage (and none on autopilot, which never cast
+/// the bell on a lone boss); now about 18%. Kim 7.5m lực chiến, Boss Thế
+/// Giới 528m -> 703m, a Thổ of 8.4m 871m; fields hardly change.
 const double phanChanDef = 8.0;
+double phanChanAtk(int rebirths) => 1 + 0.5 * rebirths.clamp(0, 6);
 const double phanChanRivalDef = 1.0;
 const int phanChanPerSec = 6;
 

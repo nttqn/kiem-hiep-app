@@ -2873,7 +2873,12 @@ class World {
     }
     if (p.bellHits >= phanChanPerSec) return;
     p.bellHits++;
-    _hitMob(m, st.def * (m.rival != null ? phanChanRivalDef : phanChanDef) / math.max(1, st.atk));
+    final atk = math.max(1.0, st.atk);
+    if (m.rival != null) {
+      _hitMob(m, st.def * phanChanRivalDef / atk);
+    } else {
+      _hitMob(m, st.def * phanChanDef / atk + phanChanAtk(hero.rebirths), skill: true);
+    }
   }
 
   /// The living monster nearest the hero, within reach of a blow sent back.
@@ -3043,7 +3048,11 @@ class World {
       if (s.ultimate && _cfg.saveUltimate && _countNear(260) < 3 && !(near?.def.boss ?? false)) continue;
       final use = switch (s.kind) {
         SkillKind.guard || SkillKind.shield =>
-          count >= 2 || p.hp < p.maxHp * 0.75,
+          count >= 2 ||
+              p.hp < p.maxHp * 0.75 ||
+              // Phản chấn is damage on a lone boss too (1.30.1).
+              (s.kind == SkillKind.guard && hero.hanh == Hanh.kim && near != null && near.def.boss && near.rival == null &&
+                  _dist(p.x, p.y, near.x, near.y) < 300),
         SkillKind.heal => p.hp < p.maxHp * 0.6,
         SkillKind.nova || SkillKind.aura => _countNear(s.radius) >=
             (i >= 4 && !(near?.def.boss ?? false) ? 2 : 1),

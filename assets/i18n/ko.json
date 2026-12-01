@@ -3810,7 +3810,7 @@
  "Thưởng Thần Thiết, Tinh Thạch, danh hiệu, ngoại trang.": "보상: 신철, 성석, 칭호, 외형.",
  "Vào Luận Kiếm": "논검 입장",
  "Hắc Vân Hổ": "흑운호",
- "Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại quái và boss sát thương bằng 8 lần phòng thủ (cao thủ: 1 lần).": "금종이 몸을 지켜 받는 피해를 줄인다. 반진: 종에 맞은 공격마다 몬스터와 보스에게 방어력의 8배 피해를 되돌린다(고수에게는 1배).",
+  "Chuông vàng hộ thể, giảm sát thương phải chịu. Phản chấn: mỗi đòn trúng chuông dội lại quái và boss sát thương kỹ năng bằng 8 lần phòng thủ cộng 1 lần công lực, mỗi chuyển sinh thêm 0,5 lần (tối đa 4 lần). Cao thủ: chỉ 1 lần phòng thủ.": "금종이 몸을 지켜 받는 피해를 줄인다. 반진: 종에 맞은 공격마다 몬스터와 보스에게 방어력의 8배에 공격력의 1배를 더한 스킬 피해를 되돌린다(환생마다 +0.5배, 최대 4배). 고수에게는 방어력의 1배만.",
  "Dậm đất chấn động, hút quái xung quanh về sát thân và làm choáng 1 giây; hoặc chọn Đẩy để hất quái ra xa.": "땅을 굴러 주변 몬스터를 몸 가까이 끌어당기고 1초간 기절시킨다. 밀치기를 선택하면 멀리 밀쳐 낸다.",
  "Hút": "당기기",
  "Đẩy": "밀치기",

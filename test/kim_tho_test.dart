@@ -9,6 +9,7 @@ import 'package:kiem_hiep/core/hero.dart';
 import 'package:kiem_hiep/core/items.dart';
 import 'package:kiem_hiep/core/sects.dart';
 import 'package:kiem_hiep/core/world.dart';
+import 'package:kiem_hiep/core/world_boss.dart';
 
 /// Kim Cang Tự (La Hán Trận pull, Phản chấn) and Huyền Thổ Quán (Hậu Thổ,
 /// Khiên nổ, Trấn Địa), the Mộc gem's crit damage and the Thủy gem's
@@ -128,6 +129,45 @@ void main() {
 
     expect(lost(false), 0, reason: 'the hero does not attack by themselves');
     expect(lost(true), greaterThan(0));
+  });
+
+  test('Phản chấn grows with attack, by rebirths', () {
+    expect(phanChanAtk(0), 1);
+    expect(phanChanAtk(6), 4);
+    expect(phanChanAtk(9), 4);
+    double perBlow(int rebirths) {
+      final h = _hero(Hanh.kim, 20)..rebirths = rebirths;
+      h.recompute();
+      h.stats.crit = 0;
+      final (w, m) = _field(h, 60, attacks: true);
+      w.input.skills.add(1);
+      var blow = 0.0, hp = m.hp;
+      for (var t = 0.0; t < 8 && blow == 0; t += 1 / 30) {
+        w.update(1 / 30);
+        blow = hp - m.hp;
+        hp = m.hp;
+      }
+      return blow / h.stats.atk;
+    }
+
+    expect(perBlow(0), greaterThan(0));
+    expect(perBlow(6), greaterThan(perBlow(0) + 1));
+  });
+
+  test('autopilot rings Kim Chung Tráo on a lone boss', () {
+    for (final (hn, rings) in [(Hanh.kim, true), (Hanh.tho, false)]) {
+      final h = _hero(hn, 60);
+      final w = World.dungeon(h, worldBossDef(DateTime.utc(2026, 11, 30)), seed: 1)..auto = true;
+      var rang = false;
+      // Unhurt throughout, so only the boss can be the reason.
+      while (!w.finished && w.time < 20) {
+        w.player.hp = w.player.maxHp;
+        w.update(1 / 30);
+        if (w.player.bellUntil > w.time) rang = true;
+        w.events.clear();
+      }
+      expect(rang, rings);
+    }
   });
 
   test('Khiên nổ: Thổ Linh Hộ Thể bursts on the monsters around when it runs out', () {

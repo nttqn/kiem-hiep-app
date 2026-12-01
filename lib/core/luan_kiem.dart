@@ -34,7 +34,7 @@ const lkAtkMul = [2.6, 3.0, 3.5];
 
 /// The bosses' HP and attack by the hero's sect (Kim, Mộc, Thủy, Hỏa, Thổ),
 /// so the milestones ask about as much of each.
-const lkSectHp = [1.18, 0.92, 1.0, 1.2, 0.83];
+const lkSectHp = [1.31, 0.92, 1.0, 1.2, 0.83];
 const lkSectAtk = [1.1, 0.52, 1.15, 0.7, 1.8];
 
 /// The land and the three bosses of a week.

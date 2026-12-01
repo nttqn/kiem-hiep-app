@@ -56,6 +56,30 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.30.1, ≤ 500 ký tự)
+1.30.1
+• Kim Cang Tự: Phản chấn của Kim Chung Tráo tính thêm công lực, mỗi chuyển sinh mạnh hơn; tự đánh bật chuông khi gặp boss.
+• Bản lưu đám mây: phiên bản cũ không còn ghi đè được bản mới.
+• Sửa lỗi kiểm tra cập nhật.
+
+## What's new (1.30.1, en-US)
+1.30.1
+• Kim Cang Temple: Golden Bell's Recoil now also scales with attack, more with every rebirth; auto-fight rings the bell on bosses.
+• Cloud saves: an older version can no longer overwrite a newer one.
+• Fixed the update check.
+
+## 更新內容（1.30.1，zh-TW）
+1.30.1
+• 金剛寺：金鐘罩的反震加算攻擊，每次轉生更強；自動戰鬥遇首領會施放金鐘。
+• 雲端存檔：舊版本無法再覆蓋新版本的存檔。
+• 修正更新檢查。
+
+## 업데이트 내용 (1.30.1, ko-KR)
+1.30.1
+• 금강사: 금종조의 반진에 공격력이 더해지며 환생할수록 강해집니다. 자동 전투가 보스에게 금종조를 사용합니다.
+• 클라우드 저장: 이전 버전이 새 버전의 저장을 덮어쓸 수 없습니다.
+• 업데이트 확인 오류 수정.
+
 ## Có gì mới (bản 1.30.0, ≤ 500 ký tự)
 1.30.0 · Luận Kiếm
 • Luận Kiếm: thử thách tuần, cùng cấp, cùng đồ. Hạ 3 boss nhanh nhất, mỗi phái một bảng, thưởng danh hiệu và ngoại trang.
