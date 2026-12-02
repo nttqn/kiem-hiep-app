@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../services/analytics.dart';
 import '../services/cloud.dart';
+import '../services/news.dart' show NewsService, fanpageUrl;
 import '../services/notify.dart';
 import '../services/perf.dart';
 import '../services/review.dart';
@@ -192,6 +194,16 @@ Future<void> showSettings(BuildContext context) {
                 onTap: () {
                   Navigator.pop(ctx);
                   ReviewService.instance.openStore();
+                },
+              ),
+              _Link(
+                icon: Icons.facebook,
+                label: tr('Fanpage Facebook'),
+                value: tr('Tin mới, sự kiện, góp ý'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  Analytics.instance.log('fanpage_open');
+                  NewsService.openUrl(fanpageUrl);
                 },
               ),
               _Link(

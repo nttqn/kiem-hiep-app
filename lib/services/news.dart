@@ -127,6 +127,12 @@ class NewsService extends ChangeNotifier {
     final url = n.linkFor(ios: _ios);
     if (url.isEmpty) return false;
     Analytics.instance.log('news_click', {'id': n.id});
+    return openUrl(url);
+  }
+
+  /// Opens [url] outside the game (browser or the app that owns it);
+  /// false when nothing could open it.
+  static Future<bool> openUrl(String url) async {
     try {
       return await _channel.invokeMethod<bool>('openUrl', url) ?? false;
     } catch (e) {
@@ -135,3 +141,6 @@ class NewsService extends ChangeNotifier {
     }
   }
 }
+
+/// The game's Facebook page (Cài đặt → Fanpage, 1.31.0).
+const String fanpageUrl = 'https://www.facebook.com/profile.php?id=61596783402655';
