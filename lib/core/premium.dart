@@ -39,7 +39,10 @@ const String skuSoulPack = 'kh_hop_tinh_phach';
 const Set<String> allSkus = {skuMonthCard, skuNoAds, skuStarter, skuStarPack, skuPass, skuFest, skuGoldPack, skuGoldChest, skuGoldVault, skuSoulPack};
 
 /// Hòms a Rương and a Kho hold (sold at about 4x and 8x a Hòm's price).
-const int goldChestMul = 6, goldVaultMul = 15;
+/// 1.31.0: 6 and 15 were raised to 10 and 30. At lv99 CS6 a Kho was 114.5M,
+/// three or four days of non-stop auto-fight for honest top heroes (0.7 to
+/// 1.4M an hour, hoard_check.dart), too little for 399k ₫.
+const int goldChestMul = 10, goldVaultMul = 30;
 
 /// Tinh Thạch thrown in with a Kho.
 const int goldVaultStones = 30;

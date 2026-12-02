@@ -58,10 +58,10 @@ void main() {
       ..rebirths = 6;
     final g0 = h.gold, s0 = h.starStones;
     h.grantGoldPack(goldChestMul);
-    expect(h.gold - g0, goldPackFor(99, 6) * 6);
-    expect(h.gold - g0, 45780000);
+    expect(h.gold - g0, goldPackFor(99, 6) * 10);
+    expect(h.gold - g0, 76300000);
     final lines = h.grantGoldVault();
-    expect(h.gold - g0, goldPackFor(99, 6) * 21);
+    expect(h.gold - g0, goldPackFor(99, 6) * 40);
     expect(h.starStones - s0, goldVaultStones);
     expect(lines, hasLength(2));
   });
