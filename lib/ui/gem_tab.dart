@@ -401,7 +401,13 @@ class _GemTabState extends State<GemTab> {
                   left: 2,
                   bottom: 1,
                   child: GestureDetector(
-                    onTap: () {
+                    onTap: () async {
+                      // 1.31.0: a fuse that takes a Hung Thú Tinh Phách asks
+                      // first; the small Hợp tag was easy to hit by mistake.
+                      final souls = fuseSouls(g.tier);
+                      if (souls > 0 && h.beastSouls >= souls && h.gold >= fuseCost(g.tier)) {
+                        if (!await _confirmSoulFuse(g, souls) || !mounted) return;
+                      }
                       if (h.fuseGem(g)) {
                         _changed(tr('Hợp thành {p0} (-{p1} lượng).', {'p0': tr(Gem(g.hanh, g.tier + 1).name), 'p1': fuseCost(g.tier)}));
                       } else {
@@ -453,6 +459,32 @@ class _GemTabState extends State<GemTab> {
           ),
         ),
       );
+
+  /// Asks before a fuse that spends Hung Thú Tinh Phách.
+  Future<bool> _confirmSoulFuse(Gem g, int souls) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: lacquer,
+        title: Text(tr('Hợp ngọc Thiên?'), style: titleStyle(20)),
+        content: Text(
+          tr('Dùng 3 {p0}, {souls} Hung Thú Tinh Phách (còn {beastSouls}) và {p1} lượng để hợp thành 1 {p2}.', {
+            'p0': tr(g.name),
+            'souls': souls,
+            'beastSouls': h.beastSouls,
+            'p1': fmt(fuseCost(g.tier)),
+            'p2': tr(Gem(g.hanh, g.tier + 1).name),
+          }),
+          style: body,
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Hợp'), style: const TextStyle(color: goldLight, fontWeight: FontWeight.w800))),
+        ],
+      ),
+    );
+    return ok == true;
+  }
 
   /// Hợp tất cả: every gem below a tier, of a phase or all, fused up to it.
   Future<void> _fuseAllDialog() async {
