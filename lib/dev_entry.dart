@@ -8,6 +8,7 @@ import 'services/language.dart';
 import 'core/activity.dart';
 import 'core/ngo_dao.dart';
 import 'core/gold_boss.dart';
+import 'ui/settings_dialog.dart' show showSettings;
 import 'ui/gold_boss_screen.dart';
 import 'core/chat.dart';
 import 'services/chat.dart';
@@ -704,6 +705,7 @@ Future<void> main() async {
     'activity' => const ActivityScreen(),
     'fest' => const FestScreen(),
     'chu' => const WordScreen(),
+    'settings' => const _SettingsShot(),
     'bossbook' => const CodexScreen(tab: 4),
     'collect' => const CodexScreen(tab: 5),
     'vanthu' => const CodexScreen(tab: 1),
@@ -805,4 +807,23 @@ class _GearSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// screen=settings: the town with the Cài đặt dialog open.
+class _SettingsShot extends StatefulWidget {
+  const _SettingsShot();
+
+  @override
+  State<_SettingsShot> createState() => _SettingsShotState();
+}
+
+class _SettingsShotState extends State<_SettingsShot> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => showSettings(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(backgroundColor: Color(0xFF1A1410));
 }

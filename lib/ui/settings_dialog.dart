@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../services/analytics.dart';
@@ -116,7 +118,7 @@ Future<void> showSettings(BuildContext context) {
       title: Text(tr('Cài đặt'), style: titleStyle(20)),
       content: SizedBox(
         width: 420,
-        child: SingleChildScrollView(
+        child: _ScrollHint(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -333,5 +335,101 @@ class _Toggle extends StatelessWidget {
           ),
           Switch(value: on, onChanged: onChanged, activeThumbColor: goldLight),
         ],
+      );
+}
+
+/// A scrolling list that shows there is more below (1.31.0): the
+/// scrollbar stays visible, and while anything is hidden under the bottom
+/// edge the list fades out into a "Kéo xuống xem thêm" arrow that scrolls
+/// down when tapped. Players missed the rows past the first screen.
+class _ScrollHint extends StatefulWidget {
+  const _ScrollHint({required this.child});
+  final Widget child;
+
+  @override
+  State<_ScrollHint> createState() => _ScrollHintState();
+}
+
+class _ScrollHintState extends State<_ScrollHint> {
+  final _c = ScrollController();
+  bool _more = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addListener(_check);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  void _check() {
+    if (!mounted || !_c.hasClients) return;
+    final more = _c.position.extentAfter > 8;
+    if (more != _more) setState(() => _more = more);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => NotificationListener<ScrollMetricsNotification>(
+        // Rows that come and go (cloud sign-in) change the length.
+        onNotification: (_) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+          return false;
+        },
+        child: Stack(
+          children: [
+            Scrollbar(
+              controller: _c,
+              thumbVisibility: true,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: SingleChildScrollView(controller: _c, child: widget.child),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: IgnorePointer(
+                ignoring: !_more,
+                child: AnimatedOpacity(
+                  opacity: _more ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: GestureDetector(
+                    onTap: () => _c.animateTo(
+                      math.min(_c.offset + _c.position.viewportDimension * 0.8, _c.position.maxScrollExtent),
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeOut,
+                    ),
+                    child: Container(
+                      height: 52,
+                      alignment: Alignment.bottomCenter,
+                      padding: const EdgeInsets.only(bottom: 2),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [lacquer.withValues(alpha: 0), lacquer.withValues(alpha: 0.95), lacquer],
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.keyboard_double_arrow_down, color: goldLight, size: 18),
+                          const SizedBox(width: 4),
+                          Text(tr('Kéo xuống xem thêm'), style: small.copyWith(color: goldLight, fontSize: 12)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       );
 }
