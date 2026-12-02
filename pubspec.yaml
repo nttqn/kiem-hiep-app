@@ -56,6 +56,7 @@ dependencies:
   flutter_local_notifications: ^22.3.3
   timezone: ^0.11.2
   in_app_update: ^5.0.0
+  in_app_review: 2.0.12 # Play in-app review + SKStoreReviewController
   in_app_purchase: 3.3.1
   in_app_purchase_android: 0.5.5
   crypto: 3.0.7

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ import '../services/guild.dart';
 import '../services/leaderboard.dart';
 import '../services/mail.dart';
 import '../services/news.dart';
+import '../services/review.dart';
 import '../services/notify.dart';
 import '../services/cloud.dart';
 import '../services/save.dart';
@@ -92,6 +94,7 @@ class _TownScreenState extends State<TownScreen> {
     MailService.instance.refresh();
     NewsService.instance.addListener(_refresh);
     NewsService.instance.refresh();
+    unawaited(ReviewService.instance.init());
     final away = SaveService.instance.pendingAway;
     SaveService.instance.pendingAway = null;
     WidgetsBinding.instance.addPostFrameCallback((_) => _welcome(away));

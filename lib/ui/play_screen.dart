@@ -27,6 +27,7 @@ import '../core/world.dart';
 import '../game/battle_game.dart';
 import '../services/ads.dart';
 import '../services/perf.dart';
+import '../services/review.dart';
 import '../services/save.dart';
 import '../services/screen_awake.dart';
 import '../services/sound.dart';
@@ -547,8 +548,10 @@ class _PlayScreenState extends State<PlayScreen> {
         } else if (d != null && d.isRealm) {
           Analytics.instance.log('realm_clear',
               {'id': d.id, 'stars': e.value.round(), 'explored': (world.explored * 100).round(), 'level': hero.level});
+          _reviewMoment = e.value.round() >= 3;
         } else if (d != null && !d.isTower) {
           Analytics.instance.log('dungeon_clear', {'id': d.id, 'stars': e.value.round()});
+          _reviewMoment = e.value.round() >= 3 && !d.isDummy && !d.isTamMa && !d.isMaVuc && !d.isBeast && !d.isFair;
         }
         _resultAt = _now;
         setState(() {
@@ -708,10 +711,20 @@ class _PlayScreenState extends State<PlayScreen> {
         ..showSnackBar(SnackBar(content: Text(tally), duration: const Duration(seconds: 5)));
     }
     Navigator.of(context).pop();
-    // A full-screen ad only ever on the walk back to town, and rarely.
     final h = SaveService.instance.hero;
-    if (!newbieAdFree(h.level, h.rebirths)) AdsService.instance.maybeShowInterstitial();
+    unawaited(_afterLeave(h.level, h.rebirths, _reviewMoment));
   }
+
+  /// Back in town: after a 3-star clear the store's rating card, rarely
+  /// (ReviewService), and then no full-screen ad on the same walk.
+  static Future<void> _afterLeave(int level, int rebirths, bool happy) async {
+    if (happy && await ReviewService.instance.maybeAsk(level, rebirths)) return;
+    // A full-screen ad only ever on the walk back to town, and rarely.
+    if (!newbieAdFree(level, rebirths)) AdsService.instance.maybeShowInterstitial();
+  }
+
+  /// This run was a 3-star ải or realm: a good moment to ask for a rating.
+  bool _reviewMoment = false;
 
   bool _doubled = false;
   bool _adBusy = false;

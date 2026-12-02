@@ -1,1 +1,2 @@
-
+lib/ui/settings_dialog.dart:190	"Đánh giá game"
+lib/ui/settings_dialog.dart:191	"Góp ý cho chúng mình"

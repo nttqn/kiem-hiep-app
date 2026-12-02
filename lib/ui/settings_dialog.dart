@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/cloud.dart';
 import '../services/notify.dart';
 import '../services/perf.dart';
+import '../services/review.dart';
 import '../services/purchase.dart';
 import '../services/save.dart';
 import '../services/sound.dart';
@@ -183,6 +184,15 @@ Future<void> showSettings(BuildContext context) {
                           confirmDeleteAccount(context);
                         },
                       ),
+              ),
+              _Link(
+                icon: Icons.star_rate,
+                label: tr('Đánh giá game'),
+                value: tr('Góp ý cho chúng mình'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  ReviewService.instance.openStore();
+                },
               ),
               _Link(
                 icon: Icons.receipt_long,
