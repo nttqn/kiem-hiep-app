@@ -14,6 +14,8 @@ import 'gold_sets.dart';
 import 'hanh.dart';
 import 'helper.dart';
 import 'hero.dart';
+import 'codex_more.dart';
+import 'word_event.dart';
 import 'dummy.dart';
 import 'hung_thu.dart';
 import 'ky_ngo.dart';
@@ -1461,6 +1463,10 @@ class World {
     if (finished) return;
     finished = true;
     finishTime = math.min(time, dungeon!.timeLimit);
+    // Boss phổ (1.31.0): a run that did damage.
+    if (bossDamage > 0 && !dungeon!.guild) {
+      hero.bossBookNote(dungeon!.golden ? BossKind.golden : BossKind.world, dungeon!.worldBoss);
+    }
     rewardLines = dungeon!.golden
         ? hero.goldBossReward(bossDamage.round())
         : dungeon!.guild
@@ -2401,6 +2407,7 @@ class World {
           }
           if (d.isBeast) {
             rewardLines = hero.beastReward(d.beast, time, rng);
+            hero.bossBookNote(BossKind.beast, d.beastName);
             events.add(GameEvent(EvKind.cleared, value: 3));
             return;
           }
@@ -3482,6 +3489,12 @@ class World {
       final ln = hero.rollPetSoul(m.level, m.big, rng);
       if (ln > 0) {
         events.add(GameEvent(EvKind.loot, text: tr('Nhặt được {n} Linh Nguyên', {'n': ln}), color: 0xFFB8F0C8));
+      }
+      // Ghép chữ (1.31.0): letters while a run is on.
+      final letters = hero.wordKill(big: m.big, boss: m.def.boss, rng: rng);
+      if (letters.isNotEmpty) {
+        events.add(GameEvent(EvKind.loot,
+            text: tr('Nhặt được chữ {p0}', {'p0': letters.map((l) => '« ${tr(l)} »').join(' ')}), color: 0xFFFF9A5A));
       }
       if (hero.rollTreasureMap(vnDayKey(), m.big, rng)) {
         events.add(GameEvent(EvKind.loot, text: tr('Nhặt được Tàng Bảo Đồ ({tbdMaps})', {'tbdMaps': hero.tbdMaps}), color: 0xFFFFD34A));

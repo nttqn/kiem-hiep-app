@@ -22,6 +22,7 @@ import 'core/premium.dart';
 import 'core/costumes.dart';
 import 'core/divine.dart';
 import 'core/festival.dart';
+import 'core/word_event.dart';
 import 'core/live_event.dart';
 import 'core/mail.dart';
 import 'core/newbie.dart';
@@ -72,6 +73,7 @@ import 'services/save.dart';
 import 'services/sound.dart';
 import 'ui/character_screen.dart';
 import 'ui/fest_screen.dart';
+import 'ui/word_screen.dart';
 import 'ui/create_screen.dart';
 import 'ui/lists.dart';
 import 'ui/pet_screen.dart';
@@ -594,6 +596,28 @@ Future<void> main() async {
       h.festCoins = int.tryParse(q['festcoins'] ?? '') ?? 1200;
       h.festKills = 75;
     }
+    // kills=<n>: every monster beaten n times, every boss n / 30 (Vạn thú phổ).
+    final kn = int.tryParse(q['kills'] ?? '');
+    if (kn != null) {
+      for (final mb in mobs) {
+        if (mb.boss) {
+          h.bossKillsById[mb.id] = kn ~/ 30;
+        } else {
+          h.mobKills[mb.id] = kn;
+        }
+      }
+    }
+    // chu=1: Ghép chữ running for a week from today; letters=<n> of each.
+    if (q['chu'] == '1') {
+      final today = vnDayKey();
+      liveEvents = [...liveEvents, LiveEvent(id: 'devchu', chu: 'thienha', from: today, until: dayAfter(today, 6))];
+      final n = int.tryParse(q['letters'] ?? '') ?? 0;
+      for (final l in wordSets.first.letters.keys) {
+        if (n > 0) h.wordLetters[l] = n;
+      }
+      h.wordRoll('devchu', today);
+      h.wordToday = 37;
+    }
     // map=fest (with fest=1): its land at the hero's level.
     if (q['map'] == 'fest') map = festMap(festivals.first, h);
     // branch=<0|1>[:lv]: Lưu phái taken (needs cs>=1).
@@ -679,6 +703,10 @@ Future<void> main() async {
     'alchemy' => const AlchemyScreen(),
     'activity' => const ActivityScreen(),
     'fest' => const FestScreen(),
+    'chu' => const WordScreen(),
+    'bossbook' => const CodexScreen(tab: 4),
+    'collect' => const CodexScreen(tab: 5),
+    'vanthu' => const CodexScreen(tab: 1),
     'branch' => const CharacterScreen(tab: 1),
     'arena' => const ArenaScreen(),
     'sect' => const SectScreen(),

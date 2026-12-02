@@ -18,6 +18,9 @@ import 'i18n.dart';
 /// * `fest`: a festival id (festival.dart, e.g. `dongchi`) to open its land
 ///   and shop on these days, beyond the dates built into the app.
 ///
+/// * `chu`: a Ghép chữ letter set (word_event.dart, e.g. `thienha`) to drop
+///   letters on these days; its exchange stays open a few days after.
+///
 /// When several are on at once the strongest of each boost applies.
 class LiveEvent {
   const LiveEvent({
@@ -33,6 +36,7 @@ class LiveEvent {
     this.iron = 1,
     this.wbRuns = 0,
     this.fest = '',
+    this.chu = '',
   });
 
   final String id, name, desc, from, until;
@@ -40,6 +44,7 @@ class LiveEvent {
   final double gold, exp, gems, iron;
   final int wbRuns;
   final String fest;
+  final String chu;
 
   /// Running on Vietnam day [day] (`20261101`).
   bool activeOn(String day) {
@@ -96,8 +101,9 @@ class LiveEvent {
       iron: mul('iron'),
       wbRuns: runs is num ? runs.toInt().clamp(0, 3) : 0,
       fest: text('fest', ''),
+      chu: text('chu', ''),
     );
-    return e.perks.isEmpty && e.fest.isEmpty ? null : e;
+    return e.perks.isEmpty && e.fest.isEmpty && e.chu.isEmpty ? null : e;
   }
 }
 

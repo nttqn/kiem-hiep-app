@@ -34,6 +34,7 @@ import 'items.dart';
 import 'legacy.dart';
 import 'live_event.dart';
 import 'codex.dart';
+import 'word_event.dart';
 import 'mentor.dart';
 import 'ky_ngo.dart';
 import 'bond.dart';
@@ -616,6 +617,10 @@ class HeroData {
   final Map<String, int> mobKills = {};
   final Set<String> codexClaimed = {};
 
+  /// Boss phổ (1.31.0, codex_more.dart): fights noted per boss, up to its
+  /// page's goal.
+  final Map<String, int> bossBook = {};
+
   /// Set by [addItem] when the piece filled a new Thần binh phổ cell.
   bool lastCodexNew = false;
 
@@ -722,6 +727,14 @@ class HeroData {
   int festCoins = 0, festEarned = 0, festKills = 0, festBoss = 0, festTasks = 0;
   bool festPack = false;
   final Map<String, int> festBought = {};
+
+  /// Ghép chữ (1.31.0, word_event.dart): the run (console event id) the
+  /// trade counts belong to, the day and letters from kills in it, the
+  /// letters held and the trades made this run.
+  String wordRun = '', wordDay = '';
+  int wordToday = 0;
+  final Map<String, int> wordLetters = {};
+  final Map<String, int> wordTraded = {};
 
   /// Lưu phái (branches.dart, 1.11.0): the school (0/1 of the sect's two,
   /// -1 none yet) and its Tu vi.
@@ -3760,7 +3773,7 @@ class HeroData {
         'realm': [realmStars, realmDay, realmRuns, realmAds],
         'tbd': [tbdMaps, tbdSpot?.mapId ?? '', tbdSpot?.x ?? 0, tbdSpot?.y ?? 0, tbdDay, tbdDropped, tbdDug],
         'lore': lorePages.toList(),
-        if (codexGear.isNotEmpty || mobKills.isNotEmpty || codexClaimed.isNotEmpty) 'cx': codexToJson(),
+        if (codexGear.isNotEmpty || mobKills.isNotEmpty || codexClaimed.isNotEmpty || bossBook.isNotEmpty) 'cx': codexToJson(),
         if (sdMaster.isNotEmpty || sdPending.isNotEmpty || disciples.isNotEmpty || sdGraduates > 0 || sdListing || sdGiftNext > 0)
           'sd': mentorToJson(),
         if (kyTotal > 0 || kyBless > 0) 'ky': kyToJson(),
@@ -3777,6 +3790,7 @@ class HeroData {
         'hk': [hkWeek, hkBought],
         'lb': [passSeason, passXp, passFree, passPaidTaken, passPaidSeason, passQWeek, passQDone, passQCounts, passExtraTaken],
         'lp': [branch, branchLv],
+        if (wordRun.isNotEmpty || wordLetters.isNotEmpty) 'chu': wordToJson(),
         'fest': [festId, festDay, festCoins, festEarned, festKills, festBoss, festTasks, festPack, festBought],
         'pay': [cardUntil, cardClaimDay, starterBought, adDay, adChestN, manorAdN, bodyAdN, bodyBoost, trialSkin, trialUntil],
         'lpd': [soulPills, soulExp],
@@ -4259,6 +4273,7 @@ class HeroData {
     }
     h.warFromJson(m['gw']);
     h.codexFromJson(m['cx']);
+    h.wordFromJson(m['chu']);
     h.mentorFromJson(m['sd']);
     h.kyFromJson(m['ky']);
     h.bondFromJson(m['kd']);

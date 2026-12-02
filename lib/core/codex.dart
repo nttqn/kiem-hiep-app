@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'codex_more.dart';
 import 'content.dart';
 import 'hero.dart';
 import 'ky_ngo.dart';
@@ -21,6 +22,15 @@ import 'i18n.dart';
 /// small lasting bonus; every page of a book adds a title and a bigger one.
 const int codexMobGoal = 300;
 const int codexBossGoal = 10;
+
+/// Vạn thú phổ's stars (1.31.0): the first page is ★1; ★2 and ★3 ask for
+/// these many of each monster and of the boss, one after the other.
+const List<int> codexMobGoals = [codexMobGoal, 1500, 5000];
+const List<int> codexBossGoals = [codexBossGoal, 40, 100];
+const int codexStars = 3;
+
+/// The most kills of one monster kept (the last star's goal).
+int get codexMobTop => codexMobGoals.last;
 const int codexTiers = 10;
 
 int codexTierOf(int level) => (level ~/ 10).clamp(0, codexTiers - 1);
@@ -31,10 +41,17 @@ String codexTierRange(int t) => t == codexTiers - 1 ? tr('Cấp 90+') : tr('Cấ
 
 String codexGearKey(int tier, Slot slot) => 'g$tier.${slot.index}';
 String codexGearPage(int tier) => 'g$tier';
-String codexLandPage(String mapId) => 'm:$mapId';
+String codexLandPage(String mapId, [int star = 1]) => star <= 1 ? 'm:$mapId' : 'm$star:$mapId';
 
 /// Lands with a Vạn thú phổ page: the story's and the side lands, by level.
+/// These make the book's title.
 final List<MapDef> codexLands = [for (final m in fieldMaps) if (m.rebirths == 0) m];
+
+/// 1.31.0: Cửu U Ma Vực and U Minh Huyết Hải have pages too, past the title.
+final List<MapDef> codexAllLands = [for (final m in fieldMaps) if (!m.id.startsWith('fest_')) m];
+
+/// [m]'s place in [codexAllLands], for its gold.
+int codexLandIndex(MapDef m) => math.max(0, codexAllLands.indexWhere((x) => x.id == m.id));
 
 /// What each Thần binh phổ page grants, by tier.
 const List<(Bonus, double)> codexGearBonus = [
@@ -65,7 +82,20 @@ const Map<String, (Bonus, double)> codexLandBonus = {
   'vanvu': (Bonus.atkPct, 0.012),
   'hoason': (Bonus.skillDmg, 0.015),
   'conlon': (Bonus.crit, 0.005),
+  'cuuu': (Bonus.atkPct, 0.015),
+  'huyethai': (Bonus.hpPct, 0.02),
 };
+
+/// ★2 and ★3 each add this share of the land's ★1 bonus again.
+const double codexStarBonusShare = 0.5;
+
+/// Gold of a ★2 / ★3 page over the ★1's, and their Tinh Hoa.
+const List<int> codexStarGoldMul = [1, 3, 6];
+const List<int> codexStarEssence = [0, 5, 15];
+
+/// Every land open to all at ★3: a title and its bonus.
+const String codexLandStarTitle = 'Vạn Thú Chi Vương';
+const Map<Bonus, double> codexLandStarAllBonus = {Bonus.atkPct: 0.03, Bonus.hpPct: 0.03};
 
 // ------------------------------------------------- Truyền thuyết phổ (1.26.0)
 // One page for each name a Truyền thuyết piece is forged under (Bá Vương,
@@ -126,7 +156,7 @@ extension Codex on HeroData {
   void codexKill(MobDef m) {
     if (m.boss) return; // Bosses count in bossKillsById.
     final n = mobKills[m.id] ?? 0;
-    if (n < codexMobGoal) mobKills[m.id] = n + 1;
+    if (n < codexMobTop) mobKills[m.id] = n + 1;
   }
 
   int codexGearCount(int tier) => [for (final s in Slot.values) if (codexGear.contains(codexGearKey(tier, s))) s].length;
@@ -136,24 +166,50 @@ extension Codex on HeroData {
   bool codexLegendDone(int name) => codexLegendCount(name) >= Slot.values.length;
   bool get codexLegendAll => [for (var i = 0; i < legendNames.length; i++) codexLegendPage(i)].every(codexClaimed.contains);
 
-  int codexMobCount(String id) => math.min(codexMobGoal, mobKills[id] ?? 0);
-  int codexBossCount(String id) => math.min(codexBossGoal, bossKillsById[id] ?? 0);
+  int codexMobCount(String id, [int star = 1]) => math.min(codexMobGoals[star - 1], mobKills[id] ?? 0);
+  int codexBossCount(String id, [int star = 1]) => math.min(codexBossGoals[star - 1], bossKillsById[id] ?? 0);
 
-  /// Monsters (and the boss) of [m] fully beaten, of all of them.
-  (int, int) codexLandProgress(MapDef m) =>
-      ([for (final id in m.mobs) if (codexMobCount(id) >= codexMobGoal) id].length +
-          (codexBossCount(m.boss) >= codexBossGoal ? 1 : 0), m.mobs.length + 1);
+  /// Monsters (and the boss) of [m] fully beaten for [star], of all of them.
+  (int, int) codexLandProgress(MapDef m, [int star = 1]) =>
+      ([for (final id in m.mobs) if (codexMobCount(id, star) >= codexMobGoals[star - 1]) id].length +
+          (codexBossCount(m.boss, star) >= codexBossGoals[star - 1] ? 1 : 0), m.mobs.length + 1);
 
-  bool codexLandDone(MapDef m) {
-    final (a, b) = codexLandProgress(m);
+  bool codexLandDone(MapDef m, [int star = 1]) {
+    final (a, b) = codexLandProgress(m, star);
     return a >= b;
+  }
+
+  /// Stars of [m] taken (0 to [codexStars]).
+  int codexLandStars(MapDef m) {
+    var s = 0;
+    while (s < codexStars && codexClaimed.contains(codexLandPage(m.id, s + 1))) {
+      s++;
+    }
+    return s;
+  }
+
+  bool get codexLandStarAll => codexLands.every((m) => codexClaimed.contains(codexLandPage(m.id, codexStars)));
+
+  /// (land, star) of a Vạn thú phổ page id, or null.
+  (MapDef, int)? codexLandOfPage(String page) {
+    final r = RegExp(r'^m(\d?):(.+)$').firstMatch(page);
+    if (r == null) return null;
+    final star = r.group(1)!.isEmpty ? 1 : int.parse(r.group(1)!);
+    final m = mapById[r.group(2)!];
+    if (m == null || star < 1 || star > codexStars) return null;
+    return (m, star);
   }
 
   bool codexClaimable(String page) {
     if (codexClaimed.contains(page)) return false;
-    if (page.startsWith('m:')) {
-      final m = mapById[page.substring(2)];
-      return m != null && codexLandDone(m);
+    if (page.startsWith('b:') || page.startsWith('c:')) return moreClaimable(page);
+    if (page.startsWith('m')) {
+      final ls = codexLandOfPage(page);
+      if (ls == null) return false;
+      final (m, star) = ls;
+      // A star after the one before it.
+      if (star > 1 && !codexClaimed.contains(codexLandPage(m.id, star - 1))) return false;
+      return codexLandDone(m, star);
     }
     if (page.startsWith('l')) {
       final n = int.tryParse(page.substring(1));
@@ -165,8 +221,10 @@ extension Codex on HeroData {
 
   List<String> get codexPages => [
         for (var t = 0; t < codexTiers; t++) codexGearPage(t),
-        for (final m in codexLands) codexLandPage(m.id),
+        for (final m in codexAllLands)
+          for (var s = 1; s <= codexStars; s++) codexLandPage(m.id, s),
         for (var i = 0; i < legendNames.length; i++) codexLegendPage(i),
+        ...morePages,
       ];
 
   /// Pages to take, Kỳ ngộ phổ's (1.20.0) among them.
@@ -179,17 +237,26 @@ extension Codex on HeroData {
   /// on. Returns the lines to show, empty when it cannot be taken.
   List<String> codexClaim(String page) {
     if (!codexClaimable(page)) return const [];
+    if (page.startsWith('b:') || page.startsWith('c:')) return moreClaim(page);
     codexClaimed.add(page);
     final lines = <String>[];
-    if (page.startsWith('m:')) {
-      final i = codexLands.indexWhere((m) => m.id == page.substring(2));
-      final g = codexLandGold(math.max(0, i));
+    if (page.startsWith('m')) {
+      final (m, star) = codexLandOfPage(page)!;
+      final g = codexLandGold(codexLandIndex(m)) * codexStarGoldMul[star - 1];
       gold += g;
       lines.add(tr('+{p0} lượng', {'p0': fmtThousands(g)}));
-      final b = codexLandBonus[page.substring(2)];
-      if (b != null) lines.add(loreBonusLabel(b.$1, b.$2));
+      final ess = codexStarEssence[star - 1];
+      if (ess > 0) {
+        essence += ess;
+        lines.add(tr('+{e} Tinh Hoa', {'e': ess}));
+      }
+      final b = codexLandBonus[m.id];
+      if (b != null) lines.add(loreBonusLabel(b.$1, star == 1 ? b.$2 : b.$2 * codexStarBonusShare));
       if (codexLandAll && seasonTitles.add(codexLandTitle)) {
         lines.add(tr('Vạn thú phổ trọn bộ! Danh hiệu « {codexLandTitle} »', {'codexLandTitle': codexLandTitle}));
+      }
+      if (codexLandStarAll && seasonTitles.add(codexLandStarTitle)) {
+        lines.add(tr('Vạn thú phổ ★3 trọn bộ! Danh hiệu « {t} »', {'t': tr(codexLandStarTitle)}));
       }
     } else if (page.startsWith('l')) {
       final n = int.parse(page.substring(1));
@@ -235,7 +302,12 @@ extension Codex on HeroData {
     }
     for (final e in codexLandBonus.entries) {
       if (codexClaimed.contains(codexLandPage(e.key))) add(e.value.$1, e.value.$2);
+      for (var s = 2; s <= codexStars; s++) {
+        if (codexClaimed.contains(codexLandPage(e.key, s))) add(e.value.$1, e.value.$2 * codexStarBonusShare);
+      }
     }
+    if (codexLandStarAll || seasonTitles.contains(codexLandStarTitle)) codexLandStarAllBonus.forEach(add);
+    moreBonuses(add);
     // The title keeps the set bonus when later books add pages.
     if (codexGearAll || seasonTitles.contains(codexGearTitle)) codexGearAllBonus.forEach(add);
     if (codexLandAll || seasonTitles.contains(codexLandTitle)) codexLandAllBonus.forEach(add);
@@ -243,7 +315,7 @@ extension Codex on HeroData {
     return out;
   }
 
-  List<Object> codexToJson() => [codexGear.toList(), mobKills, codexClaimed.toList()];
+  List<Object> codexToJson() => [codexGear.toList(), mobKills, codexClaimed.toList(), bossBook];
 
   void codexFromJson(Object? o) {
     if (o is! List || o.length < 3) return;
@@ -253,9 +325,10 @@ extension Codex on HeroData {
         if (RegExp(r'^[gl]\d\.\d$').hasMatch(k)) codexGear.add(k);
       }
       (o[1] as Map).forEach((k, v) {
-        if (v is num && mobById.containsKey('$k')) mobKills['$k'] = v.toInt().clamp(0, codexMobGoal);
+        if (v is num && mobById.containsKey('$k')) mobKills['$k'] = v.toInt().clamp(0, codexMobTop);
       });
       codexClaimed.addAll([for (final v in o[2] as List) '$v']);
+      if (o.length > 3) bossBookFromJson(o[3]);
     } catch (_) {}
   }
 }

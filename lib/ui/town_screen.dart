@@ -9,6 +9,7 @@ import '../core/ngo_dao.dart';
 import '../core/clock.dart';
 import '../core/fatigue.dart';
 import '../core/festival.dart';
+import '../core/word_event.dart';
 import '../core/gold_boss.dart';
 import '../core/guide.dart';
 import '../core/helper.dart';
@@ -39,6 +40,7 @@ import '../core/rewards.dart';
 import 'character_screen.dart';
 import 'chat_screen.dart';
 import 'fest_screen.dart';
+import 'word_screen.dart';
 import 'gold_boss_screen.dart';
 import 'guild_screen.dart';
 import 'leaderboard_screen.dart';
@@ -276,6 +278,7 @@ class _TownScreenState extends State<TownScreen> {
     final day = vnDayKey();
     final on = EventBoost(day).on;
     final fest = festShopOn(day);
+    final word = wordShopOn(day);
     // A new hero sees the next thing worth doing first.
     // The story quest has its own card just above.
     final steps = h.rebirths == 0 && h.level < 30
@@ -319,6 +322,23 @@ class _TownScreenState extends State<TownScreen> {
           action: h.festTasksReady > 0 ? tr('Nhận') : tr('Vào'),
           onTap: () async {
             await Navigator.of(context).push(fadeRoute(const FestScreen()));
+            if (mounted) setState(() {});
+          },
+        ),
+      // 1.31.0: Ghép chữ while letters drop, and its exchange a few days after.
+      if (word != null && h.wordOpenFor)
+        _banner(
+          icon: Icons.translate,
+          color: const Color(0xFFFF9A5A),
+          title: tr(word.$2.name),
+          text: wordRunOn(day) != null
+              ? (word.$1.until.isEmpty
+                  ? tr('Đánh quái ngoài bản đồ nhặt chữ, ghép câu đổi quà.')
+                  : tr('Đánh quái ngoài bản đồ nhặt chữ, ghép câu đổi quà · đến hết {d}', {'d': dayLabel(word.$1.until)}))
+              : tr('Đã hết rơi chữ, đổi quà đến hết {d}', {'d': dayLabel(dayAfter(word.$1.until, wordShopDays))}),
+          action: tr('Vào'),
+          onTap: () async {
+            await Navigator.of(context).push(fadeRoute(const WordScreen()));
             if (mounted) setState(() {});
           },
         ),
