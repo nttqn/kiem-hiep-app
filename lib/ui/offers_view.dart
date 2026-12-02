@@ -9,6 +9,7 @@ import '../services/ads.dart';
 import '../services/analytics.dart';
 import '../services/purchase.dart';
 import '../services/save.dart';
+import 'settings_dialog.dart' show showRestorePurchases;
 import 'theme.dart';
 import '../core/i18n.dart';
 
@@ -332,7 +333,10 @@ class _OffersViewState extends State<OffersView> {
         _buy(skuNoAds, done: owned ? tr('Đã sở hữu') : null),
         const SizedBox(height: 4),
         TextButton(
-          onPressed: _iap.available ? _iap.restore : null,
+          // The same dialog as Cài đặt (1.31.0): this used to restore
+          // silently, so a player whose Play account owned nothing saw no
+          // answer at all.
+          onPressed: () => showRestorePurchases(context),
           child: Text(tr('Khôi phục giao dịch'), style: small.copyWith(fontSize: 11, color: creamDim)),
         ),
       ],
