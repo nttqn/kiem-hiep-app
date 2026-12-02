@@ -355,6 +355,12 @@ class HerbNode {
   double readyAt = 0;
 }
 
+/// How near the hero a drop starts flying to it. 1.31.0: 150 → 380. At 150
+/// a ranged hero on auto (Mộc shoots from 300, Thủy from 280) stood too far
+/// from what fell and kept fighting until it lapsed: in Hoa Sơn and Tây Vực
+/// Mộc took ~71% of the dropped gold and ~2/3 of the gear, Kim ~97%.
+const double lootPull = 380;
+
 class Drop {
   Drop(this.x, this.y, {this.item, this.gold = 0, this.potion = 0, this.gem});
   double x, y;
@@ -4082,7 +4088,7 @@ class World {
       d.t += dt;
       if (d.taken) continue;
       final dd = _dist(d.x, d.y, p.x, p.y);
-      if (!d.flying && d.t > 0.5 && dd < 150) d.flying = true;
+      if (!d.flying && d.t > 0.5 && dd < lootPull) d.flying = true;
       if (d.flying) {
         final sp = math.min(dd, (500 + d.t * 200) * dt);
         if (dd > 1) {
