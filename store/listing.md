@@ -56,6 +56,34 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.31.1, ≤ 500 ký tự)
+1.31.1
+🎒 Tự bán (Hành trang) chọn được tới Hiếm và Truyền thuyết, như Tự phân giải. Không bao giờ bán đồ Hoàng Kim, đồ đã khóa hay món tốt hơn đồ đang mặc.
+• Nút bán nhanh hiện số món sẽ bán.
+• Nhập mã quà: ô nhập không còn bị bàn phím che.
+• Bang chiến: ẩn nhân vật có số liệu bất thường.
+
+## What's new (1.31.1, en-US)
+1.31.1
+🎒 Auto-sell (Bag) now goes up to Rare and Legendary, like Auto-salvage. Golden gear, locked gear and anything better than what you wear is never sold.
+• The quick-sell button shows how many items it will sell.
+• Redeem code: the keyboard no longer hides the input box.
+• Guild War: characters with impossible stats are hidden.
+
+## 更新內容（1.31.1，zh-TW）
+1.31.1
+🎒 行囊的自動賣出可選至稀有與傳說，與自動分解相同。黃金裝備、已鎖定裝備，以及比身上更好的裝備永遠不會被賣出。
+• 快速出售按鈕會顯示將賣出的件數。
+• 兌換禮包碼：輸入框不再被鍵盤遮住。
+• 幫戰：隱藏數據異常的角色。
+
+## 업데이트 내용 (1.31.1, ko-KR)
+1.31.1
+🎒 가방의 자동 판매를 자동 분해처럼 희귀, 전설까지 고를 수 있습니다. 황금 장비, 잠긴 장비, 지금 착용한 것보다 좋은 장비는 절대 팔지 않습니다.
+• 빠른 판매 버튼에 판매할 개수가 표시됩니다.
+• 선물 코드 입력: 키보드가 입력칸을 가리지 않습니다.
+• 방회전: 수치가 비정상인 캐릭터를 숨깁니다.
+
 ## Có gì mới (bản 1.31.0, ≤ 500 ký tự)
 1.31.0
 🔤 Sự kiện Ghép chữ: đánh quái nhặt chữ, ghép câu đổi quà. Câu "THIÊN HẠ ĐỆ NHẤT KIẾM HIỆP" tặng danh hiệu riêng.
