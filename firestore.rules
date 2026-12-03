@@ -331,6 +331,8 @@ service cloud.firestore {
           && d.level is int && d.level >= 1 && d.level <= 99
           && d.rebirths is int && d.rebirths >= 0 && d.rebirths <= 6
           && d.power is int && d.power >= 0 && d.power <= 50000000
+          // Same line as the leaderboard (2026-12-03: Thiên Tử 29.1M at rank 699).
+          && d.power <= 30000 * (d.rebirths * 100 + d.level + 10)
           && d.role is int && d.role >= 0 && d.role <= 2
           && d.contrib is int && d.contrib >= 0 && d.contrib <= 100000000
           && d.bw is int && d.bd is int && d.bd >= 0 && d.bd <= 6000000000 * (d.rebirths + 1)

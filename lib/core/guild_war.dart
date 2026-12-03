@@ -36,6 +36,17 @@ int warWinPoints(int mine, int theirs) =>
 
 int warPoints(bool won, int mine, int theirs) => won ? warWinPoints(mine, theirs) : warLossPts;
 
+/// Most lực chiến a hero of [level] and [rebirths] can have: the same
+/// line as the leaderboard's rule (power <= 30000 * (rank + 10)). A member
+/// row past it is an edited save (Thiên Tử, 29.1M at rank 699, 2026-12-03).
+int warPowerMax(int level, int rebirths) => 30000 * (rebirths * 100 + level + 10);
+
+/// Whether a member can be a Bang chiến target: some lực chiến (0 is a
+/// hero the leaderboard turned away, see GuildMember.of) and no more than
+/// [warPowerMax].
+bool warTargetPlausible(int power, int level, int rebirths) =>
+    power > 0 && power <= warPowerMax(level, rebirths);
+
 /// Whether a board row could be honest: no more than every member's most.
 bool warPlausible(int pts, int members) => pts >= 0 && members >= 1 && members <= 60 && pts <= members * warMemberWeekCap;
 

@@ -5,6 +5,7 @@ import '../core/chat.dart' show chatCensor, chatClean;
 import '../core/guild.dart';
 import '../core/guild_war.dart';
 import '../core/hero.dart';
+import '../core/hoard_check.dart';
 import '../core/mentor.dart' show mentorMaxDisciples;
 import 'leaderboard.dart';
 import 'save.dart';
@@ -139,7 +140,10 @@ class GuildMember {
         hanh: h.hanh.index,
         level: h.level,
         rebirths: h.rebirths,
-        power: h.power,
+        // An edited save (hoardReason: kept off the leaderboard) shows no
+        // lực chiến in its bang either, so Bang chiến never lists it.
+        // VoTam (2026-12-03) sat in a bang at 17.7M, off every board.
+        power: hoardReason(h) == null ? h.power : 0,
         role: role,
         contrib: h.guildContrib,
         bw: h.gBossWeek,

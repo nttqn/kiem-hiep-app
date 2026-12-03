@@ -136,13 +136,15 @@ class _GuildWarViewState extends State<GuildWarView> {
       final mine = gs.uid;
       final bans = await Leaderboard.instance.bans();
       // Never a hero of this same account (one parked in another bang), nor
-      // one banned from the boards (lbBans), and one save copied onto
+      // one banned from the boards (lbBans) or with lực chiến no hero of
+      // that level has (warTargetPlausible), and one save copied onto
       // several accounts shown once (Chiến Thần, 2026-11-25).
       final groups = await gs.heroGroups(id, ms);
       final shown = <String>{};
       final list = [
         for (final m in [...ms]..sort((a, b) => b.power.compareTo(a.power)))
           if ((mine == null || !m.row.startsWith('${mine}_')) &&
+              warTargetPlausible(m.power, m.level, m.rebirths) &&
               !Leaderboard.bannedRow(bans, m.row) &&
               shown.add(groups[m.row] ?? m.row))
             m
