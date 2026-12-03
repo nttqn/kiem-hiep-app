@@ -1406,7 +1406,7 @@ class HeroData {
       _gone(it, essence: lastEssence);
       return false;
     }
-    if ((it.rarity.index <= autoSellUpTo && !it.golden) || bag.length >= bagSize) {
+    if (autoSells(it) || bag.length >= bagSize) {
       gold += it.sellPrice;
       _gone(it, gold: it.sellPrice);
       return false;
@@ -1439,6 +1439,15 @@ class HeroData {
   }
 
   /// [it] from the bag is wearable now and beats what is worn in its slot.
+  /// Should a piece just picked up be sold at once? Up to [autoSellUpTo];
+  /// never Hoàng Kim, and from Hiếm up (1.32: Tự bán reaches Truyền
+  /// thuyết, like Tự phân giải) never one that beats what is worn.
+  bool autoSells(Item it) =>
+      it.rarity.index <= autoSellUpTo &&
+      !it.golden &&
+      !it.locked &&
+      (it.rarity.index <= Rarity.rare.index || !betterThanWorn(it));
+
   bool betterThanWorn(Item it) {
     final worn = equip[it.slot];
     return it.level <= level && (worn == null || it.score > worn.score);
@@ -3898,7 +3907,7 @@ class HeroData {
     h.kills = m['kills'] as int;
     h.playSeconds = (m['time'] as num).toDouble();
     h.autoSellUpTo = ((m['autoSellR'] as int?) ?? ((m['autoSell'] as bool? ?? false) ? 0 : -1))
-        .clamp(-1, Rarity.rare.index);
+        .clamp(-1, Rarity.legend.index);
     final th = m['th'];
     if (th is List && th.length >= 4) {
       try {

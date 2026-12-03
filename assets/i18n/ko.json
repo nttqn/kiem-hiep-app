@@ -2294,6 +2294,7 @@
  "Hành trang {bagLength}/{bagSize}{p0}": "가방 {bagLength}/{bagSize}{p0}",
  " · Đầy": " · 가득",
  "Mặc tốt nhất": "최적 장비 착용",
+ "Bán ({n})": "판매 ({n})",
  "Bán {p0}": "{p0} 판매",
  "Tự bán: ": "자동 판매: ",
  "Tự phân giải: ": "자동 분해: ",

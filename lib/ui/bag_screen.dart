@@ -76,10 +76,17 @@ class _GearBagViewState extends State<GearBagView> {
   static String _sellLabel(int r) => switch (r) {
         0 => tr('đồ Thường'),
         1 => tr('đến Tinh xảo (xanh)'),
-        _ => tr('đến Quý (vàng)'),
+        2 => tr('đến Quý (vàng)'),
+        3 => tr('đến Hiếm'),
+        _ => tr('đến Truyền thuyết'),
       };
 
-  bool _bulkSells(Item it) => it.rarity.index <= _sellUpTo && !it.golden && !it.locked;
+  /// From Hiếm up, never an upgrade on what is worn (as Phân giải).
+  bool _bulkSells(Item it) =>
+      it.rarity.index <= _sellUpTo &&
+      !it.golden &&
+      !it.locked &&
+      (it.rarity.index <= Rarity.rare.index || !h.betterThanWorn(it));
 
   static String _salvageLabel(int r) => switch (r) {
         < 0 => tr('Không'),
@@ -337,7 +344,10 @@ class _GearBagViewState extends State<GearBagView> {
                     ),
                     const SizedBox(width: 6),
                     LButton(
-                      label: tr('Bán {p0}', {'p0': _sellLabel(_sellUpTo)}),
+                      // The count, not the range: 'Bán đến Truyền thuyết' pushed the
+                      // Hành trang count off a 700-wide phone. The range is
+                      // on the Tự bán row below and in the confirm.
+                      label: tr('Bán ({n})', {'n': h.bag.where(_bulkSells).length}),
                       small: true,
                       enabled: h.bag.any(_bulkSells),
                       onTap: _bulkSell,
@@ -352,7 +362,7 @@ class _GearBagViewState extends State<GearBagView> {
                       Text(tr('Tự bán: '), style: small),
                       _drop<int>(
                         h.autoSellUpTo,
-                        [for (var r = -1; r <= Rarity.rare.index; r++) (r, r < 0 ? tr('Không') : _sellLabel(r))],
+                        [for (var r = -1; r <= Rarity.legend.index; r++) (r, r < 0 ? tr('Không') : _sellLabel(r))],
                         (v) {
                           h.autoSellUpTo = v;
                           _changed();

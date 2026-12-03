@@ -2294,6 +2294,7 @@
  "Hành trang {bagLength}/{bagSize}{p0}": "行囊 {bagLength}/{bagSize}{p0}",
  " · Đầy": " · 已滿",
  "Mặc tốt nhất": "穿上最佳裝備",
+ "Bán ({n})": "出售（{n}）",
  "Bán {p0}": "賣出{p0}",
  "Tự bán: ": "自動賣出：",
  "Tự phân giải: ": "自動分解：",

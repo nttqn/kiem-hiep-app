@@ -4126,7 +4126,7 @@ class World {
     final it = d.item;
     if (it != null) {
       // Told once a battle: a piece auto-sell would have kept went for gold.
-      final full = hero.bag.length >= bagSize && (it.rarity.index > hero.autoSellUpTo || it.golden);
+      final full = hero.bag.length >= bagSize && !hero.autoSells(it);
       final kept = hero.addItem(it);
       if (full && !_bagFullTold) {
         _bagFullTold = true;

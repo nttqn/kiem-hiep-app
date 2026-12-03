@@ -2294,6 +2294,7 @@
  "Hành trang {bagLength}/{bagSize}{p0}": "Bag {bagLength}/{bagSize}{p0}",
  " · Đầy": " · Full",
  "Mặc tốt nhất": "Equip best",
+ "Bán ({n})": "Sell ({n})",
  "Bán {p0}": "Sell {p0}",
  "Tự bán: ": "Auto-sell: ",
  "Tự phân giải: ": "Auto-salvage: ",
