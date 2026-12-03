@@ -211,46 +211,72 @@ class _CodeDialogState extends State<_CodeDialog> {
   @override
   Widget build(BuildContext context) {
     final got = _got;
-    return AlertDialog(
+    // Landscape phones: the keyboard takes over half the height, and an
+    // AlertDialog's title and actions left the field no room at all (it
+    // was squeezed out, 2026-12-03). So one row, field + Nhận + close, at
+    // the top of the screen; the rest below it scrolls.
+    return Dialog(
       backgroundColor: lacquer,
-      title: Text(tr('Nhập mã quà'), style: titleStyle(20)),
-      content: SizedBox(
-        width: 420,
-        child: SingleChildScrollView(
+      alignment: Alignment.topCenter,
+      insetPadding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('Mã quà được phát trên kênh và trang của game. Mỗi nhân vật nhận mỗi mã một lần.'),
-                  style: small.copyWith(fontSize: 11.5)),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _field,
-                enabled: !_busy,
-                autofocus: true,
-                maxLength: 24,
-                textCapitalization: TextCapitalization.characters,
-                autocorrect: false,
-                enableSuggestions: false,
-                style: bold.copyWith(letterSpacing: 2),
-                decoration: InputDecoration(hintText: tr('Mã quà'), counterText: ''),
-                onSubmitted: (_) => _submit(),
+              Row(children: [
+                Expanded(
+                  child: TextField(
+                    controller: _field,
+                    enabled: !_busy,
+                    autofocus: true,
+                    maxLength: 24,
+                    textCapitalization: TextCapitalization.characters,
+                    textInputAction: TextInputAction.done,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    style: bold.copyWith(letterSpacing: 2, fontSize: 18, color: goldLight),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      labelText: tr('Nhập mã quà'),
+                      counterText: '',
+                    ),
+                    onSubmitted: (_) => _submit(),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                LButton(label: tr('Nhận'), small: true, color: jade, enabled: !_busy, onTap: _submit),
+                IconButton(
+                  tooltip: tr('Đóng'),
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close, color: creamDim),
+                ),
+              ]),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.only(right: 10, top: 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_say != null)
+                        Text(_say!, style: bold.copyWith(color: got != null ? goldLight : cream)),
+                      if (got != null && got.isNotEmpty)
+                        Text(tr('Đã nhận: {p0}', {'p0': got.join(', ')}),
+                            style: small.copyWith(fontSize: 11.5, color: const Color(0xFF8CE07A))),
+                      if (_say == null)
+                        Text(tr('Mã quà được phát trên kênh và trang của game. Mỗi nhân vật nhận mỗi mã một lần.'),
+                            style: small.copyWith(fontSize: 11.5)),
+                    ],
+                  ),
+                ),
               ),
-              if (_say != null) ...[
-                const SizedBox(height: 8),
-                Text(_say!, style: bold.copyWith(color: got != null ? goldLight : cream)),
-              ],
-              if (got != null && got.isNotEmpty)
-                Text(tr('Đã nhận: {p0}', {'p0': got.join(', ')}),
-                    style: small.copyWith(fontSize: 11.5, color: const Color(0xFF8CE07A))),
             ],
           ),
         ),
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Đóng'))),
-        LButton(label: tr('Nhận'), small: true, color: jade, enabled: !_busy, onTap: _submit),
-      ],
     );
   }
 }
