@@ -101,6 +101,10 @@ class Analytics {
         if (sent.add(step)) {
           grew = true;
           log(step, {'min': h.playSeconds ~/ 60, 'sect': sect});
+          // Google Ads in-app action: the first three main quests (wolves,
+          // boars, bandits) teach the loop. Firebase standard name; once per
+          // phone, like f_q3 (phones past it before this build never send it).
+          if (step == tutorialStep) log('tutorial_complete', {'min': h.playSeconds ~/ 60});
         }
       }
       if (grew) _saveSent(sent);

@@ -6,6 +6,9 @@ import 'hero.dart';
 const funnelLevels = [3, 5, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 99];
 const funnelQuests = [3, 5, 10, 15, 20, 25, 30, 40, 56];
 
+/// The funnel step that also sends `tutorial_complete` (Google Ads).
+const tutorialStep = 'f_q3';
+
 /// Kept in [HeroData.funnel] once a save has met the 1.14.0 step list
 /// (12/25/35/45, quests 5/15/25 added): a hero from before gets the new
 /// steps it already passed marked as sent, so they count new progress only.

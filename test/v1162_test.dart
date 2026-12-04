@@ -23,4 +23,13 @@ void main() {
     final fresh = [for (final s in funnelDue(second, '20261117')) if (sent.add(s)) s];
     expect(fresh.where((s) => s.startsWith('f_lv')), isEmpty);
   });
+
+  test('tutorial_complete rides the f_q3 step: due once the third main quest is done', () {
+    final h = HeroData(name: 'A', hanh: Hanh.kim)..mainQuest = 2;
+    expect(funnelDue(h, ''), isNot(contains(tutorialStep)));
+    h.mainQuest = 3;
+    expect(funnelDue(h, ''), contains(tutorialStep));
+    h.funnel.add(tutorialStep);
+    expect(funnelDue(h, ''), isNot(contains(tutorialStep)), reason: 'once');
+  });
 }
