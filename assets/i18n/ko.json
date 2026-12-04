@@ -3894,5 +3894,11 @@
  "Tin mới, sự kiện, góp ý": "새 소식, 이벤트, 의견",
  "Kéo xuống xem thêm": "아래로 내려 더 보기",
  "Hợp ngọc Thiên?": "천급 보석 합성?",
- "Dùng 3 {p0}, {souls} Hung Thú Tinh Phách (còn {beastSouls}) và {p1} lượng để hợp thành 1 {p2}.": "{p0} 3개, 흉수정백 {souls}개(보유 {beastSouls}), {p1}냥을 사용해 {p2} 1개로 합성합니다."
+ "Dùng 3 {p0}, {souls} Hung Thú Tinh Phách (còn {beastSouls}) và {p1} lượng để hợp thành 1 {p2}.": "{p0} 3개, 흉수정백 {souls}개(보유 {beastSouls}), {p1}냥을 사용해 {p2} 1개로 합성합니다.",
+ "Đang treo máy · tiết kiệm pin": "방치 중 · 절전 모드",
+ "Cấp {level} · {p0}% · Sinh lực {p1}%": "레벨 {level} · {p0}% · 체력 {p1}%",
+ "Đã treo {p0} · Hạ {p1} quái · +{p2} vàng": "방치 {p0} · 처치 {p1} · +{p2} 금",
+ "Lên {p0} cấp": "{p0} 레벨 상승",
+ "Tự đánh đang tắt": "자동 전투 꺼짐",
+ "Chạm 2 lần để thoát": "두 번 탭하여 종료"
 }

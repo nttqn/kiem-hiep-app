@@ -3894,5 +3894,11 @@
  "Tin mới, sự kiện, góp ý": "News, events, feedback",
  "Kéo xuống xem thêm": "Scroll down for more",
  "Hợp ngọc Thiên?": "Fuse a Heaven gem?",
- "Dùng 3 {p0}, {souls} Hung Thú Tinh Phách (còn {beastSouls}) và {p1} lượng để hợp thành 1 {p2}.": "Use 3 {p0}, {souls} Beast Soul ({beastSouls} left) and {p1} gold to make 1 {p2}."
+ "Dùng 3 {p0}, {souls} Hung Thú Tinh Phách (còn {beastSouls}) và {p1} lượng để hợp thành 1 {p2}.": "Use 3 {p0}, {souls} Beast Soul ({beastSouls} left) and {p1} gold to make 1 {p2}.",
+ "Đang treo máy · tiết kiệm pin": "AFK mode · battery saver",
+ "Cấp {level} · {p0}% · Sinh lực {p1}%": "Lv {level} · {p0}% · HP {p1}%",
+ "Đã treo {p0} · Hạ {p1} quái · +{p2} vàng": "AFK {p0} · {p1} kills · +{p2} gold",
+ "Lên {p0} cấp": "+{p0} levels",
+ "Tự đánh đang tắt": "Auto-fight is off",
+ "Chạm 2 lần để thoát": "Double-tap to exit"
 }

@@ -38,6 +38,17 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                     result.success(null)
+                } else if (call.method == "dim") {
+                    // Treo máy (1.32): this window only, no permission;
+                    // the phone's brightness is back once it is off.
+                    val on = call.arguments as? Boolean ?: false
+                    runOnUiThread {
+                        val attrs = window.attributes
+                        attrs.screenBrightness = if (on) 0.01f
+                            else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                        window.attributes = attrs
+                    }
+                    result.success(null)
                 } else if (call.method == "openStore") {
                     // Bắt buộc cập nhật (1.16.2): the game's Play page, or
                     // the web one when the Play Store app is missing.

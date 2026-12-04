@@ -245,8 +245,152 @@ class _PlayScreenState extends State<PlayScreen> {
         _ => t.name,
       };
 
+  // ------------------------------------------------------------ Treo máy
+
+  /// Treo máy (1.32): for leaving the phone to farm on auto. Nothing is
+  /// drawn (black page, dimmest screen, no sound) while the fight goes on
+  /// at full pace from a timer; a double tap or Back brings it back.
+  bool _afk = false;
+  Timer? _afkTimer;
+  final Stopwatch _afkStep = Stopwatch();
+  final ValueNotifier<int> _afkTick = ValueNotifier(0);
+  double _afkSecs = 0, _afkSinceTick = 0;
+  int _afkKills0 = 0, _afkGold0 = 0, _afkLevel0 = 0;
+
+  bool get _afkAllowed => !_fair && !_dead && _cleared == null && !_splash && !_paused && !_fishing;
+
+  void _setAfk(bool v) {
+    if (v == _afk || (v && !_afkAllowed) || !mounted) return;
+    if (v) {
+      if (!world.auto) _toggleAuto();
+      _keys.clear();
+      _joyPointer = null;
+      _joyBase = null;
+      _joyKnob = Offset.zero;
+      _joyRepaint();
+      world.input
+        ..attack = false
+        ..moveX = 0
+        ..moveY = 0;
+      _afkSecs = 0;
+      _afkSinceTick = 0;
+      _afkKills0 = hero.kills;
+      _afkGold0 = hero.gold;
+      _afkLevel0 = hero.level;
+      game.afk = true;
+      game.pauseEngine();
+      _afkStep
+        ..reset()
+        ..start();
+      _afkTimer = Timer.periodic(const Duration(milliseconds: 100), (_) => _afkRun());
+      Analytics.instance.log('afk_on', {'level': hero.level, 'd': widget.dungeon == null ? 0 : 1});
+    } else {
+      _afkTimer?.cancel();
+      _afkTimer = null;
+      _afkStep.stop();
+      game.afk = false;
+      game.resumeEngine();
+      Analytics.instance.log('afk_off', {'min': (_afkSecs / 60).round(), 'level': hero.level});
+    }
+    SoundService.instance.setQuiet(v);
+    ScreenAwake.dim(v);
+    setState(() {
+      _afk = v;
+      if (v) _chat = false;
+    });
+  }
+
+  void _afkRun() {
+    if (!mounted || !_afk) return;
+    final dt = _afkStep.elapsedMicroseconds / 1e6;
+    _afkStep.reset();
+    // Like the drawn game, nothing moves while the app is in the
+    // background or behind the lock screen.
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) return;
+    if (_dead || _cleared != null || _paused) {
+      _setAfk(false);
+      return;
+    }
+    var left = math.min(dt, 0.5);
+    while (left > 0) {
+      final step = math.min(left, 0.1);
+      game.update(step);
+      left -= step;
+      if (!_afk) return;
+    }
+    if (!game.halted) _afkSecs += math.min(dt, 0.5);
+    _afkSinceTick += dt;
+    if (_afkSinceTick >= 1) {
+      _afkSinceTick = 0;
+      _afkTick.value++;
+    }
+  }
+
+  Widget _afkOverlay() {
+    const dim = Color(0xFF6E665C);
+    const lit = Color(0xFF9A8E7E);
+    return Positioned.fill(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onDoubleTap: () => _setAfk(false),
+        child: ColoredBox(
+          color: Colors.black,
+          child: ValueListenableBuilder<int>(
+            valueListenable: _afkTick,
+            builder: (_, _, _) {
+              // The text wanders a little each minute so no pixel stays lit
+              // for hours on an OLED screen.
+              final m = (_afkSecs / 60).floor();
+              final align = Alignment(math.sin(m * 1.7) * 0.5, math.cos(m * 1.3) * 0.4);
+              final s = _afkSecs.round();
+              final time = s >= 3600
+                  ? '${s ~/ 3600}:${(s % 3600 ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}'
+                  : '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+              final p = world.player;
+              final hp = (p.hp / math.max(1, p.maxHp) * 100).round();
+              final exp = (hero.exp / math.max(1, hero.expNeeded) * 100).clamp(0, 100).toStringAsFixed(1);
+              final ups = hero.level - _afkLevel0;
+              final st = small.copyWith(fontSize: 13, color: dim);
+              return Align(
+                alignment: align,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.battery_saver, color: dim, size: 26),
+                    const SizedBox(height: 6),
+                    Text(tr('Đang treo máy · tiết kiệm pin'), style: bold.copyWith(fontSize: 15, color: lit)),
+                    const SizedBox(height: 4),
+                    Text(tr(widget.dungeon?.name ?? widget.map!.name), style: st),
+                    const SizedBox(height: 8),
+                    Text(tr('Cấp {level} · {p0}% · Sinh lực {p1}%', {'level': hero.level, 'p0': exp, 'p1': hp}),
+                        style: st.copyWith(color: hp < 30 ? const Color(0xFFA05A50) : dim)),
+                    Text(tr('Đã treo {p0} · Hạ {p1} quái · +{p2} vàng', {
+                      'p0': time,
+                      'p1': fmt(hero.kills - _afkKills0),
+                      'p2': fmt(math.max(0, hero.gold - _afkGold0)),
+                    }), style: st),
+                    if (ups > 0) Text(tr('Lên {p0} cấp', {'p0': ups}), style: st.copyWith(color: lit)),
+                    if (!world.auto) Text(tr('Tự đánh đang tắt'), style: st.copyWith(color: const Color(0xFFA05A50))),
+                    const SizedBox(height: 14),
+                    Text(tr('Chạm 2 lần để thoát'), style: st.copyWith(fontSize: 12)),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
+    if (_afk) {
+      _afkTimer?.cancel();
+      SoundService.instance.setQuiet(false);
+      ScreenAwake.dim(false);
+    }
+    _afkTick.dispose();
     ScreenAwake.release();
     HardwareKeyboard.instance.removeHandler(_onKey);
     _autosave?.cancel();
@@ -873,6 +1017,10 @@ class _PlayScreenState extends State<PlayScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
+        if (_afk) {
+          _setAfk(false);
+          return;
+        }
         if (_chat) {
           _setChat(false);
           return;
@@ -920,11 +1068,17 @@ class _PlayScreenState extends State<PlayScreen> {
                     ),
                   ),
                 Positioned.fill(
-                  child: SafeArea(
-                    child: RepaintBoundary(
-                      child: ValueListenableBuilder<int>(
-                        valueListenable: game.hudTick,
-                        builder: (_, _, _) => PlayScreen.debugHideHud ? const SizedBox.shrink() : _hud(size),
+                  child: Offstage(
+                    offstage: _afk,
+                    child: TickerMode(
+                      enabled: !_afk,
+                      child: SafeArea(
+                        child: RepaintBoundary(
+                          child: ValueListenableBuilder<int>(
+                            valueListenable: game.hudTick,
+                            builder: (_, _, _) => PlayScreen.debugHideHud ? const SizedBox.shrink() : _hud(size),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -941,6 +1095,7 @@ class _PlayScreenState extends State<PlayScreen> {
                     width: math.min(440, size.width * 0.52),
                     child: SafeArea(left: false, child: ChatScreen(embedded: true, onClose: () => _setChat(false))),
                   ),
+                if (_afk) _afkOverlay(),
                 if (_paused) _pauseOverlay(),
                 if (_dead) _deadOverlay(),
                 if (_cleared != null) _resultOverlay(),
@@ -1067,6 +1222,10 @@ class _PlayScreenState extends State<PlayScreen> {
                   RoundIcon(icon: Icons.pause, onTap: () => _setPaused(true)),
                   const SizedBox(height: 6),
                   AutoToggle(on: world.auto, onTap: _toggleAuto),
+                  if (!_fair) ...[
+                    const SizedBox(height: 6),
+                    RoundIcon(icon: Icons.battery_saver, onTap: () => _setAfk(true)),
+                  ],
                 ],
               ),
               const SizedBox(width: 6),
@@ -1079,7 +1238,8 @@ class _PlayScreenState extends State<PlayScreen> {
         if (world.canReadMap)
           Positioned(
             right: 8,
-            top: 118,
+            // Under the Treo máy button (1.32).
+            top: 140,
             child: RepaintBoundary(
               child: LButton(
               label: tr('Tàng Bảo Đồ ({tbdMaps})', {'tbdMaps': hero.tbdMaps}),
@@ -1095,7 +1255,8 @@ class _PlayScreenState extends State<PlayScreen> {
         else if (world.mode == WorldMode.field && hero.tbdSpot != null && world.digSpot == null)
           Positioned(
             right: 8,
-            top: 118,
+            // Under the Treo máy button (1.32).
+            top: 140,
             child: IgnorePointer(
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

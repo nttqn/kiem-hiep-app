@@ -22,6 +22,16 @@ class ScreenAwake {
 
   static int get holds => _holds;
 
+  /// Treo máy (1.32): the screen at its dimmest while the game runs on a
+  /// black page; back to the phone's own brightness after. Android only
+  /// (this window's brightness); iOS has no per-app setting.
+  static Future<void> dim(bool on) async {
+    if (kIsWeb) return;
+    try {
+      await _ch.invokeMethod<void>('dim', on);
+    } catch (_) {}
+  }
+
   static Future<void> _set(bool on) async {
     if (kIsWeb) return;
     try {

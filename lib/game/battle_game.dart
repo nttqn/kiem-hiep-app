@@ -38,7 +38,7 @@ class BattleGame extends Game {
   bool _perfDone = false;
 
   void _measure(double dt) {
-    if (_perfDone || onSlow == null || halted) return;
+    if (_perfDone || onSlow == null || halted || afk) return;
     _perfTime += dt;
     if (_perfTime <= slowSkip) return;
     _perfFrames++;
@@ -52,6 +52,11 @@ class BattleGame extends Game {
   final ValueNotifier<int> hudTick = ValueNotifier(0);
   bool halted = false;
   double speed = debugSpeed;
+
+  /// Treo máy (1.32): the engine is paused (nothing is drawn) and the
+  /// screen steps the world from a timer about ten times a second; the
+  /// HUD, hidden, refreshes once a second for the quest helpers.
+  bool afk = false;
 
   /// Dev build only: slow the whole battle down (animations included) so a
   /// screen recorder can catch every frame; the video is sped up after.
@@ -150,7 +155,7 @@ class BattleGame extends Game {
     }
     _sinceHud += dt;
     // Chế độ máy yếu: the HUD (bars, cooldowns) refreshes 8 times a second.
-    if (_sinceHud >= (liteGraphics ? 1 / 8 : 1 / 15)) {
+    if (_sinceHud >= (afk ? 1 : liteGraphics ? 1 / 8 : 1 / 15)) {
       _sinceHud = 0;
       hudTick.value++;
     }

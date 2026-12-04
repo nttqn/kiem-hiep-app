@@ -82,6 +82,16 @@ class SoundService {
   bool _foreground = true;
   AppLifecycleListener? _lifecycle;
 
+  /// Treo máy (1.32): music and effects hold their breath without touching
+  /// the player's own switches.
+  bool _quiet = false;
+
+  void setQuiet(bool v) {
+    if (_quiet == v) return;
+    _quiet = v;
+    _applyMusic();
+  }
+
   // Two players so one track can fade out while the next fades in.
   final List<AudioPlayer?> _players = [null, null];
   int _cur = 0;
@@ -218,7 +228,7 @@ class SoundService {
   void _applyMusic() {
     final m = _players[_cur];
     if (m == null || !_ready) return;
-    final should = musicOn.value && _foreground;
+    final should = musicOn.value && _foreground && !_quiet;
     if (should && _track == null && _wanted != null) {
       playMusic(_wanted!);
       return;
@@ -236,7 +246,7 @@ class SoundService {
     // Browsers refuse audio before the first tap; cues follow taps, so
     // this is where blocked music gets going.
     _applyMusic();
-    if (!sfxOn.value || !_foreground) return;
+    if (!sfxOn.value || !_foreground || _quiet) return;
     final file = _cues[name] ?? name;
     final now = DateTime.now();
     final last = _last[file];
