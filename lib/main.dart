@@ -9,6 +9,7 @@ import 'services/cloud.dart';
 import 'services/language.dart';
 import 'services/leaderboard.dart';
 import 'services/notify.dart';
+import 'services/frame_stats.dart';
 import 'services/perf.dart';
 import 'services/presence.dart';
 import 'services/purchase.dart';
@@ -32,6 +33,8 @@ Future<void> main() async {
   await LiteMode.instance.load();
   await ShakeSetting.instance.load();
   await ViewRange.instance.load();
+  await AfkHint.instance.load();
+  FrameStats.instance.start();
   await SaveService.instance.load();
   await Leaderboard.instance.load();
   await ChatService.instance.load();

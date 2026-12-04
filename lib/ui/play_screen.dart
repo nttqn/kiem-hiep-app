@@ -26,6 +26,7 @@ import '../core/tam_ma.dart';
 import '../core/world.dart';
 import '../game/battle_game.dart';
 import '../services/ads.dart';
+import '../services/frame_stats.dart';
 import '../services/perf.dart';
 import '../services/review.dart';
 import '../services/save.dart';
@@ -156,6 +157,9 @@ class _PlayScreenState extends State<PlayScreen> {
     _autosave = Timer.periodic(const Duration(seconds: 20), (_) => SaveService.instance.save());
     game.hudTick.addListener(_pruneToasts);
     game.hudTick.addListener(_questTick);
+    game.hudTick.addListener(_afkHintTick);
+    FrameStats.instance.context = 'battle';
+    _lastTouch = _now;
     _questDungeon = d != null &&
         !hero.mainLocked &&
         hero.currentMain?.type == QuestType.dungeon &&
@@ -279,6 +283,8 @@ class _PlayScreenState extends State<PlayScreen> {
       _afkLevel0 = hero.level;
       game.afk = true;
       game.pauseEngine();
+      _afkHint = false;
+      FrameStats.instance.context = 'afk';
       _afkStep
         ..reset()
         ..start();
@@ -290,6 +296,8 @@ class _PlayScreenState extends State<PlayScreen> {
       _afkStep.stop();
       game.afk = false;
       game.resumeEngine();
+      FrameStats.instance.context = 'battle';
+      _lastTouch = _now;
       Analytics.instance.log('afk_off', {'min': (_afkSecs / 60).round(), 'level': hero.level});
     }
     SoundService.instance.setQuiet(v);
@@ -324,6 +332,28 @@ class _PlayScreenState extends State<PlayScreen> {
       _afkSinceTick = 0;
       _afkTick.value++;
     }
+  }
+
+  /// Gợi ý Treo máy (1.31.1): the last touch or key, in [_now] seconds.
+  double _lastTouch = 0;
+  bool _afkHint = false;
+  static const double _afkHintAfter = 300;
+
+  void _touched() {
+    _lastTouch = _now;
+    if (_afkHint) setState(() => _afkHint = false);
+  }
+
+  void _afkHintTick() {
+    if (_afkHint || _afk || !mounted || _fair || !world.auto || !AfkHint.instance.canShow) return;
+    if (_paused || _bagOpen || _fishing || _dead || _chat || _splash || _cleared != null || game.halted) {
+      _lastTouch = _now;
+      return;
+    }
+    if (_now - _lastTouch < _afkHintAfter) return;
+    AfkHint.instance.mark();
+    Analytics.instance.log('afk_hint', {'n': AfkHint.instance.shown, 'level': hero.level});
+    setState(() => _afkHint = true);
   }
 
   Widget _afkOverlay() {
@@ -398,6 +428,8 @@ class _PlayScreenState extends State<PlayScreen> {
     _introTimer?.cancel();
     game.hudTick.removeListener(_pruneToasts);
     game.hudTick.removeListener(_questTick);
+    game.hudTick.removeListener(_afkHintTick);
+    FrameStats.instance.context = 'menu';
     _joyTick.dispose();
     // Walking out of a duel concedes it (a khảo hạch or Độ kiếp can just be
     // retried; a Tỉ thí just ends, its turn spent).
@@ -913,6 +945,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
   bool _onKey(KeyEvent e) {
     if (!mounted || _bagOpen) return false;
+    _touched();
     if (_chat) {
       if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) _setChat(false);
       return false;
@@ -1039,7 +1072,10 @@ class _PlayScreenState extends State<PlayScreen> {
         body: LayoutBuilder(
           builder: (context, box) {
             final size = box.biggest;
-            return Stack(
+            return Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (_) => _touched(),
+              child: Stack(
               children: [
                 Positioned.fill(child: GameWidget(game: game)),
                 // Joystick zone: the left half under the HUD.
@@ -1101,6 +1137,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 if (_cleared != null) _resultOverlay(),
                 if (_splash) _splashView(),
               ],
+            ),
             );
           },
         ),
@@ -1224,7 +1261,30 @@ class _PlayScreenState extends State<PlayScreen> {
                   AutoToggle(on: world.auto, onTap: _toggleAuto),
                   if (!_fair) ...[
                     const SizedBox(height: 6),
-                    RoundIcon(icon: Icons.battery_saver, onTap: () => _setAfk(true)),
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        RoundIcon(icon: Icons.battery_saver, onTap: () => _setAfk(true)),
+                        if (_afkHint)
+                          Positioned(
+                            right: 46,
+                            top: 2,
+                            child: IgnorePointer(
+                              child: Container(
+                                width: 190,
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xEE1E140E),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: goldLight, width: 1.2),
+                                ),
+                                child: Text(tr('Treo máy lâu? Bấm nút pin để tắt hình, tiết kiệm pin →'),
+                                    style: small.copyWith(fontSize: 11.5, color: goldLight)),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ],
                 ],
               ),

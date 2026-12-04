@@ -3900,5 +3900,6 @@
  "Đã treo {p0} · Hạ {p1} quái · +{p2} vàng": "AFK {p0} · {p1} kills · +{p2} gold",
  "Lên {p0} cấp": "+{p0} levels",
  "Tự đánh đang tắt": "Auto-fight is off",
- "Chạm 2 lần để thoát": "Double-tap to exit"
+ "Chạm 2 lần để thoát": "Double-tap to exit",
+ "Treo máy lâu? Bấm nút pin để tắt hình, tiết kiệm pin →": "Leaving it on auto? Tap the battery button to blank the screen and save battery →"
 }

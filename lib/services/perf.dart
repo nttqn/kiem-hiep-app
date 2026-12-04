@@ -47,6 +47,33 @@ class LiteMode {
   }
 }
 
+/// Gợi ý Treo máy (1.31.1): after five untouched minutes on auto, a note
+/// points at the battery button; shown on at most two battles per install.
+class AfkHint {
+  AfkHint._();
+  static final AfkHint instance = AfkHint._();
+
+  static const max = 2;
+  int shown = 0;
+
+  bool get canShow => shown < max;
+
+  Future<void> load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      shown = prefs.getInt('afk_hint') ?? 0;
+    } catch (_) {}
+  }
+
+  Future<void> mark() async {
+    shown++;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('afk_hint', shown);
+    } catch (_) {}
+  }
+}
+
 /// Rung màn hình: a 1.24.2 review found the battle shaking too much.
 /// Remembered on the device.
 class ShakeSetting {

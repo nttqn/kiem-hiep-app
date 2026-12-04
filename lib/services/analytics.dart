@@ -34,6 +34,15 @@ class Analytics {
     }
   }
 
+  /// Any other user property (1.31.1: `soc`, the phone's chip).
+  Future<void> setUserProp(String name, String value) async {
+    try {
+      await _fa?.setUserProperty(name: name, value: value);
+    } catch (e) {
+      debugPrint('analytics $name: $e');
+    }
+  }
+
   Future<void> log(String name, [Map<String, Object>? params]) async {
     try {
       await _fa?.logEvent(name: name, parameters: params);

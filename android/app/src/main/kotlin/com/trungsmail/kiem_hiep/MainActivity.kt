@@ -38,6 +38,17 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                     result.success(null)
+                } else if (call.method == "soc") {
+                    // Đo độ mượt (1.31.1): the chip, to tell which phones
+                    // lag. Not the GL renderer: that needs an extra EGL
+                    // context, a known crash spot on PowerVR drivers.
+                    val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                        Build.SOC_MODEL.isNotBlank() && Build.SOC_MODEL != Build.UNKNOWN) {
+                        "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}"
+                    } else {
+                        "${Build.HARDWARE}/${Build.BOARD}"
+                    }
+                    result.success(soc)
                 } else if (call.method == "dim") {
                     // Treo máy (1.32): this window only, no permission;
                     // the phone's brightness is back once it is off.
