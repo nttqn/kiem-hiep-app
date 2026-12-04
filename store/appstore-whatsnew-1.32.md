@@ -4,24 +4,32 @@ Chỉ phần 1.32.0. Không emoji, không nhắc Android, không nhắc mã quà
 
 ## Tiếng Việt (vi)
 
-Lễ hội Đông Chí, Liệt Hỏa Bang mạnh hơn
-• Lễ hội Đông Chí (15/12 – 4/1): cửa hàng Hoa Tuyết có thêm Tiên Ngọc (khi đã vào Ngộ Đạo) và Linh Nguyên để linh thú tiến hóa.
-• Liệt Hỏa Bang: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu, Hỏa Long Xung cho thêm hộ thể 3 giây, hạ quái đang cháy hồi sinh lực. Không áp dụng ở Lôi đài.
+Lễ hội Đông Chí, bảng hạ boss, hai môn phái mạnh hơn
+• Lễ hội Đông Chí 15/12 – 4/1: điểm danh mỗi ngày nhận Hoa Tuyết, quà lớn ngày 7, 14, 21.
+• Bảng hạ boss Băng Long: top 1 «Đông Chí Bá Chủ», top 10 «Đông Chí Thập Kiệt».
+• Cửa hàng Hoa Tuyết thêm Tiên Ngọc, Linh Nguyên, áo Hàn Nguyệt Băng Tâm Y, Tuyết Lộc cho Thần Lộc.
+• Liệt Hỏa Bang và Bách Độc Môn mạnh hơn (không áp dụng ở Lôi đài).
 
 ## English (U.S.) (en-US)
 
-Winter Solstice Festival, a tougher Blazing Fire Clan
-• Winter Solstice Festival (Dec 15 – Jan 4): the Snowflake shop now has Immortal Jade (once Enlightenment is open) and Spirit Essence for spirit beast evolution.
-• Blazing Fire Clan: Fire God's Guard cuts damage taken by 30%, Fire Dragon Charge adds a 3-second guard, and burning foes you slay restore HP. Not in the Arena.
+Winter Solstice Festival, boss board, two sects tougher
+• Winter Solstice Festival, Dec 15 – Jan 4: daily check-in for Snowflakes, big gifts on days 7, 14 and 21.
+• Ice Dragon boss board: 1st «Solstice Overlord», top 10 «Solstice Ten Heroes».
+• Snowflake shop adds Immortal Jade, Spirit Essence, the Frost Moon Robe and a Snow Deer look for the Divine Deer.
+• Blazing Fire Clan and Hundred Poisons Sect are tougher (not in the Arena).
 
 ## 繁體中文 (zh-Hant)
 
-冬至節慶、烈火幫強化
-• 冬至節慶（12/15 – 1/4）：雪花商店新增仙玉（開啟悟道後）與靈元，可用於靈獸進化。
-• 烈火幫：火神護體減少 30% 所受傷害，火龍衝後護體 3 秒，擊殺燃燒中的敵人回復氣血。擂台不適用。
+冬至節慶、擊殺首領榜、兩派強化
+• 冬至節慶 12/15 – 1/4：每日簽到領雪花，第 7、14、21 天大禮。
+• 冰龍擊殺首領榜：第 1 名「冬至霸主」，前 10 名「冬至十傑」。
+• 雪花商店新增仙玉、靈元、寒月冰心衣與神鹿外觀雪鹿燈會。
+• 烈火幫與百毒門強化（擂台不適用）。
 
 ## 한국어 (ko)
 
-동지 축제, 열화방 강화
-• 동지 축제 (12/15 – 1/4): 눈꽃 상점에 선옥(오도 개방 후)과 영수 진화용 영원이 추가되었습니다.
-• 열화방: 화신호체가 받는 피해를 30% 줄이고, 화룡충 후 3초간 보호막, 불타는 적을 처치하면 체력을 회복합니다. 뇌대에서는 적용되지 않습니다.
+동지 축제, 보스 처치 순위, 두 문파 강화
+• 동지 축제 12/15 – 1/4: 매일 출석으로 눈꽃, 7·14·21일째 큰 선물.
+• 빙룡 보스 처치 순위: 1위 «동지 패주», 상위 10위 «동지 십걸».
+• 눈꽃 상점에 선옥, 영원, 한월빙심의, 신록 외형 설록 등회 추가.
+• 열화방과 백독문 강화(뇌대 제외).
