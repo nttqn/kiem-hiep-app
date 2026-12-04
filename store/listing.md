@@ -63,6 +63,7 @@ Hỗ trợ: trungsmail@gmail.com
 • Nút bán nhanh hiện số món sẽ bán.
 • Nhập mã quà: ô nhập không còn bị bàn phím che.
 • Bang chiến: ẩn nhân vật có số liệu bất thường.
+• Mượt hơn ở các menu và trong trận.
 
 ## What's new (1.31.1, en-US)
 1.31.1
@@ -71,6 +72,7 @@ Hỗ trợ: trungsmail@gmail.com
 • The quick-sell button shows how many items it will sell.
 • Redeem code: the keyboard no longer hides the input box.
 • Guild War: characters with impossible stats are hidden.
+• Smoother menus and battles.
 
 ## 更新內容（1.31.1，zh-TW）
 1.31.1
@@ -79,6 +81,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 快速出售按鈕會顯示將賣出的件數。
 • 兌換禮包碼：輸入框不再被鍵盤遮住。
 • 幫戰：隱藏數據異常的角色。
+• 選單與戰鬥更流暢。
 
 ## 업데이트 내용 (1.31.1, ko-KR)
 1.31.1
@@ -87,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 • 빠른 판매 버튼에 판매할 개수가 표시됩니다.
 • 선물 코드 입력: 키보드가 입력칸을 가리지 않습니다.
 • 방회전: 수치가 비정상인 캐릭터를 숨깁니다.
+• 메뉴와 전투가 더 부드러워졌습니다.
 
 ## Có gì mới (bản 1.31.0, ≤ 500 ký tự)
 1.31.0
