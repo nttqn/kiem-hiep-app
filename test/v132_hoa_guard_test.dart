@@ -32,18 +32,9 @@ void main() {
     expect(a, lessThan(b * 0.85));
   });
 
-  test('Độc Tâm Quyết: Bách Độc Môn takes less in Ma Vực once learned', () {
-    expect(sectOf(Hanh.moc).skills[5].id, 'moc6');
-    expect(sectOf(Hanh.moc).skills[0].status, Status.poison, reason: 'Phi Đao Thuật poisons');
-    final learned = heroFor(Hanh.moc, 'mix');
-    final without = heroFor(Hanh.moc, 'mix')
-      ..skillLv[5] = 0
-      ..recompute();
-    final a = _taken(World.dungeon(learned, maVucFloor(14, 3), seed: 4), 20);
-    final b = _taken(World.dungeon(without, maVucFloor(14, 3), seed: 4), 20);
-    // ignore: avoid_print
-    print('Mộc taken in 20 s: learned ${a.round()}, without ${b.round()}');
-    expect(a, lessThan(b));
+  test('Độc Tâm Quyết guard is off for now (Bách Độc Môn tops the boards)', () {
+    expect(mocPoisonGuard, 0);
+    expect(sectOf(Hanh.moc).skills[0].status, Status.none, reason: 'Phi Đao Thuật not poisoned');
   });
 
   test('not in duels', () {

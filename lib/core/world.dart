@@ -2920,7 +2920,7 @@ class World {
   bool get _hoaGuard => hero.hanh == Hanh.hoa && hero.skillLv[5] > 0;
 
   /// Độc Tâm Quyết learned (see [mocPoisonGuard]).
-  bool get _mocGuard => hero.hanh == Hanh.moc && hero.skillLv[5] > 0;
+  bool get _mocGuard => mocPoisonGuard > 0 && hero.hanh == Hanh.moc && hero.skillLv[5] > 0;
 
   bool _burning(Mob m) => m.dots.any((d) => d.kind == Status.burn && d.until > time);
 

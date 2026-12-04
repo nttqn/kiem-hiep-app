@@ -22,7 +22,7 @@ Lễ hội Đông Chí 15/12 – 4/1 (bản 1.32.0)
 Sự kiện
 ```
 
-## body (1291 ký tự)
+## body (1192 ký tự)
 
 ```
 Chư vị đại hiệp,
@@ -45,9 +45,8 @@ Chư vị đại hiệp,
 • Mới: Tiên Ngọc (khi đã vào Ngộ Đạo), Linh Nguyên cho linh thú tiến hóa, ngoại trang Hàn Nguyệt Băng Tâm Y, ngoại hình Tuyết Lộc Đăng Hội cho Thần Lộc.
 • Vẫn có: Hàn Mai Tuyết Y, Tuyết Câu Đăng Hội, danh hiệu «Đông Chí Hiệp Khách», Tinh Thạch, ngọc và nhiều thứ khác.
 
-— Môn phái —
-• Liệt Hỏa Bang: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu, Hỏa Long Xung cho thêm hộ thể 3 giây, hạ quái đang cháy hồi sinh lực.
-• Bách Độc Môn: Phi Đao Thuật tẩm độc, Độc Tâm Quyết làm quái trúng độc đánh yếu đi 30%.
+— Liệt Hỏa Bang —
+• Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu, Hỏa Long Xung cho thêm hộ thể 3 giây, hạ quái đang cháy hồi sinh lực.
 • Không áp dụng ở Lôi đài.
 
 Hẹn gặp chư vị trên Tuyết Lĩnh!
@@ -65,7 +64,7 @@ Winter Solstice Festival Dec 15 – Jan 4 (1.32.0)
 Event
 ```
 
-## body_en (1335 ký tự)
+## body_en (1242 ký tự)
 
 ```
 Heroes,
@@ -88,9 +87,8 @@ The longest night of the year is coming. The Winter Solstice Festival runs from 
 • New: Immortal Jade (once Enlightenment is open), Spirit Essence for spirit beast evolution, the Frost Moon Robe, and the Lantern Fair Snow Deer look for the Divine Deer.
 • Still there: Winter Plum Snow Robe, Lantern Fair Snow Colt, the «Solstice Hero» title, Star Stones, gems and more.
 
-— Sects —
-• Blazing Fire Clan: Fire God's Guard cuts damage taken by 30%, Fire Dragon Charge adds a 3-second guard, burning foes you slay restore HP.
-• Hundred Poisons Sect: Flying Knives are poisoned, and poisoned foes hit 30% softer.
+— Blazing Fire Clan —
+• Fire God's Guard cuts damage taken by 30%, Fire Dragon Charge adds a 3-second guard, burning foes you slay restore HP.
 • Not in the Arena.
 
 See you on the Snow Ridge!
@@ -108,7 +106,7 @@ See you on the Snow Ridge!
 活動
 ```
 
-## body_zh_Hant (453 ký tự)
+## body_zh_Hant (424 ký tự)
 
 ```
 諸位大俠：
@@ -130,9 +128,8 @@ See you on the Snow Ridge!
 — 雪花商店 —
 • 新增：仙玉（開啟悟道後）、靈獸進化用的靈元、外裝寒月冰心衣、神鹿外觀雪鹿燈會。
 
-— 門派 —
-• 烈火幫：火神護體減少 30% 所受傷害，火龍衝後護體 3 秒，擊殺燃燒中的敵人回復氣血。
-• 百毒門：飛刀淬毒，中毒的敵人攻擊減弱 30%。
+— 烈火幫 —
+• 火神護體減少 30% 所受傷害，火龍衝後護體 3 秒，擊殺燃燒中的敵人回復氣血。
 • 擂台不適用。
 
 雪嶺上見！
@@ -150,7 +147,7 @@ See you on the Snow Ridge!
 이벤트
 ```
 
-## body_ko (582 ký tự)
+## body_ko (545 ký tự)
 
 ```
 대협 여러분,
@@ -172,9 +169,8 @@ See you on the Snow Ridge!
 — 눈꽃 상점 —
 • 신규: 선옥(오도 개방 후), 영수 진화용 영원, 외장 한월빙심의, 신록 외형 설록 등회.
 
-— 문파 —
-• 열화방: 화신호체가 받는 피해 30% 감소, 화룡충 후 3초 보호막, 불타는 적 처치 시 체력 회복.
-• 백독문: 비도술에 독, 중독된 적의 공격 30% 약화.
+— 열화방 —
+• 화신호체가 받는 피해 30% 감소, 화룡충 후 3초 보호막, 불타는 적 처치 시 체력 회복.
 • 뇌대에서는 적용되지 않습니다.
 
 설령에서 만납시다!
