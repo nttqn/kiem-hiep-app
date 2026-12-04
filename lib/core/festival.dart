@@ -8,6 +8,7 @@ import 'hanh.dart';
 import 'hero.dart';
 import 'live_event.dart';
 import 'mount_skins.dart';
+import 'ngo_dao.dart';
 import 'world_boss.dart' show vnDayKey;
 import 'i18n.dart';
 
@@ -55,7 +56,9 @@ class FestDef {
   final List<FestItem> shop;
 }
 
-enum FestReward { costume, skin, title, gold, gems, stones, shards, iron, soulPills, pill, souls }
+/// [jade] Tiên Ngọc and [petSouls] Linh Nguyên (1.32.0): endgame wares, so a
+/// reborn hero still has something to save Hoa Tuyết for.
+enum FestReward { costume, skin, title, gold, gems, stones, shards, iron, soulPills, pill, souls, jade, petSouls }
 
 class FestItem {
   const FestItem(this.id, this.reward, this.price, this.limit, {this.n = 1, this.pill = ''});
@@ -120,6 +123,8 @@ const festivals = <FestDef>[
       FestItem('gems', FestReward.gems, 50, 20, n: 1),
       FestItem('souls', FestReward.souls, 160, 5, n: 1),
       FestItem('lpd', FestReward.soulPills, 180, 5, n: 1),
+      FestItem('jade', FestReward.jade, 120, 10, n: 1),
+      FestItem('linhnguyen', FestReward.petSouls, 120, 6, n: 10),
       FestItem('songboi', FestReward.pill, 45, 10, pill: 'songboi'),
       FestItem('gold', FestReward.gold, 30, 30, n: 1),
     ],
@@ -201,6 +206,8 @@ String festItemLabel(FestDef f, FestItem it, HeroData h) => switch (it.reward) {
       FestReward.souls => tr('{n} Hung Thú Tinh Phách', {'n': it.n}),
       FestReward.soulPills => tr('{n} Linh Phách Đơn', {'n': it.n}),
       FestReward.pill => pillById[it.pill]?.name ?? it.pill,
+      FestReward.jade => tr('{n} Tiên Ngọc', {'n': it.n}),
+      FestReward.petSouls => tr('{n} Linh Nguyên', {'n': it.n}),
     };
 
 int festGold(HeroData h) => 2000 * (h.level + 10) * (1 + h.rebirths);
@@ -279,6 +286,13 @@ extension FestExtras on HeroData {
     return t[i].$4;
   }
 
+  /// The wares [f] offers this hero: Tiên Ngọc only once Ngộ Đạo is open
+  /// (nothing else spends it).
+  List<FestItem> festShop(FestDef f) => [
+        for (final it in f.shop)
+          if (it.reward != FestReward.jade || daoOpen) it,
+      ];
+
   int festBoughtOf(FestItem it) => festBought[it.id] ?? 0;
 
   bool festOwned(FestDef f, FestItem it) => switch (it.reward) {
@@ -289,7 +303,7 @@ extension FestExtras on HeroData {
       };
 
   bool festCanBuy(FestDef f, FestItem it) =>
-      festId == f.id && festCoins >= it.price && festBoughtOf(it) < it.limit && !festOwned(f, it);
+      festId == f.id && (it.reward != FestReward.jade || daoOpen) && festCoins >= it.price && festBoughtOf(it) < it.limit && !festOwned(f, it);
 
   /// Buys [it]; the line to show, or null.
   String? festBuy(FestDef f, FestItem it, math.Random rng) {
@@ -327,6 +341,10 @@ extension FestExtras on HeroData {
         soulPills += it.n;
       case FestReward.pill:
         this.pills[it.pill] = (this.pills[it.pill] ?? 0) + 1;
+      case FestReward.jade:
+        tienJade += it.n;
+      case FestReward.petSouls:
+        petSouls += it.n;
     }
     recompute();
     return label;

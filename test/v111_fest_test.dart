@@ -69,7 +69,9 @@ void main() {
   });
 
   test('the shop sells each keepsake once and keeps to its limits', () {
-    final h = geared(60, Hanh.moc)..mountLevels['nau'] = 1;
+    final h = geared(60, Hanh.moc)
+      ..mountLevels['nau'] = 1
+      ..rebirths = maxRebirths; // Tiên Ngọc is sold once Ngộ Đạo is open
     h.festRoll(_dc, vnDayKey());
     h.festCoins = 100000;
     final rng = math.Random(2);
@@ -84,6 +86,7 @@ void main() {
     expect(h.ownedSkins, contains(_dc.skin));
     expect(h.mountSkin['nau'], _dc.skin, reason: 'worn at once');
     expect(h.seasonTitles, contains(_dc.title));
+    expect((h.tienJade, h.petSouls), (10, 60), reason: 'Tiên Ngọc and one evolution of Linh Nguyên');
     final cost = _dc.shop.fold(0, (s, it) => s + it.price * it.limit);
     expect(h.festCoins, 100000 - cost);
     // ignore: avoid_print
@@ -93,6 +96,20 @@ void main() {
     expect((back.festId, back.festCoins, back.festBought['stones']), (h.festId, h.festCoins, h.festBought['stones']));
   });
 
+  test('Tiên Ngọc is offered only once Ngộ Đạo is open', () {
+    final h = geared(99, Hanh.hoa)..rebirths = maxRebirths - 1;
+    h.festRoll(_dc, vnDayKey());
+    h.festCoins = 5000;
+    final jade = _dc.shop.firstWhere((it) => it.reward == FestReward.jade);
+    expect(h.festShop(_dc), isNot(contains(jade)));
+    expect(h.festBuy(_dc, jade, math.Random(3)), isNull);
+    final pet = _dc.shop.firstWhere((it) => it.reward == FestReward.petSouls);
+    expect(h.festShop(_dc), contains(pet));
+    h.rebirths = maxRebirths;
+    expect(h.festShop(_dc), contains(jade));
+    expect(h.festBuy(_dc, jade, math.Random(3)), isNotNull);
+    expect(h.tienJade, 1);
+  });
   test('the pack delivers once a festival and comes back from the ledger', () {
     final h = geared(40, Hanh.thuy);
     h.grantFestPack();

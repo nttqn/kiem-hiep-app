@@ -682,7 +682,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'hoa6',
         name: 'Hỏa Thần Hộ Thể',
-        desc: 'Nội tại: tăng tốc đánh và sinh lực.',
+        desc: 'Nội tại: tăng tốc đánh và sinh lực. Giảm sát thương phải chịu (trừ Lôi đài), Hỏa Long Xung cho thêm hộ thể ngắn, hạ quái đang cháy hồi sinh lực.',
         kind: SkillKind.passive,
         unlock: 35,
         passive: {Bonus.aspd: 0.03, Bonus.hpPct: 0.02},
@@ -835,6 +835,17 @@ const double hauThoAtk = 0.25;
 /// hero for its full size (times this) as skill damage.
 const double khienNoMul = 1.0;
 const double khienNoRadius = 200;
+
+/// Hỏa Thần Hộ Thể (1.32.0, once hoa6 is learned; not in duels): Liệt Hỏa
+/// Bang takes [hoaGuard] less damage, Hỏa Long Xung adds a guard of
+/// [hoaDashGuard] for [hoaDashGuardTime] seconds, and a monster that dies
+/// burning gives back [hoaBurnHeal] of max HP. A melee sect with no guard
+/// skill died first in Ma Vực crowds (test/mavuc_sect_sim_test.dart): it
+/// took about four times what Kim took on the same floor.
+const double hoaGuard = 0.3;
+const double hoaDashGuard = 0.35;
+const double hoaDashGuardTime = 3;
+const double hoaBurnHeal = 0.02;
 
 /// Trấn Địa: whatever Địa Chấn Quyết hits takes this much more damage from
 /// every source for [tranDiaTime] seconds (bosses too: they shrug off the

@@ -3901,5 +3901,8 @@
  "Lên {p0} cấp": "{p0} 레벨 상승",
  "Tự đánh đang tắt": "자동 전투 꺼짐",
  "Chạm 2 lần để thoát": "두 번 탭하여 종료",
- "Treo máy lâu? Bấm nút pin để tắt hình, tiết kiệm pin →": "오래 방치하나요? 배터리 버튼을 눌러 화면을 끄고 배터리를 아끼세요 →"
+ "Treo máy lâu? Bấm nút pin để tắt hình, tiết kiệm pin →": "오래 방치하나요? 배터리 버튼을 눌러 화면을 끄고 배터리를 아끼세요 →",
+ "{n} Tiên Ngọc": "선옥 {n}개",
+ "{n} Linh Nguyên": "영원 {n}개",
+ "Nội tại: tăng tốc đánh và sinh lực. Giảm sát thương phải chịu (trừ Lôi đài), Hỏa Long Xung cho thêm hộ thể ngắn, hạ quái đang cháy hồi sinh lực.": "패시브: 공격 속도와 체력 증가. 받는 피해 감소(뇌대 제외), 화룡충 후 짧은 보호막, 불타는 적을 처치하면 체력 회복."
 }

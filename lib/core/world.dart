@@ -526,6 +526,9 @@ class World {
 
   /// Of [dmgDealt], what poison and burn ticks did (balance probes).
   double dotDealt = 0;
+
+  /// Damage the hero took, by where it came from (balance probes).
+  final Map<String, double> hurtProbe = {};
   double _lastHitAt = -10;
   int _kills0 = 0, _gold0 = 0, _level0 = 0;
 
@@ -1454,7 +1457,7 @@ class World {
       _thornsAt = time + 0.5;
       final t = _thorns;
       _thorns = 0;
-      _hurtHero(math.min(t, m.atk * 0.8), m.def.hanh);
+      _hurtHero(math.min(t, m.atk * 0.8), m.def.hanh, src: 'thorns');
     }
   }
 
@@ -2843,6 +2846,10 @@ class World {
         p.dashHit.clear();
         p.dashSkill = s;
         p.dashLv = lv;
+        if (_hoaGuard && !(dungeon?.isArena ?? false)) {
+          p.guardPct = hoaDashGuard;
+          p.guardUntil = time + hoaDashGuardTime;
+        }
         fx.add(Fx(s.fx, p.x, p.y, life: 0.45, angle: ang, radius: s.range,
             x2: p.x + math.cos(ang) * s.range,
             y2: p.y + math.sin(ang) * s.range));
@@ -2908,6 +2915,11 @@ class World {
     }
     return best;
   }
+
+  /// Hỏa Thần Hộ Thể learned (see [hoaGuard]).
+  bool get _hoaGuard => hero.hanh == Hanh.hoa && hero.skillLv[5] > 0;
+
+  bool _burning(Mob m) => m.dots.any((d) => d.kind == Status.burn && d.until > time);
 
   /// Khiên nổ: Huyền Thổ Quán's shield bursts as it breaks or runs out.
   void _khienNo() {
@@ -3378,6 +3390,9 @@ class World {
   void _kill(Mob m) {
     m.hp = 0;
     m.hurt = 0.6;
+    if (m.rival == null && _hoaGuard && _burning(m) && player.alive) {
+      player.hp = math.min(player.maxHp, player.hp + player.maxHp * hoaBurnHeal);
+    }
     m.dots.clear();
     if (target == m) target = null;
     _sfx(m.big ? 'bossDie' : 'die');
@@ -3568,7 +3583,7 @@ class World {
     }
   }
 
-  void _hurtHero(double raw, Hanh from, {Mob? by, bool near = false}) {
+  void _hurtHero(double raw, Hanh from, {Mob? by, bool near = false, String src = 'hit'}) {
     final p = player;
     if (!p.alive || p.dashT > 0) return;
     if (rng.nextDouble() < st.dodge) {
@@ -3579,6 +3594,7 @@ class World {
     var dmg = raw * hanhFactor(from, hero.hanh);
     dmg *= 1 - mitigation(st.def, hero.level);
     if (time < p.guardUntil) dmg *= 1 - p.guardPct;
+    if (_hoaGuard && !(dungeon?.isArena ?? false)) dmg *= 1 - hoaGuard;
     if (dungeon == null || !(dungeon!.isArena || dungeon!.isTower)) dmg *= newbieDamageTaken(hero.level, hero.rebirths);
     dmg *= 0.9 + rng.nextDouble() * 0.2;
     if (p.shield > 0) {
@@ -3589,6 +3605,7 @@ class World {
     }
     p.lastHurt = time;
     if (dmg <= 0) return;
+    hurtProbe[src] = (hurtProbe[src] ?? 0) + dmg;
     p.hp -= dmg;
     p.hurt = 0.18;
     _text(p.x + (rng.nextDouble() - 0.5) * 16, p.y - 64, '-${dmg.round()}',
@@ -4019,7 +4036,7 @@ class World {
         pr.dead = true;
         final v = pr.volley;
         final n = v == null ? 1 : (v[-1] = (v[-1] ?? 0) + 1);
-        _hurtHero(pr.power * volleyShare(n), pr.hanh ?? _hanhOfFx(pr.fx), near: true);
+        _hurtHero(pr.power * volleyShare(n), pr.hanh ?? _hanhOfFx(pr.fx), near: true, src: 'shot');
         _statusHero(pr.status, pr.statusPower, pr.statusTime);
         fx.add(Fx('spark_${pr.fx}', pr.x, pr.y, life: 0.25));
       }
@@ -4060,7 +4077,7 @@ class World {
       } else {
         _shake(6);
         if (_d2(player.x, player.y, z.x, z.y) < _sq(z.r + heroRadius)) {
-          _hurtHero(z.power, _hanhOfFx(z.fx), near: true);
+          _hurtHero(z.power, _hanhOfFx(z.fx), near: true, src: 'zone');
           _statusHero(z.status, z.statusPower, z.statusTime);
         }
       }
