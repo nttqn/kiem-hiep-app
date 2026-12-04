@@ -58,6 +58,7 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.31.1, ≤ 500 ký tự)
 1.31.1
+🔋 Treo máy: nút pin trong trận tắt hình, tối màn hình, vẫn tự đánh. Chạm 2 lần để thoát.
 🎒 Tự bán (Hành trang) chọn được tới Hiếm và Truyền thuyết, như Tự phân giải. Không bao giờ bán đồ Hoàng Kim, đồ đã khóa hay món tốt hơn đồ đang mặc.
 • Nút bán nhanh hiện số món sẽ bán.
 • Nhập mã quà: ô nhập không còn bị bàn phím che.
@@ -65,6 +66,7 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## What's new (1.31.1, en-US)
 1.31.1
+🔋 AFK mode: the battery button in battle blanks and dims the screen while auto-fight goes on. Double-tap to exit.
 🎒 Auto-sell (Bag) now goes up to Rare and Legendary, like Auto-salvage. Golden gear, locked gear and anything better than what you wear is never sold.
 • The quick-sell button shows how many items it will sell.
 • Redeem code: the keyboard no longer hides the input box.
@@ -72,6 +74,7 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## 更新內容（1.31.1，zh-TW）
 1.31.1
+🔋 掛機模式：戰鬥中的電池按鈕會關閉畫面、調暗螢幕，自動戰鬥照常進行。點兩下退出。
 🎒 行囊的自動賣出可選至稀有與傳說，與自動分解相同。黃金裝備、已鎖定裝備，以及比身上更好的裝備永遠不會被賣出。
 • 快速出售按鈕會顯示將賣出的件數。
 • 兌換禮包碼：輸入框不再被鍵盤遮住。
@@ -79,6 +82,7 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## 업데이트 내용 (1.31.1, ko-KR)
 1.31.1
+🔋 방치 모드: 전투 중 배터리 버튼을 누르면 화면을 끄고 어둡게 하며 자동 전투는 계속됩니다. 두 번 탭하여 종료.
 🎒 가방의 자동 판매를 자동 분해처럼 희귀, 전설까지 고를 수 있습니다. 황금 장비, 잠긴 장비, 지금 착용한 것보다 좋은 장비는 절대 팔지 않습니다.
 • 빠른 판매 버튼에 판매할 개수가 표시됩니다.
 • 선물 코드 입력: 키보드가 입력칸을 가리지 않습니다.
