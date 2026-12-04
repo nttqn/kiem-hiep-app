@@ -12,12 +12,18 @@ import '../core/world.dart' show World;
 import '../render/art_chibi.dart';
 import '../render/art_figures.dart';
 import '../render/art_fx.dart';
+import '../render/quality.dart' show liteGraphics;
 
 /// Ink-wash mountains at dusk (or under the moon after 18:00 Vietnam time),
 /// ranges drifting at their own pace, mist and birds. [town] adds a city gate.
 class Backdrop extends StatefulWidget {
-  const Backdrop({super.key, this.town = false, this.child, this.image, this.align = Alignment.center});
+  const Backdrop({super.key, this.town = false, this.child, this.image, this.align = Alignment.center, this.still = false});
   final bool town;
+
+  /// Drawn once, not moving (1.31.1 perf): menus, where the scene sits
+  /// under a dark veil and a 60 fps sky made every painted frame and
+  /// button on top be redrawn each frame too. Also in Chế độ máy yếu.
+  final bool still;
   final Widget? child;
 
   /// A painted picture (1.11.0, assets/art) instead of the drawn scene,
@@ -40,7 +46,7 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
     super.initState();
     _ticker = createTicker((d) => _t.value = d.inMicroseconds / 1e6);
     // A still picture needs no clock.
-    if (widget.image == null) _ticker.start();
+    if (widget.image == null && !widget.still && !liteGraphics) _ticker.start();
   }
 
   @override
@@ -318,10 +324,14 @@ class _FigurePreviewState extends State<FigurePreview> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size((widget.mount == null ? 76 : 96) * widget.scale, (widget.mount == null ? 92 : 120) * widget.scale),
-      painter: _FigurePainter(
-          _t, widget.hanh, widget.female, widget.scale, widget.gear, widget.costume, widget.rebirths, widget.mount),
+    // Its own layer (1.31.1 perf): the figure moves every frame and used
+    // to drag the whole screen around it (hero card, gear grid) along.
+    return RepaintBoundary(
+      child: CustomPaint(
+        size: Size((widget.mount == null ? 76 : 96) * widget.scale, (widget.mount == null ? 92 : 120) * widget.scale),
+        painter: _FigurePainter(
+            _t, widget.hanh, widget.female, widget.scale, widget.gear, widget.costume, widget.rebirths, widget.mount),
+      ),
     );
   }
 }

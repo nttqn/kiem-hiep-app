@@ -240,7 +240,7 @@ class _FishingPanelState extends State<FishingPanel> with SingleTickerProviderSt
               onTapDown: playing ? (_) => _strike() : null,
               child: SizedBox(
                 height: 112,
-                child: CustomPaint(
+                child: RepaintBoundary(child: CustomPaint(
                   painter: _PondPainter(
                     t: _t,
                     state: _state,
@@ -251,7 +251,7 @@ class _FishingPanelState extends State<FishingPanel> with SingleTickerProviderSt
                     need: fishHits[_rar],
                     fishColor: f == null ? null : Color(fishRarityColors[f.rarity.index]),
                   ),
-                ),
+                )),
               ),
             ),
             const SizedBox(height: 8),

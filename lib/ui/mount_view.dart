@@ -342,9 +342,11 @@ class _MountPreviewState extends State<MountPreview> with SingleTickerProviderSt
   }
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-        size: Size.square(widget.size),
-        painter: _MountPainter(_t, widget.mount, widget.rider),
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: CustomPaint(
+          size: Size.square(widget.size),
+          painter: _MountPainter(_t, widget.mount, widget.rider),
+        ),
       );
 }
 

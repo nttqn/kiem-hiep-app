@@ -636,9 +636,11 @@ class _BossPreviewState extends State<BossPreview> with SingleTickerProviderStat
     super.dispose();
   }
 
-  Widget _drawn() => CustomPaint(
-        size: Size.square(widget.size),
-        painter: _BossPainter(_t, widget.def),
+  Widget _drawn() => RepaintBoundary(
+        child: CustomPaint(
+          size: Size.square(widget.size),
+          painter: _BossPainter(_t, widget.def),
+        ),
       );
 
   @override

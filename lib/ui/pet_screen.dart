@@ -303,9 +303,11 @@ class _PetPreviewState extends State<PetPreview> with SingleTickerProviderStateM
   }
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-        size: Size.square(widget.size),
-        painter: _PetPainter(_t, widget.look),
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: CustomPaint(
+          size: Size.square(widget.size),
+          painter: _PetPainter(_t, widget.look),
+        ),
       );
 }
 

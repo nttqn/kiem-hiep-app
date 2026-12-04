@@ -39,16 +39,18 @@ const palettes = <MapTheme, Palette>{
 
 void drawGround(Canvas c, Scenery s, Rect view, double w, double h, double t) {
   final pal = palettes[s.theme]!;
-  // Outside the playfield.
-  c.drawRect(view.inflate(10), fillOf(pal.edge));
+  // Outside the playfield, only when the camera shows some of it: a full
+  // screen fill under the ground cost a whole pass on weak GPUs (1.31.1).
+  final edgeShown = view.left < 0 || view.top < 0 || view.right > w || view.bottom > h;
+  if (edgeShown) c.drawRect(view.inflate(10), fillOf(pal.edge));
   // A painted texture (1.25) when loaded; the drawn ground otherwise.
   final tex = GroundTex.paint(s.theme);
   if (tex != null) {
     final field = Rect.fromLTWH(0, 0, w, h).intersect(view.inflate(10));
+    // The light wash of the region's colour (ties it to the scenery, keeps
+    // the brightest pictures from outshining the fighters) is baked into
+    // the texture by GroundTex.load.
     c.drawRect(field, tex);
-    // A light wash of the region's colour: ties it to the scenery and keeps
-    // the brightest pictures from outshining the fighters.
-    c.drawRect(field, Paint()..color = Color(pal.ground).withValues(alpha: 0.18));
   } else {
     c.drawRect(Rect.fromLTWH(0, 0, w, h), fillOf(pal.ground));
   }
@@ -71,13 +73,24 @@ void drawGround(Canvas c, Scenery s, Rect view, double w, double h, double t) {
     }
     _decal(c, d, pal, t);
   }
-  // Border hedge so the edge reads as a wall, not a void.
-  final edge = Paint()
-    ..color = Color(pal.edge).withValues(alpha: 0.6)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 40
-    ..maskFilter = softBlur(14);
-  c.drawRect(Rect.fromLTWH(0, 0, w, h), edge);
+  // Border hedge so the edge reads as a wall, not a void. Only the sides
+  // near the camera, each its own short stroke: the whole blurred frame
+  // made the phone blur a screen-sized mask every frame (1.31.1 perf).
+  final near = view.inflate(60);
+  if (near.left < 0 || near.top < 0 || near.right > w || near.bottom > h) {
+    final edge = Paint()
+      ..color = Color(pal.edge).withValues(alpha: 0.6)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 40
+      ..strokeCap = StrokeCap.square
+      ..maskFilter = softBlur(14);
+    final x0 = math.max(0.0, near.left), x1 = math.min(w, near.right);
+    final y0 = math.max(0.0, near.top), y1 = math.min(h, near.bottom);
+    if (near.top < 0) c.drawLine(Offset(x0, 0), Offset(x1, 0), edge);
+    if (near.bottom > h) c.drawLine(Offset(x0, h), Offset(x1, h), edge);
+    if (near.left < 0) c.drawLine(Offset(0, y0), Offset(0, y1), edge);
+    if (near.right > w) c.drawLine(Offset(w, y0), Offset(w, y1), edge);
+  }
 }
 
 /// Worn trails: a soft dark band with a lighter tread down the middle.

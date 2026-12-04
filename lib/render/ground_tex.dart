@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/content.dart';
+import 'art_scenery.dart' show palettes;
 import 'quality.dart';
 
 /// Painted battle ground textures (assets/art/ground/{theme}.webp, tiling
@@ -26,7 +27,18 @@ class GroundTex {
       final data = await rootBundle.load('assets/art/ground/${t.name}.webp');
       // Half size in Chế độ máy yếu: a quarter of the memory.
       final codec = await instantiateImageCodec(Uint8List.sublistView(data), targetWidth: liteGraphics ? 384 : null);
-      final img = (await codec.getNextFrame()).image;
+      final raw = (await codec.getNextFrame()).image;
+      // The region's light colour wash, laid on once here instead of a
+      // second full-screen fill every frame (1.31.1 perf).
+      final rec = PictureRecorder();
+      final rect = Rect.fromLTWH(0, 0, raw.width.toDouble(), raw.height.toDouble());
+      Canvas(rec, rect)
+        ..drawImage(raw, Offset.zero, Paint())
+        ..drawRect(rect, Paint()..color = Color(palettes[t]!.ground).withValues(alpha: 0.18));
+      final pic = rec.endRecording();
+      final img = await pic.toImage(raw.width, raw.height);
+      pic.dispose();
+      raw.dispose();
       if (_cache.length >= 2) {
         final old = _cache.keys.first;
         _cache.remove(old)?.dispose();

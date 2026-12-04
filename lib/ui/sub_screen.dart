@@ -20,6 +20,7 @@ class SubScreen extends StatelessWidget {
     return Scaffold(
       body: Backdrop(
         town: true,
+        still: true,
         child: Container(
           color: const Color(0xAA0E0806),
           child: SafeArea(

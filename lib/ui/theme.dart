@@ -492,10 +492,14 @@ class ItemTile extends StatelessWidget {
             ),
             if (it != null && (it.rarity.index >= Rarity.epic.index || it.golden))
               Positioned.fill(
+                // Own layer (1.31.1 perf): the light runs 30 times a second
+                // and used to repaint the whole gear page with it.
                 child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _ShinePainter(it.golden ? const Color(goldItemColor) : c,
-                        grand: it.golden || it.rarity == Rarity.legend),
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _ShinePainter(it.golden ? const Color(goldItemColor) : c,
+                          grand: it.golden || it.rarity == Rarity.legend),
+                    ),
                   ),
                 ),
               ),
