@@ -75,6 +75,9 @@ const mountSkins = <MountSkin>[
   // Lễ hội Đông Chí (1.11.0): for the Ngựa Nâu every hero gets at level 10.
   MountSkin(id: 'nau_tuyet', mount: 'nau', name: 'Tuyết Câu Đăng Hội', c1: 0xFFF4F8FC, c2: 0xFFC8342A, c3: 0xFFFFD34A,
       aura: 0xFFFFE0E0, source: SkinSource.fest, need: 0),
+  // 1.32.0: Đông Chí for the Thần Lộc.
+  MountSkin(id: 'thanloc_tuyet', mount: 'thanloc', name: 'Tuyết Lộc Đăng Hội', c1: 0xFFF8FBFF, c2: 0xFFC8342A, c3: 0xFFFFD34A,
+      aura: 0xFFBFE8FF, source: SkinSource.fest, need: 0),
 ];
 
 final Map<String, MountSkin> skinById = {for (final s in mountSkins) s.id: s};

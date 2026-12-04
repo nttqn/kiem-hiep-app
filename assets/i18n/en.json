@@ -3911,5 +3911,22 @@
  "+{n} Hung Thú Tinh Phách": "+{n} Beast Soul",
  "Điểm danh lễ hội · {n} ngày": "Festival check-in · {n} days",
  "Mỗi ngày +{festSignCoins} {coin}": "Each day +{festSignCoins} {coin}",
- "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "Each day +{festSignCoins} {coin} · day {d}: {gift}"
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "Each day +{festSignCoins} {coin} · day {d}: {gift}",
+ "Đông Chí Bá Chủ": "Solstice Overlord",
+ "Đông Chí Thập Kiệt": "Solstice Ten Heroes",
+ "Hạng {place} Bảng hạ boss {p0}:": "Place {place} on the {p0} boss board:",
+ "Bảng hạ boss · {p0}": "Boss board · {p0}",
+ "Hạ boss lễ hội nhiều nhất cả mùa. Hết lễ hội: hạng 1 «{t1}» +{s1} Tinh Phách, top {u2} «{t2}» +{s2}, top {u3} +{s3} Tinh Phách.": "Most festival bosses over the whole festival. When it ends: 1st «{t1}» +{s1} Beast Souls, top {u2} «{t2}» +{s2}, top {u3} +{s3} Beast Soul.",
+ "Cần đăng nhập để xem bảng xếp hạng.": "Sign in to see the leaderboard.",
+ "Không tải được bảng xếp hạng.": "Could not load the leaderboard.",
+ "Bạn đã hạ {n} boss lễ hội.": "You have beaten {n} festival bosses.",
+ "Bạn đã hạ {n} boss lễ hội · hạng #{mine}": "You have beaten {n} festival bosses · place #{mine}",
+ "Chưa có ai trên bảng.": "No one on the board yet.",
+ "{r} chuyển · cấp {lv}": "Rebirth {r} · Lv {lv}",
+ "Cấp {lv}": "Lv {lv}",
+ "Thưởng Bảng hạ boss": "Boss board reward",
+ "Bảng hạ boss ({n})": "Boss board ({n})",
+ "Hàn Nguyệt Băng Tâm Y": "Frost Moon Robe",
+ "Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.": "A silver-blue robe like moonlight on snow, trimmed with ice jade, with a frost cape for the longest night of the year.",
+ "Tuyết Lộc Đăng Hội": "Lantern Fair Snow Deer"
 }

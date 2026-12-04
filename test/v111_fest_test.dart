@@ -41,6 +41,10 @@ void main() {
   test('its rewards exist and its monsters are off every other list', () {
     expect(costumeById[_dc.costume]?.source, CostumeSource.fest);
     expect(skinById[_dc.skin]?.source, SkinSource.fest);
+    for (final it in _dc.shop.where((it) => it.ref.isNotEmpty)) {
+      final c = it.reward == FestReward.costume ? costumeById[it.ref]?.source : skinById[it.ref]?.source;
+      expect(c, it.reward == FestReward.costume ? CostumeSource.fest : SkinSource.fest, reason: it.ref);
+    }
     for (final id in [..._dc.mobs, _dc.boss]) {
       expect(mobById[id], isNotNull, reason: id);
       expect(mobs.any((m) => m.id == id), isFalse, reason: id);

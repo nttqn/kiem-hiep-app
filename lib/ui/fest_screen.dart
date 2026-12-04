@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import '../core/festival.dart';
 import '../core/hero.dart';
 import '../core/world_boss.dart';
+import '../services/leaderboard.dart';
 import '../services/purchase.dart';
 import '../services/save.dart';
 import '../services/sound.dart';
+import 'fest_board.dart';
 import 'play_screen.dart';
 import 'sub_screen.dart';
 import 'theme.dart';
@@ -34,7 +36,10 @@ class _FestScreenState extends State<FestScreen> {
     super.initState();
     final day = vnDayKey();
     final f = festShopOn(day);
-    if (f != null) h.festRoll(f, day);
+    if (f != null) {
+      h.festRoll(f, day);
+      _settle(f);
+    }
     _iap.changed.addListener(_refresh);
     _iap.message.addListener(_tell);
   }
@@ -44,6 +49,31 @@ class _FestScreenState extends State<FestScreen> {
     _iap.changed.removeListener(_refresh);
     _iap.message.removeListener(_tell);
     super.dispose();
+  }
+
+  /// The finished festival's board place, once it can be read (1.32.0).
+  Future<void> _settle(FestDef f) async {
+    final lines = await settleFestBoard(f);
+    if (lines.isEmpty || !mounted) return;
+    setState(() {});
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        backgroundColor: lacquer,
+        title: Text(tr('Thưởng Bảng hạ boss'), style: titleStyle(20)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(lines.first, style: bold.copyWith(color: goldLight)),
+            const SizedBox(height: 6),
+            for (final l in lines.skip(1)) Text('• $l', style: body),
+          ],
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Nhận')))],
+      ),
+    );
   }
 
   void _refresh() {
@@ -120,6 +150,7 @@ class _FestScreenState extends State<FestScreen> {
             enabled: landOpen && h.festOpenFor,
             onTap: () async {
               await Navigator.of(context).push(fadeRoute(PlayScreen.field(festMap(f, h))));
+              Leaderboard.instance.submitFest(SaveService.instance.active, h, festBoardId(f));
               if (mounted) setState(() {});
             },
           ),
@@ -127,6 +158,14 @@ class _FestScreenState extends State<FestScreen> {
           if (landOpen && h.festOpenFor) _sign(f),
           Text(tr('Nhiệm vụ hôm nay'), style: titleStyle(16)),
           for (var i = 0; i < tasks.length; i++) _task(i, tasks[i], f, landOpen),
+          const SizedBox(height: 6),
+          LButton(
+            label: tr('Bảng hạ boss ({n})', {'n': h.festId == f.id ? h.festBossAll : 0}),
+            icon: Icons.emoji_events,
+            small: true,
+            color: const Color(0xFF6A4A1A),
+            onTap: () => showFestBoard(context, f),
+          ),
           const SizedBox(height: 8),
           _pack(f),
         ],

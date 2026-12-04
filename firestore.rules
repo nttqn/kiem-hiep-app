@@ -257,6 +257,33 @@ service cloud.firestore {
       allow delete: if request.auth != null && (resource == null || resource.data.uid == request.auth.uid);
     }
 
+    // ------------------------------------------------ Bảng hạ boss lễ hội (1.32.0)
+    // festboss/{board}/rows/{uid}_{slot}: festival bosses beaten. Only while
+    // the land is open (Đông Chí 2026: 15/12 00:00 to 5/1 00:00 VN), at most
+    // 600 a day since it opened (the boss comes back every 150 s).
+    match /festboss/{board}/rows/{id} {
+      function goodFest(d, start) {
+        return d.uid == request.auth.uid
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 24
+          && d.hanh is int && d.hanh >= 0 && d.hanh <= 4
+          && d.level is int && d.level >= 1 && d.level <= 99
+          && d.rebirths is int && d.rebirths >= 0 && d.rebirths <= 6
+          && (d.rebirths > 0 || d.level >= 10)
+          && d.n is int && d.n >= 1
+          && d.n <= 600 * (math.floor((request.time.toMillis() - start) / 86400000) + 1)
+          && d.hs is int
+          && d.keys().hasOnly(['uid', 'name', 'hanh', 'level', 'rebirths', 'n', 'hs', 'updated']);
+      }
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && board == 'dongchi20261215'
+        && request.time.toMillis() >= 1797267600000 && request.time.toMillis() < 1799082000000
+        && id in [request.auth.uid + '_0', request.auth.uid + '_1', request.auth.uid + '_2', request.auth.uid + '_3', request.auth.uid + '_4']
+        && goodFest(request.resource.data, 1797267600000)
+        && !exists(/databases/$(database)/documents/lbBans/$(request.auth.uid));
+      allow delete: if request.auth != null && (resource == null || resource.data.uid == request.auth.uid);
+    }
+
     // Luận Kiếm (1.30.0): one board per week and sect, times in tenths of a
     // second. Only the week now (server time, Vietnam, counted as on the
     // main board), no time under lkMinTenths (lib/core/luan_kiem.dart).

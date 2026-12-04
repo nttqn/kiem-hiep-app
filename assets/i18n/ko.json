@@ -3911,5 +3911,22 @@
  "+{n} Hung Thú Tinh Phách": "+{n} 흉수정백",
  "Điểm danh lễ hội · {n} ngày": "축제 출석 · {n}일",
  "Mỗi ngày +{festSignCoins} {coin}": "매일 +{festSignCoins} {coin}",
- "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "매일 +{festSignCoins} {coin} · {d}일째: {gift}"
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "매일 +{festSignCoins} {coin} · {d}일째: {gift}",
+ "Đông Chí Bá Chủ": "동지 패주",
+ "Đông Chí Thập Kiệt": "동지 십걸",
+ "Hạng {place} Bảng hạ boss {p0}:": "{p0} 보스 처치 순위 {place}위:",
+ "Bảng hạ boss · {p0}": "보스 처치 순위 · {p0}",
+ "Hạ boss lễ hội nhiều nhất cả mùa. Hết lễ hội: hạng 1 «{t1}» +{s1} Tinh Phách, top {u2} «{t2}» +{s2}, top {u3} +{s3} Tinh Phách.": "축제 기간 동안 축제 보스를 가장 많이 처치하세요. 축제 종료 시: 1위 «{t1}» 흉수정백 +{s1}, 상위 {u2}위 «{t2}» +{s2}, 상위 {u3}위 흉수정백 +{s3}.",
+ "Cần đăng nhập để xem bảng xếp hạng.": "순위표를 보려면 로그인하세요.",
+ "Không tải được bảng xếp hạng.": "순위표를 불러오지 못했습니다.",
+ "Bạn đã hạ {n} boss lễ hội.": "축제 보스를 {n}회 처치했습니다.",
+ "Bạn đã hạ {n} boss lễ hội · hạng #{mine}": "축제 보스를 {n}회 처치했습니다 · {mine}위",
+ "Chưa có ai trên bảng.": "아직 순위에 아무도 없습니다.",
+ "{r} chuyển · cấp {lv}": "{r}환생 · Lv {lv}",
+ "Cấp {lv}": "Lv {lv}",
+ "Thưởng Bảng hạ boss": "보스 처치 순위 보상",
+ "Bảng hạ boss ({n})": "보스 처치 순위 ({n})",
+ "Hàn Nguyệt Băng Tâm Y": "한월빙심의",
+ "Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.": "눈 위의 달빛 같은 은청색 옷, 빙옥 테두리, 일 년 중 가장 긴 밤의 서리 망토.",
+ "Tuyết Lộc Đăng Hội": "설록 등회"
 }

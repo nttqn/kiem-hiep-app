@@ -749,6 +749,88 @@ class Leaderboard extends ChangeNotifier {
     return placeLk(h.lkLastWeek, h.hanh.index, h.lkLastBest);
   }
 
+  // ------------------------------------------------ Bảng hạ boss lễ hội
+
+  /// A festival's boss board: `festboss/{festId}/rows/{uid}_{slot}` (1.32.0),
+  /// bosses beaten in [LbEntry.power], most first.
+  CollectionReference<Map<String, dynamic>> _fb(String fest) =>
+      FirebaseFirestore.instance.collection('festboss').doc(fest).collection('rows');
+
+  final Map<String, int> _fbSent = {};
+  final Map<String, (DateTime, List<LbEntry>)> _fbCache = {};
+
+  /// Rows to show for the boss board in the dev build.
+  List<LbEntry>? debugFb;
+
+  /// Writes [h]'s festival bosses while the land of [fest] is open.
+  Future<void> submitFest(int slot, HeroData h, String fest) async {
+    final uid = myUid;
+    if (hidden || uid == null || debugFb != null || h.festBossAll <= 0 || h.festId != fest) return;
+    if (hoardReason(h) != null || bannedHero(await _bans(), heroTag(h.seed))) return;
+    final key = '$fest/${uid}_$slot';
+    if (_fbSent[key] == h.festBossAll) return;
+    try {
+      await _fb(fest).doc('${uid}_$slot').set({
+        'uid': uid,
+        'name': h.name.length > 24 ? h.name.substring(0, 24) : h.name,
+        'hanh': h.hanh.index,
+        'level': h.level,
+        'rebirths': h.rebirths,
+        'n': h.festBossAll,
+        'hs': heroTag(h.seed),
+        'updated': FieldValue.serverTimestamp(),
+      }).timeout(const Duration(seconds: 8));
+      _fbSent[key] = h.festBossAll;
+      _fbCache.clear();
+    } catch (e) {
+      debugPrint('fest board submit failed: $e');
+    }
+  }
+
+  /// The [limit] heroes with the most festival bosses.
+  Future<List<LbEntry>> topFest(String fest, {int limit = 50}) async {
+    final dbg = debugFb;
+    if (dbg != null) return (List.of(dbg)..sort((a, b) => b.power.compareTo(a.power))).take(limit).toList();
+    final cached = _fbCache[fest];
+    if (cached != null && DateTime.now().difference(cached.$1) < _bossFresh) return cached.$2;
+    final bans = await _bans();
+    final snap = await _fb(fest).orderBy('n', descending: true).limit(limit).get().timeout(const Duration(seconds: 15));
+    final seen = <int>{};
+    final rows = [
+      for (final d in snap.docs)
+        if (!bannedDoc(bans, d.id, d.data()) && _firstOf(seen, d.data()['hs'])) ?LbEntry.fromDoc(d.id, {...d.data(), 'power': d.data()['n']}),
+    ];
+    _fbCache[fest] = (DateTime.now(), rows);
+    return rows;
+  }
+
+  /// Place of [n] bosses on [fest]'s board, null when it can't be read now.
+  Future<int?> placeFest(String fest, int n) async {
+    final dbg = debugFb;
+    if (dbg != null) return dbg.where((e) => e.power > n).length + 1;
+    try {
+      final agg = await _fb(fest).where('n', isGreaterThan: n).count().get().timeout(const Duration(seconds: 10));
+      return (agg.count ?? 0) + 1;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Place of [h]'s own row on [fest]'s board, 0 when it is not there (not
+  /// signed in, hidden, another count), null when it can't be read now.
+  Future<int?> placeFestMine(int slot, HeroData h, String fest) async {
+    final uid = myUid;
+    if (debugFb != null) return placeFest(fest, h.festBossAll);
+    if (uid == null) return null;
+    try {
+      final mine = await _fb(fest).doc('${uid}_$slot').get().timeout(const Duration(seconds: 10));
+      if (!mine.exists || (mine.data()?['n'] as num?)?.toInt() != h.festBossAll) return 0;
+    } catch (_) {
+      return null;
+    }
+    return placeFest(fest, h.festBossAll);
+  }
+
   Future<void> setHidden(bool v) async {
     hidden = v;
     submitError = null;

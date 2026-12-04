@@ -3911,5 +3911,22 @@
  "+{n} Hung Thú Tinh Phách": "+{n} 凶獸精魄",
  "Điểm danh lễ hội · {n} ngày": "節慶簽到 · {n} 天",
  "Mỗi ngày +{festSignCoins} {coin}": "每天 +{festSignCoins} {coin}",
- "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "每天 +{festSignCoins} {coin} · 第 {d} 天：{gift}"
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "每天 +{festSignCoins} {coin} · 第 {d} 天：{gift}",
+ "Đông Chí Bá Chủ": "冬至霸主",
+ "Đông Chí Thập Kiệt": "冬至十傑",
+ "Hạng {place} Bảng hạ boss {p0}:": "{p0} 擊殺首領榜第 {place} 名：",
+ "Bảng hạ boss · {p0}": "擊殺首領榜 · {p0}",
+ "Hạ boss lễ hội nhiều nhất cả mùa. Hết lễ hội: hạng 1 «{t1}» +{s1} Tinh Phách, top {u2} «{t2}» +{s2}, top {u3} +{s3} Tinh Phách.": "整個節慶期間擊殺節慶首領最多者勝。節慶結束：第 1 名「{t1}」凶獸精魄 +{s1}，前 {u2} 名「{t2}」+{s2}，前 {u3} 名凶獸精魄 +{s3}。",
+ "Cần đăng nhập để xem bảng xếp hạng.": "登入後才能查看排行榜。",
+ "Không tải được bảng xếp hạng.": "無法載入排行榜。",
+ "Bạn đã hạ {n} boss lễ hội.": "你已擊殺 {n} 次節慶首領。",
+ "Bạn đã hạ {n} boss lễ hội · hạng #{mine}": "你已擊殺 {n} 次節慶首領 · 第 {mine} 名",
+ "Chưa có ai trên bảng.": "榜上尚無人。",
+ "{r} chuyển · cấp {lv}": "{r} 轉 · {lv} 級",
+ "Cấp {lv}": "{lv} 級",
+ "Thưởng Bảng hạ boss": "擊殺首領榜獎勵",
+ "Bảng hạ boss ({n})": "擊殺首領榜 ({n})",
+ "Hàn Nguyệt Băng Tâm Y": "寒月冰心衣",
+ "Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.": "銀藍長衣如雪上月光，冰玉鑲邊，披著一年中最長之夜的霜寒斗篷。",
+ "Tuyết Lộc Đăng Hội": "雪鹿燈會"
 }

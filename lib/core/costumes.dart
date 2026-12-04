@@ -186,6 +186,13 @@ const costumes = <CostumeDef>[
     robe: 0xFFF4F8FC, trim: 0xFFC8342A, pants: 0xFF8A1A1A, cape: 0xFFE8F0F8, glow: 0xFFFFB0B0,
     aura: 0xFFFFFFFF, armor: 3,
   ),
+  // 1.32.0: the dearer Đông Chí outfit.
+  CostumeDef(
+    id: 'fest_hannguyet', name: 'Hàn Nguyệt Băng Tâm Y', desc: 'Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.',
+    source: CostumeSource.fest, need: 0,
+    robe: 0xFFBFD8F0, trim: 0xFFE8F4FF, pants: 0xFF2A4A7A, cape: 0xFF6A9AD0, glow: 0xFF9FE8FF,
+    aura: 0xFFCFF4FF, armor: 3,
+  ),
   // Quà nạp đầu (premium.dart, 1.16.0).
   CostumeDef(
     id: 'np_kimlan', name: 'Kim Lân Chiến Bào', desc: 'Hắc giáp vảy vàng, áo choàng kim tuyến của nghĩa sĩ góp sức cho giang hồ.',

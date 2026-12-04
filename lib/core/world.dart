@@ -3705,7 +3705,9 @@ class World {
   }
 
   void _tickDots(Actor a, double dt, Mob? m) {
-    if (a.dots.isEmpty) return;
+    // A finished battle's score is set: no ticks after (1.32.0, dots last
+    // longer now that a weaker one stretches a stronger one).
+    if (a.dots.isEmpty || finished) return;
     // A tick can kill, and killing clears the list.
     for (final d in List<Dot>.of(a.dots)) {
       if (time >= d.next && time <= d.until + 0.01) {

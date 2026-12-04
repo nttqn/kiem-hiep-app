@@ -731,6 +731,11 @@ class HeroData {
   /// festival (save key fsg; kept apart so older apps still read fest).
   String festSignDay = '';
   int festSignN = 0;
+
+  /// Bảng hạ boss lễ hội (1.32.0): festival bosses beaten this festival, and
+  /// the festival whose board place was paid (both in fsg).
+  int festBossAll = 0;
+  String festRankPaid = '';
   final Map<String, int> festBought = {};
 
   /// Ghép chữ (1.31.0, word_event.dart): the run (console event id) the
@@ -3806,7 +3811,7 @@ class HeroData {
         'lp': [branch, branchLv],
         if (wordRun.isNotEmpty || wordLetters.isNotEmpty) 'chu': wordToJson(),
         'fest': [festId, festDay, festCoins, festEarned, festKills, festBoss, festTasks, festPack, festBought],
-        if (festSignN > 0) 'fsg': [festSignDay, festSignN],
+        if (festSignN > 0 || festBossAll > 0 || festRankPaid.isNotEmpty) 'fsg': [festSignDay, festSignN, festBossAll, festRankPaid],
         'pay': [cardUntil, cardClaimDay, starterBought, adDay, adChestN, manorAdN, bodyAdN, bodyBoost, trialSkin, trialUntil],
         'lpd': [soulPills, soulExp],
         if (daoLv > 0 || daoExp > 0) 'dao': [daoLv, daoExp, daoNotified],
@@ -4197,9 +4202,13 @@ class HeroData {
       }
     }
     final fsg = m['fsg'];
-    if (fsg is List && fsg.length == 2 && fsg[0] is String && fsg[1] is int) {
+    if (fsg is List && fsg.length >= 2 && fsg[0] is String && fsg[1] is int) {
       h.festSignDay = fsg[0] as String;
       h.festSignN = (fsg[1] as int).clamp(0, 60);
+      if (fsg.length >= 4 && fsg[2] is int && fsg[3] is String) {
+        h.festBossAll = (fsg[2] as int).clamp(0, 30000); // festBossCap
+        h.festRankPaid = fsg[3] as String;
+      }
     }
     final fest = m['fest'];
     if (fest is List && fest.length == 9 && fest[0] is String && fest[1] is String && fest[8] is Map) {

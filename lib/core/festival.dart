@@ -61,7 +61,7 @@ class FestDef {
 enum FestReward { costume, skin, title, gold, gems, stones, shards, iron, soulPills, pill, souls, jade, petSouls }
 
 class FestItem {
-  const FestItem(this.id, this.reward, this.price, this.limit, {this.n = 1, this.pill = ''});
+  const FestItem(this.id, this.reward, this.price, this.limit, {this.n = 1, this.pill = '', this.ref = ''});
   final String id;
   final FestReward reward;
   final int price;
@@ -70,6 +70,12 @@ class FestItem {
   final int limit;
   final int n;
   final String pill;
+
+  /// A costume or mount look other than the festival's own (1.32.0).
+  final String ref;
+
+  String costumeOf(FestDef f) => ref.isEmpty ? f.costume : ref;
+  String skinOf(FestDef f) => ref.isEmpty ? f.skin : ref;
 }
 
 /// Coins a kill drops (elites and bosses more), and the day's cap from kills.
@@ -99,6 +105,38 @@ const int festSign14Stones = 10;
 const int festSign21Souls = 1;
 const festSignMilestones = [7, 14, 21];
 
+/// Bảng hạ boss lễ hội (1.32.0): festival bosses beaten over the whole
+/// festival, one board a festival. The boss comes back every
+/// fieldBossRespawnSec (150 s), so no hero beats more than ~576 a day;
+/// firestore.rules (festboss) holds rows to [festBossPerDay] a day since
+/// the land opened.
+const int festBossPerDay = 600;
+const int festBossCap = 30000;
+
+class FestRank {
+  const FestRank(this.upTo, this.souls, this.title);
+  final int upTo, souls;
+  final String title;
+}
+
+const festRanks = [
+  FestRank(1, 3, 'Đông Chí Bá Chủ'),
+  FestRank(10, 2, 'Đông Chí Thập Kiệt'),
+  FestRank(50, 1, ''),
+];
+
+/// The board of [f] (its id and first day, so a festival held again next
+/// year starts a board of its own); firestore.rules names it too.
+String festBoardId(FestDef f) => '${f.id}${f.from}';
+
+FestRank? festRankOf(int place) {
+  if (place < 1) return null;
+  for (final r in festRanks) {
+    if (place <= r.upTo) return r;
+  }
+  return null;
+}
+
 /// Gói lễ hội (store product, once a festival a hero).
 const String skuFest = 'kh_goi_le_hoi';
 const int festPackCoins = 800;
@@ -124,6 +162,8 @@ const festivals = <FestDef>[
     shop: [
       FestItem('costume', FestReward.costume, 1500, 1),
       FestItem('skin', FestReward.skin, 900, 1),
+      FestItem('costume2', FestReward.costume, 2400, 1, ref: 'fest_hannguyet'),
+      FestItem('skin2', FestReward.skin, 1600, 1, ref: 'thanloc_tuyet'),
       FestItem('title', FestReward.title, 500, 1),
       FestItem('stones', FestReward.stones, 90, 15, n: 5),
       FestItem('shards', FestReward.shards, 110, 12, n: 3),
@@ -203,8 +243,8 @@ const int festOpenLevel = 10;
 
 /// Short labels of a shop item for [h].
 String festItemLabel(FestDef f, FestItem it, HeroData h) => switch (it.reward) {
-      FestReward.costume => tr('Ngoại trang {p0}', {'p0': costumeById[f.costume]?.name ?? ''}),
-      FestReward.skin => tr('Ngoại hình thú cưỡi {p0}', {'p0': skinById[f.skin]?.name ?? ''}),
+      FestReward.costume => tr('Ngoại trang {p0}', {'p0': tr(costumeById[it.costumeOf(f)]?.name ?? '')}),
+      FestReward.skin => tr('Ngoại hình thú cưỡi {p0}', {'p0': tr(skinById[it.skinOf(f)]?.name ?? '')}),
       FestReward.title => tr('Danh hiệu « {fTitle} »', {'fTitle': tr(f.title)}),
       FestReward.gold => tr('{p0} lượng', {'p0': _dots(festGold(h))}),
       FestReward.gems => tr('{n} Ngọc {p0}', {'n': it.n, 'p0': tr(gemTierNames[festGemTier(h) - 1])}),
@@ -235,6 +275,7 @@ extension FestExtras on HeroData {
       festPack = false;
       festSignDay = '';
       festSignN = 0;
+      festBossAll = 0;
     }
     if (festDay != day) {
       festDay = day;
@@ -253,7 +294,10 @@ extension FestExtras on HeroData {
     if (f == null) return 0;
     festRoll(f, day);
     festKills++;
-    if (m.boss) festBoss++;
+    if (m.boss) {
+      festBoss++;
+      festBossAll = math.min(festBossCap, festBossAll + 1);
+    }
     var n = m.boss ? festBossCoins : (elite ? festEliteCoins : festKillCoins(rebirths, rng));
     n = math.min(n, math.max(0, festDayCap - festEarned));
     festEarned += n;
@@ -339,8 +383,8 @@ extension FestExtras on HeroData {
   int festBoughtOf(FestItem it) => festBought[it.id] ?? 0;
 
   bool festOwned(FestDef f, FestItem it) => switch (it.reward) {
-        FestReward.costume => ownedCostumes.contains(f.costume),
-        FestReward.skin => ownedSkins.contains(f.skin),
+        FestReward.costume => ownedCostumes.contains(it.costumeOf(f)),
+        FestReward.skin => ownedSkins.contains(it.skinOf(f)),
         FestReward.title => seasonTitles.contains(f.title),
         _ => false,
       };
@@ -359,10 +403,10 @@ extension FestExtras on HeroData {
     final label = festItemLabel(f, it, this);
     switch (it.reward) {
       case FestReward.costume:
-        ownedCostumes.add(f.costume);
+        ownedCostumes.add(it.costumeOf(f));
       case FestReward.skin:
-        ownedSkins.add(f.skin);
-        final s = skinById[f.skin];
+        ownedSkins.add(it.skinOf(f));
+        final s = skinById[it.skinOf(f)];
         if (s != null && ownsMount(s.mount)) mountSkin[s.mount] = s.id;
       case FestReward.title:
         seasonTitles.add(f.title);
@@ -391,6 +435,26 @@ extension FestExtras on HeroData {
     }
     recompute();
     return label;
+  }
+
+  /// The board place of the festival [f] waits to be paid: its land has
+  /// closed, its shop is still open, and this hero beat its boss.
+  bool festRankDue(FestDef f, String day) =>
+      festId == f.id && festOn(day) == null && festShopOn(day)?.id == f.id && festBossAll > 0 && festRankPaid != festBoardId(f);
+
+  /// Pays [place] on [f]'s board once (0: not on it). The lines to show.
+  List<String> payFestRank(FestDef f, int place) {
+    if (festRankPaid == festBoardId(f)) return const [];
+    festRankPaid = festBoardId(f);
+    final r = festRankOf(place);
+    if (r == null) return const [];
+    beastSouls += r.souls;
+    final lines = [
+      tr('Hạng {place} Bảng hạ boss {p0}:', {'place': place, 'p0': tr(f.name)}),
+      tr('+{n} Hung Thú Tinh Phách', {'n': r.souls}),
+    ];
+    if (r.title.isNotEmpty && seasonTitles.add(r.title)) lines.add(tr('Danh hiệu « {rTitle} »', {'rTitle': tr(r.title)}));
+    return lines;
   }
 
   /// Gói lễ hội bought (always delivers, even after the land closed).
