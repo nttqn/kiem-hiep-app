@@ -124,6 +124,7 @@ class _FestScreenState extends State<FestScreen> {
             },
           ),
           const SizedBox(height: 8),
+          if (landOpen && h.festOpenFor) _sign(f),
           Text(tr('Nhiệm vụ hôm nay'), style: titleStyle(16)),
           for (var i = 0; i < tasks.length; i++) _task(i, tasks[i], f, landOpen),
           const SizedBox(height: 8),
@@ -170,6 +171,57 @@ class _FestScreenState extends State<FestScreen> {
                       setState(() {});
                     },
                   ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Điểm danh lễ hội (1.32.0): today's coins and the next milestone.
+  Widget _sign(FestDef f) {
+    final can = h.festCanSign;
+    final next = festSignMilestones.where((d) => d > h.festSignN).firstOrNull;
+    String gift(int d) => switch (d) {
+          7 => '+$festSign7Coins ${tr(f.coin)}',
+          14 => tr('+{festSign14Stones} Tinh Thạch', {'festSign14Stones': festSign14Stones}),
+          _ => tr('+{n} Hung Thú Tinh Phách', {'n': festSign21Souls}),
+        };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr('Điểm danh lễ hội · {n} ngày', {'n': h.festSignN}), style: bold.copyWith(fontSize: 12, color: _ice)),
+                Text(
+                    next == null
+                        ? tr('Mỗi ngày +{festSignCoins} {coin}', {'festSignCoins': festSignCoins, 'coin': tr(f.coin)})
+                        : tr('Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}', {'festSignCoins': festSignCoins, 'coin': tr(f.coin), 'd': next, 'gift': gift(next)}),
+                    style: small.copyWith(fontSize: 10.5, color: creamDim)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          SizedBox(
+            width: 84,
+            child: can
+                ? LButton(
+                    label: tr('Nhận'),
+                    small: true,
+                    color: jade,
+                    onTap: () {
+                      final got = h.festSign();
+                      if (got.isNotEmpty) {
+                        SoundService.instance.cue('loot');
+                        SaveService.instance.save();
+                        _say(got.join('  '));
+                      }
+                      setState(() {});
+                    },
+                  )
+                : Text(tr('Đã nhận'), style: small.copyWith(fontSize: 11, color: jade), textAlign: TextAlign.center),
           ),
         ],
       ),

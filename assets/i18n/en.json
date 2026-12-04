@@ -3906,5 +3906,10 @@
  "{n} Linh Nguyên": "{n} Spirit Essence",
  "Nội tại: tăng tốc đánh và sinh lực. Giảm sát thương phải chịu (trừ Lôi đài), Hỏa Long Xung cho thêm hộ thể ngắn, hạ quái đang cháy hồi sinh lực.": "Passive: more attack speed and HP. Take less damage (not in the Arena), Fire Dragon Charge adds a short guard, and burning foes you slay restore HP.",
  "Phóng ba lưỡi phi đao tẩm độc hình quạt.": "Throws three poisoned flying knives in a fan.",
- "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "Passive: more crit and poison power. Poisoned foes hit you softer (not in the Arena)."
+ "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "Passive: more crit and poison power. Poisoned foes hit you softer (not in the Arena).",
+ "+{festSign14Stones} Tinh Thạch": "+{festSign14Stones} Star Stones",
+ "+{n} Hung Thú Tinh Phách": "+{n} Beast Soul",
+ "Điểm danh lễ hội · {n} ngày": "Festival check-in · {n} days",
+ "Mỗi ngày +{festSignCoins} {coin}": "Each day +{festSignCoins} {coin}",
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "Each day +{festSignCoins} {coin} · day {d}: {gift}"
 }

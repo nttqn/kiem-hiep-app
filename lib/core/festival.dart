@@ -91,6 +91,14 @@ int festKillCoins(int rebirths, math.Random rng) {
 const int festKillsA = 60, festKillsB = 180;
 const int festTaskCoins = 40, festBossTaskCoins = 60;
 
+/// Điểm danh lễ hội (1.32.0): coins each day signed while the land is open,
+/// and something more on the 7th, 14th and 21st day signed.
+const int festSignCoins = 30;
+const int festSign7Coins = 100;
+const int festSign14Stones = 10;
+const int festSign21Souls = 1;
+const festSignMilestones = [7, 14, 21];
+
 /// Gói lễ hội (store product, once a festival a hero).
 const String skuFest = 'kh_goi_le_hoi';
 const int festPackCoins = 800;
@@ -225,6 +233,8 @@ extension FestExtras on HeroData {
       festCoins = 0;
       festBought.clear();
       festPack = false;
+      festSignDay = '';
+      festSignN = 0;
     }
     if (festDay != day) {
       festDay = day;
@@ -270,7 +280,40 @@ extension FestExtras on HeroData {
     for (var i = 0; i < t.length; i++) {
       if (!festTaskTaken(i) && t[i].$2 >= t[i].$3) n++;
     }
+    if (festCanSign) n++;
     return n;
+  }
+
+  /// Today's Điểm danh lễ hội is waiting (the land open, the hero old enough).
+  bool get festCanSign {
+    final day = vnDayKey();
+    final f = festOn(day);
+    if (f == null || !festOpenFor) return false;
+    festRoll(f, day);
+    return festSignDay != day;
+  }
+
+  /// Signs today: [festSignCoins] and the milestone of the day, if any.
+  /// The lines to show, or empty.
+  List<String> festSign() {
+    if (!festCanSign) return const [];
+    final f = festOn(vnDayKey())!;
+    festSignDay = vnDayKey();
+    festSignN++;
+    festCoins += festSignCoins;
+    final out = ['+$festSignCoins ${tr(f.coin)}'];
+    switch (festSignN) {
+      case 7:
+        festCoins += festSign7Coins;
+        out.add('+$festSign7Coins ${tr(f.coin)}');
+      case 14:
+        starStones += festSign14Stones;
+        out.add(tr('+{festSign14Stones} Tinh Thạch', {'festSign14Stones': festSign14Stones}));
+      case 21:
+        beastSouls += festSign21Souls;
+        out.add(tr('+{n} Hung Thú Tinh Phách', {'n': festSign21Souls}));
+    }
+    return out;
   }
 
   /// Takes task [i]'s coins (not counted against the kill cap).

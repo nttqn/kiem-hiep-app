@@ -3906,5 +3906,10 @@
  "{n} Linh Nguyên": "영원 {n}개",
  "Nội tại: tăng tốc đánh và sinh lực. Giảm sát thương phải chịu (trừ Lôi đài), Hỏa Long Xung cho thêm hộ thể ngắn, hạ quái đang cháy hồi sinh lực.": "패시브: 공격 속도와 체력 증가. 받는 피해 감소(뇌대 제외), 화룡충 후 짧은 보호막, 불타는 적을 처치하면 체력 회복.",
  "Phóng ba lưỡi phi đao tẩm độc hình quạt.": "부채꼴로 독을 바른 비도 세 자루를 던진다.",
- "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "패시브: 치명타와 독 위력 증가. 중독된 적의 공격이 약해진다(뇌대 제외)."
+ "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "패시브: 치명타와 독 위력 증가. 중독된 적의 공격이 약해진다(뇌대 제외).",
+ "+{festSign14Stones} Tinh Thạch": "+{festSign14Stones} 성석",
+ "+{n} Hung Thú Tinh Phách": "+{n} 흉수정백",
+ "Điểm danh lễ hội · {n} ngày": "축제 출석 · {n}일",
+ "Mỗi ngày +{festSignCoins} {coin}": "매일 +{festSignCoins} {coin}",
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "매일 +{festSignCoins} {coin} · {d}일째: {gift}"
 }

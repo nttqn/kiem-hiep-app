@@ -59,12 +59,13 @@ void main() {
     expect(h.festCoins, festDayCap);
     h.festKill(mobById[_dc.boss]!, rng: rng);
     expect(h.festCoins, festDayCap, reason: 'the boss is capped too');
-    expect(h.festTasksReady, 3);
+    expect(h.festTasksReady, 4, reason: "three tasks and Điểm danh lễ hội (1.32.0)");
     expect(h.festClaimTask(0), festTaskCoins);
     expect(h.festClaimTask(0), 0);
     h.festClaimTask(1);
     h.festClaimTask(2);
     expect(h.festCoins, festDayCap + 2 * festTaskCoins + festBossTaskCoins);
+    h.festSign();
     expect(h.festTasksReady, 0);
   });
 

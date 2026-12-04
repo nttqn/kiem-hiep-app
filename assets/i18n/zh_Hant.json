@@ -3906,5 +3906,10 @@
  "{n} Linh Nguyên": "{n} 靈元",
  "Nội tại: tăng tốc đánh và sinh lực. Giảm sát thương phải chịu (trừ Lôi đài), Hỏa Long Xung cho thêm hộ thể ngắn, hạ quái đang cháy hồi sinh lực.": "被動：提升攻速與氣血。減少所受傷害（擂台除外），火龍衝後短暫護體，擊殺燃燒中的敵人回復氣血。",
  "Phóng ba lưỡi phi đao tẩm độc hình quạt.": "扇形擲出三把淬毒飛刀。",
- "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "被動：提升暴擊與毒素威力。中毒的敵人對你的攻擊減弱（擂台除外）。"
+ "Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).": "被動：提升暴擊與毒素威力。中毒的敵人對你的攻擊減弱（擂台除外）。",
+ "+{festSign14Stones} Tinh Thạch": "+{festSign14Stones} 星石",
+ "+{n} Hung Thú Tinh Phách": "+{n} 凶獸精魄",
+ "Điểm danh lễ hội · {n} ngày": "節慶簽到 · {n} 天",
+ "Mỗi ngày +{festSignCoins} {coin}": "每天 +{festSignCoins} {coin}",
+ "Mỗi ngày +{festSignCoins} {coin} · ngày {d}: {gift}": "每天 +{festSignCoins} {coin} · 第 {d} 天：{gift}"
 }
