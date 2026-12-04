@@ -369,7 +369,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'moc1',
         name: 'Phi Đao Thuật',
-        desc: 'Phóng ba lưỡi phi đao hình quạt.',
+        desc: 'Phóng ba lưỡi phi đao tẩm độc hình quạt.',
         kind: SkillKind.projectile,
         unlock: 1,
         cooldown: 2.4,
@@ -379,6 +379,9 @@ const sects = <SectDef>[
         range: 340,
         count: 3,
         spread: 0.5,
+        status: Status.poison,
+        statusPower: 0.2,
+        statusTime: 3,
         fx: 'knife',
       ),
       SkillDef(
@@ -444,7 +447,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'moc6',
         name: 'Độc Tâm Quyết',
-        desc: 'Nội tại: tăng chí mạng và uy lực độc.',
+        desc: 'Nội tại: tăng chí mạng và uy lực độc. Quái đang trúng độc đánh bạn yếu hơn (trừ Lôi đài).',
         kind: SkillKind.passive,
         unlock: 35,
         passive: {Bonus.crit: 0.01, Bonus.dotPct: 0.06},
@@ -846,6 +849,11 @@ const double hoaGuard = 0.3;
 const double hoaDashGuard = 0.35;
 const double hoaDashGuardTime = 3;
 const double hoaBurnHeal = 0.02;
+
+/// Độc Tâm Quyết (1.32.0, once moc6 is learned; not in duels): a poisoned
+/// monster hits Bách Độc Môn for this much less. Phi Đao Thuật poisons too,
+/// so most of a crowd is. Ma Vực (6 weeks): 18.3 -> 19.7 floors.
+const double mocPoisonGuard = 0.3;
 
 /// Trấn Địa: whatever Địa Chấn Quyết hits takes this much more damage from
 /// every source for [tranDiaTime] seconds (bosses too: they shrug off the

@@ -2919,6 +2919,9 @@ class World {
   /// Hỏa Thần Hộ Thể learned (see [hoaGuard]).
   bool get _hoaGuard => hero.hanh == Hanh.hoa && hero.skillLv[5] > 0;
 
+  /// Độc Tâm Quyết learned (see [mocPoisonGuard]).
+  bool get _mocGuard => hero.hanh == Hanh.moc && hero.skillLv[5] > 0;
+
   bool _burning(Mob m) => m.dots.any((d) => d.kind == Status.burn && d.until > time);
 
   /// Khiên nổ: Huyền Thổ Quán's shield bursts as it breaks or runs out.
@@ -3317,8 +3320,21 @@ class World {
         // 1.11.0: half the skill power bonus counts too (players asked
         // for stronger poison and burn); ticks may crit (see _tickDots).
         final per = st.atk * statusPower * 0.5 * (1 + st.dotPct) * (1 + st.skillDmg * dotSkillShare);
+        // 1.32.0: a weaker poison or burn keeps a stronger one still running
+        // (and stretches it) instead of wiping it: Liệt Diễm Đao used to
+        // turn Phần Thiên's burn into its own small one.
+        var keep = per;
+        var next = time + 0.5;
+        var until = time + statusTime;
+        for (final d in m.dots) {
+          if (d.kind == status && d.until > time && d.perTick > keep) {
+            keep = d.perTick;
+            next = d.next;
+            until = math.max(until, d.until);
+          }
+        }
         m.dots.removeWhere((d) => d.kind == status);
-        m.dots.add(Dot(status, per, time + statusTime, time + 0.5));
+        m.dots.add(Dot(status, keep, until, next));
       case Status.none:
         break;
     }
@@ -3595,6 +3611,7 @@ class World {
     dmg *= 1 - mitigation(st.def, hero.level);
     if (time < p.guardUntil) dmg *= 1 - p.guardPct;
     if (_hoaGuard && !(dungeon?.isArena ?? false)) dmg *= 1 - hoaGuard;
+    if (by != null && by.rival == null && _mocGuard && by.dots.any((d) => d.kind == Status.poison && d.until > time)) dmg *= 1 - mocPoisonGuard;
     if (dungeon == null || !(dungeon!.isArena || dungeon!.isTower)) dmg *= newbieDamageTaken(hero.level, hero.rebirths);
     dmg *= 0.9 + rng.nextDouble() * 0.2;
     if (p.shield > 0) {

@@ -128,7 +128,7 @@ void main() {
     final out = StringBuffer();
     for (final gems in _gems.isEmpty ? const ['mix', 'mono'] : const [_gems]) {
       out.writeln('\n=== lv99 cs6 legend +$maxPlus ★5 gems $gems T$maxGemTier ===');
-      out.writeln('sect   power      HP    atk  | dummyDPS  WB dmg | Ma Vực w3 w4 w5 (why)');
+      out.writeln('sect   power      HP    atk  | dummyDPS  WB dmg | Ma Vực w3..w8 (why)');
       for (final hanh in Hanh.values) {
         if (_sect.isNotEmpty && hanh.name != _sect) continue;
         final h = _hero(hanh, gems);
@@ -140,7 +140,7 @@ void main() {
           wb += d / worldBossRotation.length;
           wbDie += died;
         }
-        final floors = [for (final wk in const [3, 4, 5]) _maVuc(hanh, gems, wk)];
+        final floors = [for (final wk in const [3, 4, 5, 6, 7, 8]) _maVuc(hanh, gems, wk)];
         final avg = floors.fold(0, (a, b) => a + b.$1) / floors.length;
         out.writeln('${hanh.label.padRight(5)} ${h.power.toString().padLeft(8)} '
             '${h.stats.maxHp.round().toString().padLeft(7)} ${h.stats.atk.round().toString().padLeft(6)} | '
