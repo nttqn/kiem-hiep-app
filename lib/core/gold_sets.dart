@@ -142,30 +142,23 @@ Item reforgedGold(Item it, int level) => Item(
       uid: it.uid,
     );
 
-/// Đổi bộ (1.32.0): a piece moves to another set keeping everything else.
-/// The first [goldSwapFree] are free (the 1.32.0 set rebalance), then
-/// [goldSwapCost] shards each.
-const int goldSwapFree = 7;
-const int goldSwapCost = 10;
+/// Rã đồ (1.32.0, a player's idea): a Hoàng Kim piece in the bag breaks
+/// back into every Mảnh Hoàng Kim it took (forging + Khai Quang) for a
+/// lượng fee; cường hóa and stars are lost (move them first), gems come
+/// back to the bag. Honest top players earn ~1M lượng an hour.
+const int goldBreakFee = 10000000;
 
-/// [it] moved to [to]: same slot, level, lines, plus, stars and gems.
-Item swappedGold(Item it, GoldSetDef to, SectDef sect) => Item(
-      slot: it.slot,
-      level: it.level,
-      rarity: it.rarity,
-      base: it.base,
-      bonus: it.bonus,
-      name: '${to.word} ${slotNoun(it.slot, sect)}',
-      plus: it.plus,
-      set: to.id,
-      star: it.star,
-      extraSockets: it.extraSockets,
-      glow: it.glow,
-      tien: it.tien,
-      gems: it.gems,
-      locked: it.locked,
-      uid: it.uid,
-    );
+/// Mảnh Hoàng Kim breaking [it] gives back.
+int goldBreakShards(Item it) {
+  var n = goldPieceCost(it.slot);
+  for (var i = 0; i < it.glow && i < goldGlowCost.length; i++) {
+    n += goldGlowCost[i];
+  }
+  return n;
+}
+
+/// Shards for each Khai Quang level (to 1, 2… 5): 560 a piece, 3,920 a set.
+const goldGlowCost = [30, 60, 100, 150, 220];
 
 /// Worn pieces per set id.
 Map<String, int> goldPieces(Iterable<Item> worn) {

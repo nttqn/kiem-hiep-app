@@ -824,20 +824,22 @@ class _ItemDialogState extends State<ItemDialog> {
                         ),
                         const SizedBox(height: 4),
                       ],
-                      LButton(
-                        label: h.goldSwapPrice == 0 ? tr('Đổi bộ · miễn phí') : tr('Đổi bộ · {p0} mảnh', {'p0': h.goldSwapPrice}),
-                        small: true,
-                        fit: true,
-                        color: const Color(0xFF6A5A2A),
-                        enabled: h.goldShards >= h.goldSwapPrice,
-                        onTap: () async {
-                          final to = await showGoldSwap(context, it);
-                          if (to != null && h.swapGold(it, to) != null) {
-                            SaveService.instance.save();
-                            if (context.mounted) Navigator.pop(context);
-                          }
-                        },
-                      ),
+                      if (!isWorn)
+                        LButton(
+                          label: tr('Rã · +{p0} mảnh · {p1} lượng', {'p0': goldBreakShards(it), 'p1': fmt(goldBreakFee)}),
+                          small: true,
+                          fit: true,
+                          color: const Color(0xFF6A5A2A),
+                          enabled: h.canBreakGold(it),
+                          onTap: () async {
+                            final ok = await _confirmBreak(it);
+                            if (ok && h.breakGold(it) > 0) {
+                              Analytics.instance.log('gold_break', {'shards': goldBreakShards(it), 'glow': it.glow});
+                              SaveService.instance.save();
+                              if (context.mounted) Navigator.pop(context);
+                            }
+                          },
+                        ),
                       const SizedBox(height: 6),
                     ],
                     if (canEnhance) ...[
@@ -990,6 +992,43 @@ class _ItemDialogState extends State<ItemDialog> {
           ],
         ),
       );
+
+  /// Rã đồ Hoàng Kim (1.32.0): asks before breaking [it]; what is lost is
+  /// spelled out when it has cường hóa or stars.
+  Future<bool> _confirmBreak(Item it) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        backgroundColor: lacquer,
+        title: Text(tr('Rã đồ Hoàng Kim'), style: titleStyle(18)),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+                tr('Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.',
+                    {'itName': tr(it.name), 'p0': goldBreakShards(it), 'p1': fmt(goldBreakFee)}),
+                style: small.copyWith(fontSize: 12)),
+            if (it.plus > 0 || it.star > 0) ...[
+              const SizedBox(height: 6),
+              Text(
+                  tr('Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).',
+                      {'plus': it.plus, 'star': it.star}),
+                  style: bold.copyWith(fontSize: 12, color: const Color(0xFFFF8A7A))),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Thôi'))),
+          TextButton(
+              key: const ValueKey('goldBreakOk'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(tr('Rã'), style: const TextStyle(color: Color(0xFFFF8A7A)))),
+        ],
+      ),
+    );
+    return ok ?? false;
+  }
 
   /// Hoàn sao (1.28.0): every star off [it], part of the Tinh Phách and
   /// Tinh Thạch back, after a confirm.

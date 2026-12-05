@@ -3938,5 +3938,10 @@
  "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).": "保留強化、星級、寶石、開光與附加屬性。每次 {p0} 黃金碎片（擁有 {p1}）。",
  "{p0} · bản mệnh": "{p0} · 本命",
  "{mark} món: {p0}": "{mark} 件：{p0}",
- "Đúc cấp {level} · {p0} mảnh": "重鑄 Lv{level} · {p0} 碎片"
+ "Đúc cấp {level} · {p0} mảnh": "重鑄 Lv{level} · {p0} 碎片",
+ "Rã · +{p0} mảnh · {p1} lượng": "分解 · +{p0} 碎片 · {p1} 兩",
+ "Rã đồ Hoàng Kim": "分解黃金裝備",
+ "Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.": "分解 {itName}：返還 {p0} 黃金碎片（鑄造 + 開光），花費 {p1} 兩。鑲嵌的寶石退回背包。",
+ "Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).": "強化 +{plus} 與 {star} 星將會消失。想保留請先轉移到其他裝備（轉移星級、強化一併互換）。",
+ "Rã": "分解"
 }

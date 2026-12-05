@@ -3938,5 +3938,10 @@
  "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).": "강화, 별, 보석, 개광, 추가 옵션은 그대로 유지됩니다. 회당 황금 조각 {p0} (보유 {p1}).",
  "{p0} · bản mệnh": "{p0} · 본명",
  "{mark} món: {p0}": "{mark}개: {p0}",
- "Đúc cấp {level} · {p0} mảnh": "Lv{level} 재련 · 조각 {p0}"
+ "Đúc cấp {level} · {p0} mảnh": "Lv{level} 재련 · 조각 {p0}",
+ "Rã · +{p0} mảnh · {p1} lượng": "분해 · 조각 +{p0} · {p1}냥",
+ "Rã đồ Hoàng Kim": "황금 장비 분해",
+ "Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.": "{itName} 분해: 황금 조각 {p0}개 반환(제작 + 개광), {p1}냥 소모. 장착된 보석은 가방으로 돌아갑니다.",
+ "Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).": "강화 +{plus}와 별 {star}개가 사라집니다. 유지하려면 먼저 다른 장비로 옮기세요(별 이전, 강화도 함께 교환).",
+ "Rã": "분해"
 }

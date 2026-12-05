@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 
+export 'gold_sets.dart' show goldGlowCost;
+
 import 'gems.dart';
+import 'gold_sets.dart' show goldGlowCost;
 import 'hanh.dart';
 import 'hero.dart';
 import 'items.dart';
@@ -13,8 +16,6 @@ import 'i18n.dart';
 // lines to the best it can roll, and Hoàng Kim Các trades shards for
 // what is short, a few of each a week.
 
-/// Shards for each Khai Quang level (to 1, 2… 5): 560 a piece, 3,920 a set.
-const goldGlowCost = [30, 60, 100, 150, 220];
 
 /// Shards to take one extra line of a Hoàng Kim piece to its best roll.
 const int goldPerfectCost = 40;

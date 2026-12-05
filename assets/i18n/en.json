@@ -3938,5 +3938,10 @@
  "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).": "Keeps enhancement, stars, gems, Consecrate and extra lines. {p0} Gold Shards each (have {p1}).",
  "{p0} · bản mệnh": "{p0} · birth phase",
  "{mark} món: {p0}": "{mark} pieces: {p0}",
- "Đúc cấp {level} · {p0} mảnh": "Reforge Lv{level} · {p0} shards"
+ "Đúc cấp {level} · {p0} mảnh": "Reforge Lv{level} · {p0} shards",
+ "Rã · +{p0} mảnh · {p1} lượng": "Break · +{p0} shards · {p1} gold",
+ "Rã đồ Hoàng Kim": "Break Golden gear",
+ "Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.": "Break {itName}: get back {p0} Gold Shards (forging + Consecrate) for {p1} gold. Socketed gems return to the bag.",
+ "Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).": "Enhancement +{plus} and {star} stars will be lost. To keep them, move them to another piece first (Move stars, Swap enhancement too).",
+ "Rã": "Break"
 }

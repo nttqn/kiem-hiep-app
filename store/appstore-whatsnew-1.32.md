@@ -9,7 +9,7 @@ Lễ hội Đông Chí, bảng hạ boss, Liệt Hỏa Bang mạnh hơn
 • Bảng hạ boss Băng Long: top 1 «Đông Chí Bá Chủ», top 10 «Đông Chí Thập Kiệt».
 • Cửa hàng Hoa Tuyết thêm Tiên Ngọc, Linh Nguyên, áo Hàn Nguyệt Băng Tâm Y, Tuyết Lộc cho Thần Lộc.
 • Liệt Hỏa Bang mạnh hơn: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu (không áp dụng ở Lôi đài).
-• Bộ Hoàng Kim: đủ 7 món cùng hệ môn phái thêm 8% công lực và 8% kỹ năng. Bích Hải đổi Giảm hồi chiêu thành Nội công. Đổi bộ miễn phí 7 lần.
+• Bộ Hoàng Kim: đủ 7 món cùng hệ môn phái thêm 8% công lực và 8% kỹ năng. Bích Hải đổi Giảm hồi chiêu thành Nội công. Mới: Rã đồ Hoàng Kim, nhận lại Mảnh Hoàng Kim đã đúc và Khai Quang.
 
 ## English (U.S.) (en-US)
 
@@ -18,7 +18,7 @@ Winter Solstice Festival, boss board, a tougher Blazing Fire Clan
 • Ice Dragon boss board: 1st «Solstice Overlord», top 10 «Solstice Ten Heroes».
 • Snowflake shop adds Immortal Jade, Spirit Essence, the Frost Moon Robe and a Snow Deer look for the Divine Deer.
 • Blazing Fire Clan is tougher: Fire God's Guard cuts damage taken by 30% (not in the Arena).
-• Golden sets: all 7 pieces of your sect's phase add 8% attack and 8% skill power. Azure Sea Tide swaps cooldown for Inner Power. 7 free set changes.
+• Golden sets: all 7 pieces of your sect's phase add 8% attack and 8% skill power. Azure Sea Tide swaps cooldown for Inner Power. New: break Golden gear to get back the shards spent forging and consecrating it.
 
 ## 繁體中文 (zh-Hant)
 
@@ -27,7 +27,7 @@ Winter Solstice Festival, boss board, a tougher Blazing Fire Clan
 • 冰龍擊殺首領榜：第 1 名「冬至霸主」，前 10 名「冬至十傑」。
 • 雪花商店新增仙玉、靈元、寒月冰心衣與神鹿外觀雪鹿燈會。
 • 烈火幫強化：火神護體減少 30% 所受傷害（擂台不適用）。
-• 黃金套裝：集齊與門派同屬性的 7 件，攻擊 +8%、技能威力 +8%。碧海潮音的冷卻縮減改為內功。免費更換套裝 7 次。
+• 黃金套裝：集齊與門派同屬性的 7 件，攻擊 +8%、技能威力 +8%。碧海潮音的冷卻縮減改為內功。新增分解黃金裝備，返還鑄造與開光的碎片。
 
 ## 한국어 (ko)
 
@@ -36,4 +36,4 @@ Winter Solstice Festival, boss board, a tougher Blazing Fire Clan
 • 빙룡 보스 처치 순위: 1위 «동지 패주», 상위 10위 «동지 십걸».
 • 눈꽃 상점에 선옥, 영원, 한월빙심의, 신록 외형 설록 등회 추가.
 • 열화방 강화: 화신호체가 받는 피해 30% 감소(뇌대 제외).
-• 황금 세트: 문파와 같은 속성 7개 착용 시 공격력 +8%, 스킬 위력 +8%. 벽해조음은 쿨감 대신 내공. 세트 변경 무료 7회.
+• 황금 세트: 문파와 같은 속성 7개 착용 시 공격력 +8%, 스킬 위력 +8%. 벽해조음은 쿨감 대신 내공. 신규: 황금 장비 분해로 제작·개광에 쓴 조각 반환.

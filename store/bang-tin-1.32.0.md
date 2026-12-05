@@ -22,7 +22,7 @@ Lễ hội Đông Chí 15/12 – 4/1 (bản 1.32.0)
 Sự kiện
 ```
 
-## body (1576 ký tự)
+## body (1657 ký tự)
 
 ```
 Chư vị đại hiệp,
@@ -52,7 +52,7 @@ Chư vị đại hiệp,
 — Bộ Hoàng Kim —
 • Đủ 7 món bộ cùng hệ môn phái (Bản mệnh): thêm 8% công lực và 8% uy lực kỹ năng.
 • Bích Hải Triều Âm: 2 món đổi Giảm hồi chiêu 6% thành Nội công +15%. Vạn Độc Thiên Thù: 4 món đổi Chí mạng thành ST chí mạng +20%. Kim Cang và Hậu Thổ: 7 món Công lực +12%.
-• Đổi bộ: món Hoàng Kim chuyển sang bộ khác, giữ nguyên cường hóa, sao, ngọc, Khai Quang. 7 lần đầu miễn phí.
+• Rã đồ Hoàng Kim (mới): rã món trong túi, nhận lại toàn bộ Mảnh Hoàng Kim đã đúc và Khai Quang, phí 10 triệu lượng mỗi món. Ngọc trả về túi; cường hóa và sao nên chuyển sang món khác trước.
 
 Hẹn gặp chư vị trên Tuyết Lĩnh!
 ```
@@ -69,7 +69,7 @@ Winter Solstice Festival Dec 15 – Jan 4 (1.32.0)
 Event
 ```
 
-## body_en (1680 ký tự)
+## body_en (1778 ký tự)
 
 ```
 Heroes,
@@ -99,7 +99,7 @@ The longest night of the year is coming. The Winter Solstice Festival runs from 
 — Golden sets —
 • All 7 pieces of your sect's phase (Birth phase): 8% more attack and 8% more skill power.
 • Azure Sea Tide: 2 pieces now give Inner Power +15% instead of 6% cooldown. Heavenly Spider: 4 pieces give Crit damage +20% instead of Crit. Vajra Guardian and Earth Mother's Mountain: 7 pieces Attack +12%.
-• Change set: a Golden piece moves to another set, keeping enhancement, stars, gems and Consecrate. The first 7 are free.
+• Break Golden gear (new): break a piece in the bag to get back every Gold Shard spent forging and consecrating it, for 10 million gold a piece. Gems return to the bag; move enhancement and stars to another piece first.
 
 See you on the Snow Ridge!
 ```
@@ -116,7 +116,7 @@ See you on the Snow Ridge!
 活動
 ```
 
-## body_zh_Hant (580 ký tự)
+## body_zh_Hant (609 ký tự)
 
 ```
 諸位大俠：
@@ -145,7 +145,7 @@ See you on the Snow Ridge!
 — 黃金套裝 —
 • 集齊與門派同屬性的 7 件（本命）：攻擊 +8%、技能威力 +8%。
 • 碧海潮音 2 件改為內功 +15%（原冷卻縮減 6%）。萬毒天蛛 4 件改為暴擊傷害 +20%。金剛與后土 7 件攻擊 +12%。
-• 更換套裝：黃金裝備改為其他套裝，保留強化、星級、寶石、開光。前 7 次免費。
+• 分解黃金裝備（新）：分解背包中的裝備，返還鑄造與開光的全部黃金碎片，每件 1000 萬兩。寶石退回背包；強化與星級請先轉移到其他裝備。
 
 雪嶺上見！
 ```
@@ -162,7 +162,7 @@ See you on the Snow Ridge!
 이벤트
 ```
 
-## body_ko (731 ký tự)
+## body_ko (778 ký tự)
 
 ```
 대협 여러분,
@@ -191,7 +191,7 @@ See you on the Snow Ridge!
 — 황금 세트 —
 • 문파와 같은 속성 세트 7개(본명): 공격력 +8%, 스킬 위력 +8%.
 • 벽해조음 2개: 쿨감 6% 대신 내공 +15%. 만독천주 4개: 치명 대신 치명 피해 +20%. 금강·후토 7개: 공격력 +12%.
-• 세트 변경: 황금 장비를 다른 세트로 바꾸고 강화, 별, 보석, 개광은 유지. 처음 7회 무료.
+• 황금 장비 분해(신규): 가방 속 장비를 분해해 제작·개광에 쓴 황금 조각을 전부 돌려받습니다. 1개당 1,000만 냥. 보석은 가방으로, 강화와 별은 먼저 다른 장비로 옮기세요.
 
 설령에서 만납시다!
 ```
