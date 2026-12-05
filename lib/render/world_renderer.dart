@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
@@ -18,6 +19,7 @@ import 'art_fx.dart';
 import 'art_realm.dart';
 import 'art_weather.dart';
 import 'art_scenery.dart';
+import 'mob_sprites.dart';
 import 'quality.dart';
 import 'vfx.dart';
 
@@ -59,6 +61,12 @@ class WorldRenderer {
   /// Sparks, motes, dust and footprints.
   final Vfx vfx = Vfx();
 
+  /// Chế độ máy yếu: monsters from baked images (1.32.0).
+  final MobSprites sprites = MobSprites();
+
+  /// Frees the baked monster images (the battle is over).
+  void dispose() => sprites.clear();
+
   /// Where the camera looks instead of the hero (a boss arriving).
   Mob? focus;
 
@@ -94,6 +102,11 @@ class WorldRenderer {
     setClock(t);
     final zoom = size.height / viewHeight;
     final halfW = size.width / 2 / zoom, halfH = size.height / 2 / zoom;
+    if (liteGraphics) {
+      sprites.beginFrame(zoom * (ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2));
+    } else if (sprites.count > 0) {
+      sprites.clear();
+    }
     final p = w.player;
     // A boss arriving holds the camera for a moment.
     final fo = focus;
@@ -390,7 +403,15 @@ class WorldRenderer {
           cast: d.ranged,
           t: t,
           hurt: dying);
-    } else {
+    } else if (!(liteGraphics &&
+        MobSprites.baked(d) &&
+        sprites.draw(c, d,
+            moving: m.moving,
+            attack: m.attackAnim,
+            t: t,
+            uid: m.uid,
+            flash: !dying && m.hurt > 0 ? m.hurt / 0.15 * 0.5 : 0,
+            alpha: dying ? m.hurt / 0.6 : 1))) {
       drawMob(c, d, walk: m.walk, moving: m.moving, attack: m.attackAnim, t: t + m.uid);
     }
     if (t < m.stunUntil && m.alive) {

@@ -165,4 +165,10 @@ class BattleGame extends Game {
   void render(Canvas canvas) {
     renderer.render(canvas, size.toSize(), world, _clock, _paused ? 0 : (_intro > 0 ? _lastDt : _visDt));
   }
+
+  @override
+  void onRemove() {
+    renderer.dispose();
+    super.onRemove();
+  }
 }
