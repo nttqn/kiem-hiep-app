@@ -20,6 +20,7 @@ import 'art_realm.dart';
 import 'art_weather.dart';
 import 'art_scenery.dart';
 import 'mob_sprites.dart';
+import 'prop_sprites.dart';
 import 'quality.dart';
 import 'vfx.dart';
 
@@ -64,8 +65,14 @@ class WorldRenderer {
   /// Chế độ máy yếu: monsters from baked images (1.32.0).
   final MobSprites sprites = MobSprites();
 
-  /// Frees the baked monster images (the battle is over).
-  void dispose() => sprites.clear();
+  /// Chế độ máy yếu: the heavy still scenery from baked images (1.32.0).
+  final PropSprites props = PropSprites();
+
+  /// Frees the baked images (the battle is over).
+  void dispose() {
+    sprites.clear();
+    props.clear();
+  }
 
   /// Where the camera looks instead of the hero (a boss arriving).
   Mob? focus;
@@ -103,9 +110,12 @@ class WorldRenderer {
     final zoom = size.height / viewHeight;
     final halfW = size.width / 2 / zoom, halfH = size.height / 2 / zoom;
     if (liteGraphics) {
-      sprites.beginFrame(zoom * (ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2));
-    } else if (sprites.count > 0) {
+      final px = zoom * (ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 2);
+      sprites.beginFrame(px);
+      props.beginFrame(px);
+    } else if (sprites.count > 0 || props.count > 0) {
       sprites.clear();
+      props.clear();
     }
     final p = w.player;
     // A boss arriving holds the camera for a moment.
@@ -350,7 +360,7 @@ class WorldRenderer {
       c.saveLayer(Rect.fromCircle(center: Offset(pr.x, pr.y - 40), radius: 140),
           Paint()..color = const Color.fromRGBO(0, 0, 0, 0.45));
     }
-    drawProp(c, pr, t);
+    if (!(liteGraphics && PropSprites.baked(pr) && props.draw(c, pr))) drawProp(c, pr, t);
     if (behind) c.restore();
   }
 
