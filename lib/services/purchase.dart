@@ -81,8 +81,13 @@ class PurchaseService {
   final Set<String> _done = {};
 
   /// Consumables bought with no hero open yet (on the title screen), given
-  /// to the next hero that reaches town.
-  final List<String> _queue = [];
+  /// to the next hero that reaches town. 1.32.0: held as the store's own
+  /// signed purchases and left unfinished until given, no longer as bare
+  /// product ids in SharedPreferences: that list was trusted as it stood,
+  /// and a rooted phone wrote 28 Gói Thăng Tinh into it (Tuyết Đế,
+  /// 2026-11-24 to 12-01; every grant id "q…", none from Google). If the
+  /// game closes first, the store hands the purchase back on the next start.
+  final List<PurchaseDetails> _held = [];
 
   static const _doneKey = 'iap_done';
   static const _queueKey = 'iap_queue';
@@ -91,7 +96,8 @@ class PurchaseService {
     try {
       final p = await SharedPreferences.getInstance();
       _done.addAll(p.getStringList(_doneKey) ?? const []);
-      _queue.addAll(p.getStringList(_queueKey) ?? const []);
+      // The old trusted queue (before 1.32.0) is dropped unread.
+      if (p.containsKey(_queueKey)) await p.remove(_queueKey);
     } catch (_) {}
     if (!_supported) return;
     try {
@@ -242,7 +248,7 @@ class PurchaseService {
             message.value = tr('Giao dịch không hợp lệ: Google Play không xác nhận giao dịch này.');
           }
       }
-      if (p.pendingCompletePurchase) {
+      if (p.pendingCompletePurchase && !_held.contains(p)) {
         try {
           await InAppPurchase.instance.completePurchase(p);
         } catch (e) {
@@ -264,21 +270,25 @@ class PurchaseService {
       }
       return;
     }
-    final id = p.purchaseID ?? base64Encode(utf8.encode(p.verificationData.serverVerificationData)).substring(0, 40);
+    final id = _idOf(p);
     if (_done.contains(id)) return;
-    _done.add(id);
-    Analytics.instance.log('iap_done', {'sku': p.productID, 'v': appVersion});
     final save = SaveService.instance;
     if (save.active >= 0 && save.slots[save.active] != null) {
+      _done.add(id);
+      Analytics.instance.log('iap_done', {'sku': p.productID, 'v': appVersion});
       message.value = grant(p.productID, id: id);
       await _addLog(p.productID, p.purchaseID ?? '', save.hero.name);
+      await _persist();
     } else {
-      _queue.add(p.productID);
+      // Left unfinished until a hero reaches town ([applyQueued]).
+      if (!_held.any((q) => _idOf(q) == id)) _held.add(p);
       message.value = tr('Đã mua! Quà sẽ vào nhân vật bạn chọn tiếp theo.');
-      await _addLog(p.productID, p.purchaseID ?? '', tr('Nhân vật vào thành tiếp theo'));
     }
-    await _persist();
   }
+
+  /// The id a purchase is remembered by.
+  static String _idOf(PurchaseDetails p) =>
+      p.purchaseID ?? base64Encode(utf8.encode(p.verificationData.serverVerificationData)).substring(0, 40);
 
   // ------------------------------------------------------------ nhật ký
 
@@ -355,9 +365,22 @@ class PurchaseService {
 
   /// Hands anything bought on the title screen to the hero now in town.
   String? applyQueued() {
-    if (_queue.isEmpty) return null;
-    final lines = [for (final s in _queue) grant(s)];
-    _queue.clear();
+    if (_held.isEmpty) return null;
+    final save = SaveService.instance;
+    if (save.active < 0 || save.slots[save.active] == null) return null;
+    final held = [..._held];
+    _held.clear();
+    final lines = <String>[];
+    for (final p in held) {
+      final id = _idOf(p);
+      if (!_done.add(id)) continue;
+      Analytics.instance.log('iap_done', {'sku': p.productID, 'v': appVersion});
+      lines.add(grant(p.productID, id: id));
+      _addLog(p.productID, p.purchaseID ?? '', save.hero.name);
+      if (p.pendingCompletePurchase) {
+        InAppPurchase.instance.completePurchase(p).catchError((Object e) => debugPrint('iap complete: $e'));
+      }
+    }
     _persist();
     return lines.where((l) => l.isNotEmpty).join('\n');
   }
@@ -366,7 +389,6 @@ class PurchaseService {
     try {
       final p = await SharedPreferences.getInstance();
       await p.setStringList(_doneKey, _done.toList());
-      await p.setStringList(_queueKey, _queue);
     } catch (_) {}
   }
 }
