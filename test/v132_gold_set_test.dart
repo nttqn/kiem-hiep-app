@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiem_hiep/core/gems.dart';
 import 'package:kiem_hiep/core/gold_sets.dart';
 import 'package:kiem_hiep/core/hanh.dart';
 import 'package:kiem_hiep/core/hero.dart';
@@ -48,28 +49,31 @@ void main() {
     expect(goldSetBonuses(goldPieces(six.equip.values), Hanh.kim)[Bonus.skillDmg], isNull);
   });
 
-  test('Đổi bộ keeps the piece, free 7 times then costs shards', () {
+  test('Rã đồ gives back forge + Khai Quang shards and gems for lượng', () {
     final h = _hero(Hanh.tho);
-    _wear(h, goldSetById['thuy']!, 7);
-    h.goldShards = 15;
-    final w = h.equip[Slot.weapon]!
+    final it = makeGoldItem(set: goldSetById['thuy']!, slot: Slot.weapon, level: h.level, sect: h.sect, rng: math.Random(1))
       ..plus = 9
       ..star = 3
       ..glow = 2;
-    final out = h.swapGold(w, goldSetById['tho']!)!;
-    expect(h.equip[Slot.weapon], same(out));
-    expect((out.set, out.plus, out.star, out.glow, out.level), ('tho', 9, 3, 2, w.level));
-    expect(out.bonus, w.bonus);
-    expect(out.name.startsWith('Trấn Nhạc'), isTrue);
-    expect(h.swapGold(out, goldSetById['tho']!), isNull); // same set
-    for (final s in Slot.values.skip(1)) {
-      h.swapGold(h.equip[s]!, goldSetById['tho']!);
-    }
-    expect((h.goldSwaps, h.goldShards, h.goldSwapPrice), (7, 15, goldSwapCost));
-    expect(h.swapGold(h.equip[Slot.hat]!, goldSetById['kim']!), isNotNull);
-    expect(h.goldShards, 5);
-    expect(h.swapGold(h.equip[Slot.ring]!, goldSetById['kim']!), isNull); // short
-    expect(_roundTrip(h).goldSwaps, 8);
-    expect(_hero(Hanh.kim).toJson().containsKey('gsw'), isFalse);
+    it.gems[0] = Gem(Hanh.kim, 5);
+    h.bag.add(it);
+    expect(goldBreakShards(it), 40 + 30 + 60);
+    h.gold = goldBreakFee - 1;
+    expect(h.breakGold(it), 0); // short of lượng
+    h.gold = goldBreakFee + 5;
+    it.locked = true;
+    expect(h.breakGold(it), 0); // locked
+    it.locked = false;
+    final gems = h.gemCount(Gem(Hanh.kim, 5));
+    expect(h.breakGold(it), 130);
+    expect((h.goldShards, h.gold, h.bag.contains(it)), (130, 5, false));
+    expect(h.gemCount(Gem(Hanh.kim, 5)), gems + 1);
+    // Worn pieces must come off first.
+    final worn = makeGoldItem(set: goldSetById['tho']!, slot: Slot.hat, level: h.level, sect: h.sect, rng: math.Random(2));
+    h.addItem(worn);
+    h.equipItem(worn);
+    h.gold = goldBreakFee;
+    expect(h.breakGold(worn), 0);
+    expect(_roundTrip(h).goldShards, 130);
   });
 }

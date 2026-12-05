@@ -14,8 +14,8 @@ import 'package:kiem_hiep/ui/character_screen.dart';
 import 'package:kiem_hiep/ui/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Đổi bộ (1.32.0): the item dialog's Đúc lại + Đổi bộ row and the set
-/// picker fit small landscape phones with the game's fonts at x1.1 text.
+/// Rã đồ Hoàng Kim (1.32.0): the item dialog's Đúc lại + Rã buttons and the
+/// confirm fit small landscape phones with the game's fonts at x1.1 text.
 Future<void> _fonts() async {
   Future<void> load(String family, List<String> files) async {
     final l = FontLoader(family);
@@ -33,15 +33,15 @@ void main() {
   setUpAll(_fonts);
 
   for (final s in const [Size(700, 330), Size(760, 344)]) {
-    testWidgets('Đổi bộ fits ${s.width.toInt()}x${s.height.toInt()}', (tester) async {
+    testWidgets('Rã đồ fits ${s.width.toInt()}x${s.height.toInt()}', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final h = HeroData(name: 'Tiểu Hiệp', hanh: Hanh.tho)
         ..level = 99
-        ..goldShards = 999;
+        ..gold = goldBreakFee * 2;
       final worn = makeGoldItem(set: goldSetById['thuy']!, slot: Slot.weapon, level: 80, sect: h.sect, rng: math.Random(1))
         ..plus = maxPlus
         ..star = 7;
-      h.equip[Slot.weapon] = worn;
+      h.bag.add(worn);
       h.recompute();
       SaveService.instance.slots[0] = h;
       SaveService.instance.active = 0;
@@ -61,24 +61,21 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
-      final swap = find.text('Đổi bộ · miễn phí');
-      expect(swap, findsOneWidget);
+      final brk = find.textContaining('Rã ·');
+      expect(brk, findsOneWidget);
+      expect(tester.renderObject<RenderParagraph>(brk).didExceedMaxLines, isFalse);
       final re = find.textContaining('Đúc cấp');
       expect(tester.renderObject<RenderParagraph>(re).didExceedMaxLines, isFalse);
-      expect(tester.renderObject<RenderParagraph>(swap).didExceedMaxLines, isFalse);
-      expect(tester.getRect(swap).bottom, lessThan(s.height - 20));
-      await tester.tap(swap);
+      expect(tester.getRect(brk).bottom, lessThan(s.height - 20));
+      await tester.tap(brk);
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
-      final own = find.text('Hậu Thổ Trấn Nhạc · bản mệnh');
-      expect(own, findsOneWidget);
-      await tester.ensureVisible(own);
-      await tester.pump();
-      await tester.tap(own);
+      expect(find.textContaining('sẽ mất'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('goldBreakOk')));
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
-      expect(h.equip[Slot.weapon]!.set, 'tho');
-      expect(h.goldSwaps, 1);
+      expect(h.bag.contains(worn), isFalse);
+      expect(h.goldShards, goldBreakShards(worn));
     });
   }
 }
