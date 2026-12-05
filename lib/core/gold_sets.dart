@@ -81,7 +81,7 @@ const goldSets = <GoldSetDef>[
   ),
   GoldSetDef(
     id: 'thuy', name: 'Bích Hải Triều Âm', hanh: Hanh.thuy, word: 'Triều Âm',
-    two: {Bonus.enePct: 0.15}, four: {Bonus.skillDmg: 0.12}, seven: {Bonus.atkPct: 0.10},
+    two: {Bonus.enePct: 0.15}, four: {Bonus.skillDmg: 0.06}, seven: {Bonus.atkPct: 0.10},
     burst: 'Hàn Băng Kết Giới', burstFx: 'iceField',
   ),
   GoldSetDef(
