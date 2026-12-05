@@ -71,6 +71,11 @@ void drawGround(Canvas c, Scenery s, Rect view, double w, double h, double t) {
         d.y < view.top - 30 || d.y > view.bottom + 30) {
       continue;
     }
+    // Chế độ máy yếu (1.32.0): every other small mark, picked by place so
+    // the same ones stay. 80-100 marks in view were 160-340 shapes a frame
+    // on top of the painted ground. (Baking the ground into images was
+    // tried: slower, ~20 MB more, and new squares to make while walking.)
+    if (liteGraphics && !liteKeeps(d)) continue;
     _decal(c, d, pal, t);
   }
   // Border hedge so the edge reads as a wall, not a void. Only the sides
@@ -92,6 +97,9 @@ void drawGround(Canvas c, Scenery s, Rect view, double w, double h, double t) {
     if (near.right > w) c.drawLine(Offset(w, y0), Offset(w, y1), edge);
   }
 }
+
+/// Whether Chế độ máy yếu draws ground mark [d] (half of them).
+bool liteKeeps(Decal d) => ((d.x * 7 + d.y * 13).floor() & 1) == 0;
 
 /// Worn trails: a soft dark band with a lighter tread down the middle.
 void _paths(Canvas c, Scenery s, Rect view, Palette pal) {
