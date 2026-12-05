@@ -22,7 +22,7 @@ Lễ hội Đông Chí 15/12 – 4/1 (bản 1.32.0)
 Sự kiện
 ```
 
-## body (1192 ký tự)
+## body (1576 ký tự)
 
 ```
 Chư vị đại hiệp,
@@ -49,6 +49,11 @@ Chư vị đại hiệp,
 • Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu, Hỏa Long Xung cho thêm hộ thể 3 giây, hạ quái đang cháy hồi sinh lực.
 • Không áp dụng ở Lôi đài.
 
+— Bộ Hoàng Kim —
+• Đủ 7 món bộ cùng hệ môn phái (Bản mệnh): thêm 8% công lực và 8% uy lực kỹ năng.
+• Bích Hải Triều Âm: 2 món đổi Giảm hồi chiêu 6% thành Nội công +15%. Vạn Độc Thiên Thù: 4 món đổi Chí mạng thành ST chí mạng +20%. Kim Cang và Hậu Thổ: 7 món Công lực +12%.
+• Đổi bộ: món Hoàng Kim chuyển sang bộ khác, giữ nguyên cường hóa, sao, ngọc, Khai Quang. 7 lần đầu miễn phí.
+
 Hẹn gặp chư vị trên Tuyết Lĩnh!
 ```
 
@@ -64,7 +69,7 @@ Winter Solstice Festival Dec 15 – Jan 4 (1.32.0)
 Event
 ```
 
-## body_en (1242 ký tự)
+## body_en (1680 ký tự)
 
 ```
 Heroes,
@@ -91,6 +96,11 @@ The longest night of the year is coming. The Winter Solstice Festival runs from 
 • Fire God's Guard cuts damage taken by 30%, Fire Dragon Charge adds a 3-second guard, burning foes you slay restore HP.
 • Not in the Arena.
 
+— Golden sets —
+• All 7 pieces of your sect's phase (Birth phase): 8% more attack and 8% more skill power.
+• Azure Sea Tide: 2 pieces now give Inner Power +15% instead of 6% cooldown. Heavenly Spider: 4 pieces give Crit damage +20% instead of Crit. Vajra Guardian and Earth Mother's Mountain: 7 pieces Attack +12%.
+• Change set: a Golden piece moves to another set, keeping enhancement, stars, gems and Consecrate. The first 7 are free.
+
 See you on the Snow Ridge!
 ```
 
@@ -106,7 +116,7 @@ See you on the Snow Ridge!
 活動
 ```
 
-## body_zh_Hant (424 ký tự)
+## body_zh_Hant (580 ký tự)
 
 ```
 諸位大俠：
@@ -132,6 +142,11 @@ See you on the Snow Ridge!
 • 火神護體減少 30% 所受傷害，火龍衝後護體 3 秒，擊殺燃燒中的敵人回復氣血。
 • 擂台不適用。
 
+— 黃金套裝 —
+• 集齊與門派同屬性的 7 件（本命）：攻擊 +8%、技能威力 +8%。
+• 碧海潮音 2 件改為內功 +15%（原冷卻縮減 6%）。萬毒天蛛 4 件改為暴擊傷害 +20%。金剛與后土 7 件攻擊 +12%。
+• 更換套裝：黃金裝備改為其他套裝，保留強化、星級、寶石、開光。前 7 次免費。
+
 雪嶺上見！
 ```
 
@@ -147,7 +162,7 @@ See you on the Snow Ridge!
 이벤트
 ```
 
-## body_ko (545 ký tự)
+## body_ko (731 ký tự)
 
 ```
 대협 여러분,
@@ -172,6 +187,11 @@ See you on the Snow Ridge!
 — 열화방 —
 • 화신호체가 받는 피해 30% 감소, 화룡충 후 3초 보호막, 불타는 적 처치 시 체력 회복.
 • 뇌대에서는 적용되지 않습니다.
+
+— 황금 세트 —
+• 문파와 같은 속성 세트 7개(본명): 공격력 +8%, 스킬 위력 +8%.
+• 벽해조음 2개: 쿨감 6% 대신 내공 +15%. 만독천주 4개: 치명 대신 치명 피해 +20%. 금강·후토 7개: 공격력 +12%.
+• 세트 변경: 황금 장비를 다른 세트로 바꾸고 강화, 별, 보석, 개광은 유지. 처음 7회 무료.
 
 설령에서 만납시다!
 ```

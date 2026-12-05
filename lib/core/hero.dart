@@ -523,6 +523,9 @@ class HeroData {
   /// Mảnh Hoàng Kim for forging Hoàng Kim pieces.
   int goldShards = 0;
 
+  /// Hoàng Kim pieces moved to another set (Đổi bộ, 1.32.0).
+  int goldSwaps = 0;
+
   // Hiệp khách: companions met with their hảo cảm, and the one along.
   final Map<String, int> companionBonds = {};
   String activeCompanion = '';
@@ -999,7 +1002,7 @@ class HeroData {
       final p = pillById[id];
       if (p != null && left > 0) add(p.bonus);
     });
-    add(goldSetBonuses(goldPieces(equip.values)));
+    add(goldSetBonuses(goldPieces(equip.values), hanh));
     final comp = companionById[activeCompanion];
     if (comp != null) add({comp.bonus: comp.bonusAt(companionBonds[comp.id] ?? 1)});
     add(sectRankBonus(hanh, sectRank));
@@ -1118,6 +1121,8 @@ class HeroData {
       for (var i = 0; i < 4; i++)
         sect.base[i] + spent[i] + g(Stat.values[i]).round(),
     ];
+    // Nội công +% (Hoàng Kim Bích Hải): the hệ nội công sects gain most.
+    a[3] = (a[3] * (1 + b(Bonus.enePct))).round();
     final st = stats;
     st.attrs = a;
     final l = level;
@@ -2342,6 +2347,28 @@ class HeroData {
     bag.add(it);
     ownedLegend = true;
     return it;
+  }
+
+  /// Shards the next Đổi bộ costs.
+  int get goldSwapPrice => goldSwaps < goldSwapFree ? 0 : goldSwapCost;
+
+  bool canSwapGold(Item it, GoldSetDef to) => it.golden && it.set != to.id && goldShards >= goldSwapPrice;
+
+  /// Moves [it], worn or in the bag, to set [to].
+  Item? swapGold(Item it, GoldSetDef to) {
+    if (!canSwapGold(it, to)) return null;
+    final out = swappedGold(it, to, sect);
+    if (equip[it.slot] == it) {
+      equip[it.slot] = out;
+    } else {
+      final i = bag.indexOf(it);
+      if (i < 0) return null;
+      bag[i] = out;
+    }
+    goldShards -= goldSwapPrice;
+    goldSwaps++;
+    recompute();
+    return out;
   }
 
   bool canReforgeGold(Item it) => it.golden && it.level < level && goldShards >= goldReforgeCost(it.slot);
@@ -3770,6 +3797,7 @@ class HeroData {
         'arena': [arenaPoints, arenaCoins, arenaDay, arenaFights, arenaAds, arenaSalaryDay, arenaWins, arenaRefresh],
         'season': [arenaSeason, arenaSeasonFights, arenaBestTier, arenaSeasonResult],
         'shards': goldShards,
+        if (goldSwaps > 0) 'gsw': goldSwaps,
         'comp': [activeCompanion, companionBonds],
         'sect': [sectRank, sectContrib, sectCoins, sectDay, sectDone, sectDuty?.toJson()],
         'manual': [manualPages, manualOn],
@@ -4005,6 +4033,7 @@ class HeroData {
       h.arenaSeasonResult = [for (final v in season[3] as List) v as int];
     }
     h.goldShards = math.max(0, m['shards'] as int? ?? 0);
+    h.goldSwaps = math.max(0, m['gsw'] as int? ?? 0);
     final comp = m['comp'];
     if (comp is List && comp.length == 2) {
       (comp[1] as Map).forEach((k, v) {

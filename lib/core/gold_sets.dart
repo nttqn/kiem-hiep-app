@@ -71,27 +71,27 @@ const int bossShardLevel = 60;
 const goldSets = <GoldSetDef>[
   GoldSetDef(
     id: 'kim', name: 'Kim Cang Hộ Pháp', hanh: Hanh.kim, word: 'Hộ Pháp',
-    two: {Bonus.defPct: 0.10}, four: {Bonus.hpPct: 0.12}, seven: {Bonus.atkPct: 0.10},
+    two: {Bonus.defPct: 0.10}, four: {Bonus.hpPct: 0.12}, seven: {Bonus.atkPct: 0.12},
     burst: 'Như Lai Ấn', burstFx: 'buddhaPalm',
   ),
   GoldSetDef(
     id: 'moc', name: 'Vạn Độc Thiên Thù', hanh: Hanh.moc, word: 'Thiên Thù',
-    two: {Bonus.dotPct: 0.25}, four: {Bonus.crit: 0.05}, seven: {Bonus.atkPct: 0.10},
+    two: {Bonus.dotPct: 0.25}, four: {Bonus.critDmg: 0.20}, seven: {Bonus.atkPct: 0.10},
     burst: 'Độc Vụ Thiên La', burstFx: 'poisonCloud',
   ),
   GoldSetDef(
     id: 'thuy', name: 'Bích Hải Triều Âm', hanh: Hanh.thuy, word: 'Triều Âm',
-    two: {Bonus.cdr: 0.06}, four: {Bonus.skillDmg: 0.12}, seven: {Bonus.atkPct: 0.10},
+    two: {Bonus.enePct: 0.15}, four: {Bonus.skillDmg: 0.12}, seven: {Bonus.atkPct: 0.10},
     burst: 'Hàn Băng Kết Giới', burstFx: 'iceField',
   ),
   GoldSetDef(
     id: 'hoa', name: 'Liệt Diệm Phần Thiên', hanh: Hanh.hoa, word: 'Phần Thiên',
-    two: {Bonus.critDmg: 0.25}, four: {Bonus.atkPct: 0.10}, seven: {Bonus.skillDmg: 0.10},
+    two: {Bonus.critDmg: 0.15}, four: {Bonus.atkPct: 0.10}, seven: {Bonus.skillDmg: 0.10},
     burst: 'Thiên Hỏa Lưu Tinh', burstFx: 'meteor',
   ),
   GoldSetDef(
     id: 'tho', name: 'Hậu Thổ Trấn Nhạc', hanh: Hanh.tho, word: 'Trấn Nhạc',
-    two: {Bonus.hpPct: 0.10}, four: {Bonus.defPct: 0.12}, seven: {Bonus.atkPct: 0.10},
+    two: {Bonus.hpPct: 0.10}, four: {Bonus.defPct: 0.12}, seven: {Bonus.atkPct: 0.12},
     burst: 'Địa Chấn Sơn Hà', burstFx: 'spikes',
   ),
 ];
@@ -142,6 +142,31 @@ Item reforgedGold(Item it, int level) => Item(
       uid: it.uid,
     );
 
+/// Đổi bộ (1.32.0): a piece moves to another set keeping everything else.
+/// The first [goldSwapFree] are free (the 1.32.0 set rebalance), then
+/// [goldSwapCost] shards each.
+const int goldSwapFree = 7;
+const int goldSwapCost = 10;
+
+/// [it] moved to [to]: same slot, level, lines, plus, stars and gems.
+Item swappedGold(Item it, GoldSetDef to, SectDef sect) => Item(
+      slot: it.slot,
+      level: it.level,
+      rarity: it.rarity,
+      base: it.base,
+      bonus: it.bonus,
+      name: '${to.word} ${slotNoun(it.slot, sect)}',
+      plus: it.plus,
+      set: to.id,
+      star: it.star,
+      extraSockets: it.extraSockets,
+      glow: it.glow,
+      tien: it.tien,
+      gems: it.gems,
+      locked: it.locked,
+      uid: it.uid,
+    );
+
 /// Worn pieces per set id.
 Map<String, int> goldPieces(Iterable<Item> worn) {
   final out = <String, int>{};
@@ -151,14 +176,19 @@ Map<String, int> goldPieces(Iterable<Item> worn) {
   return out;
 }
 
-/// Every set bonus earned by [pieces].
-Map<Bonus, double> goldSetBonuses(Map<String, int> pieces) {
+/// Bản mệnh (1.32.0): the full set of the hero's own phase adds this on
+/// top, so each sect's own set is its best one.
+const goldOwnBonus = <Bonus, double>{Bonus.atkPct: 0.08, Bonus.skillDmg: 0.08};
+
+/// Every set bonus earned by [pieces] on a hero of phase [own].
+Map<Bonus, double> goldSetBonuses(Map<String, int> pieces, [Hanh? own]) {
   final out = <Bonus, double>{};
   pieces.forEach((id, n) {
     final s = goldSetById[id]!;
     for (final mark in goldSetMarks) {
       if (n >= mark) s.bonusAt(mark).forEach((k, v) => out[k] = (out[k] ?? 0) + v);
     }
+    if (s.hanh == own && n >= goldSetMarks.last) goldOwnBonus.forEach((k, v) => out[k] = (out[k] ?? 0) + v);
   });
   return out;
 }
@@ -185,6 +215,7 @@ String bonusLabel(Bonus b) => switch (b) {
       Bonus.skillDmg => tr('Uy lực kỹ năng'),
       Bonus.cdr => tr('Giảm hồi chiêu'),
       Bonus.dotPct => tr('Uy lực độc/thiêu'),
+      Bonus.enePct => tr('Nội công'),
     };
 
 /// "Phòng thủ +10%" lines for one bonus map.

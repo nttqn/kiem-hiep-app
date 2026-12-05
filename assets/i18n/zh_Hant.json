@@ -3928,5 +3928,15 @@
  "Bảng hạ boss ({n})": "擊殺首領榜 ({n})",
  "Hàn Nguyệt Băng Tâm Y": "寒月冰心衣",
  "Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.": "銀藍長衣如雪上月光，冰玉鑲邊，披著一年中最長之夜的霜寒斗篷。",
- "Tuyết Lộc Đăng Hội": "雪鹿燈會"
+ "Tuyết Lộc Đăng Hội": "雪鹿燈會",
+ "Nội công {pct}": "內功 {pct}",
+ "Đổi bộ · miễn phí": "更換套裝 · 免費",
+ "Đổi bộ · {p0} mảnh": "更換套裝 · {p0} 碎片",
+ "Bản mệnh (đủ 7 món bộ cùng hệ môn phái): {p0}": "本命（集齊與門派同屬性的 7 件套裝）：{p0}",
+ "Đổi bộ Hoàng Kim": "更換黃金套裝",
+ "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Còn {n} lần miễn phí.": "保留強化、星級、寶石、開光與附加屬性。剩餘 {n} 次免費。",
+ "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).": "保留強化、星級、寶石、開光與附加屬性。每次 {p0} 黃金碎片（擁有 {p1}）。",
+ "{p0} · bản mệnh": "{p0} · 本命",
+ "{mark} món: {p0}": "{mark} 件：{p0}",
+ "Đúc cấp {level} · {p0} mảnh": "重鑄 Lv{level} · {p0} 碎片"
 }

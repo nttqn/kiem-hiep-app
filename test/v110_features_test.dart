@@ -64,7 +64,7 @@ void main() {
       expect(Item.fromJson(legend.toJson()).golden, isFalse);
 
       expect(goldSetBonuses({'hoa': 1}), isEmpty);
-      expect(goldSetBonuses({'hoa': 2}), {Bonus.critDmg: 0.25});
+      expect(goldSetBonuses({'hoa': 2}), set.two);
       expect(goldSetBonuses({'hoa': 4}).keys, containsAll([Bonus.critDmg, Bonus.atkPct]));
       expect(fullGoldSet({'hoa': 6}), isNull);
       expect(fullGoldSet({'hoa': 7}), set);

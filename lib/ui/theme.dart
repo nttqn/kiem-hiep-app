@@ -286,6 +286,7 @@ class LButton extends StatefulWidget {
     this.small = false,
     this.width,
     this.enabled = true,
+    this.fit = false,
   });
 
   final String label;
@@ -299,12 +300,17 @@ class LButton extends StatefulWidget {
   final double? width;
   final bool enabled;
 
+  /// Shrink a long label to fit instead of cutting it (1.32.0).
+  final bool fit;
+
   @override
   State<LButton> createState() => _LButtonState();
 }
 
 class _LButtonState extends State<LButton> {
   bool _down = false;
+
+  Widget _fitted(Widget t) => widget.fit ? FittedBox(fit: BoxFit.scaleDown, child: t) : t;
 
   @override
   Widget build(BuildContext context) {
@@ -346,15 +352,15 @@ class _LButtonState extends State<LButton> {
                     const SizedBox(width: 6),
                   ],
                   Flexible(
-                    child: Text(
+                    child: _fitted(Text(
                       widget.label,
-                      overflow: TextOverflow.ellipsis,
+                      overflow: widget.fit ? null : TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: widget.small ? 13 : 15,
                         fontWeight: FontWeight.w800,
                         color: on ? cream : Colors.white38,
                       ),
-                    ),
+                    )),
                   ),
                 ],
               ),

@@ -3928,5 +3928,15 @@
  "Bảng hạ boss ({n})": "Boss board ({n})",
  "Hàn Nguyệt Băng Tâm Y": "Frost Moon Robe",
  "Lam y bạc như ánh trăng trên tuyết, viền ngọc băng, áo choàng sương giá của đêm dài nhất năm.": "A silver-blue robe like moonlight on snow, trimmed with ice jade, with a frost cape for the longest night of the year.",
- "Tuyết Lộc Đăng Hội": "Lantern Fair Snow Deer"
+ "Tuyết Lộc Đăng Hội": "Lantern Fair Snow Deer",
+ "Nội công {pct}": "Inner Power {pct}",
+ "Đổi bộ · miễn phí": "Change set · free",
+ "Đổi bộ · {p0} mảnh": "Change set · {p0} shards",
+ "Bản mệnh (đủ 7 món bộ cùng hệ môn phái): {p0}": "Birth phase (all 7 pieces of your sect's phase): {p0}",
+ "Đổi bộ Hoàng Kim": "Change Golden set",
+ "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Còn {n} lần miễn phí.": "Keeps enhancement, stars, gems, Consecrate and extra lines. {n} free changes left.",
+ "Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).": "Keeps enhancement, stars, gems, Consecrate and extra lines. {p0} Gold Shards each (have {p1}).",
+ "{p0} · bản mệnh": "{p0} · birth phase",
+ "{mark} món: {p0}": "{mark} pieces: {p0}",
+ "Đúc cấp {level} · {p0} mảnh": "Reforge Lv{level} · {p0} shards"
 }

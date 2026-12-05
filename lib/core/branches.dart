@@ -156,6 +156,7 @@ String branchBonusLabel(Bonus b, double v) {
     Bonus.aspd => tr('Tốc đánh {pct}', {'pct': pct}),
     Bonus.dotPct => tr('ST độc/đốt {pct}', {'pct': pct}),
     Bonus.cdr => tr('Giảm hồi chiêu {pct}', {'pct': pct}),
+    Bonus.enePct => tr('Nội công {pct}', {'pct': pct}),
     _ => '${tr(b.name)} $pct',
   };
 }

@@ -671,6 +671,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
         Bonus.skillDmg => tr('Uy lực kỹ năng'),
         Bonus.cdr => tr('Giảm hồi chiêu'),
         Bonus.dotPct => tr('Uy lực độc'),
+        Bonus.enePct => tr('Nội công'),
       };
 
   // ---------------------------------------------------------- bag
@@ -806,16 +807,34 @@ class _ItemDialogState extends State<ItemDialog> {
                       ),
                     ],
                     const Spacer(),
-                    if (it.golden && it.level < h.level) ...[
+                    if (it.golden) ...[
+                      if (it.level < h.level) ...[
+                        LButton(
+                          label: tr('Đúc cấp {level} · {p0} mảnh', {'level': h.level, 'p0': goldReforgeCost(it.slot)}),
+                          small: true,
+                          fit: true,
+                          color: const Color(0xFF8A6A1A),
+                          enabled: h.canReforgeGold(it),
+                          onTap: () {
+                            if (h.reforgeGold(it) != null) {
+                              SaveService.instance.save();
+                              Navigator.pop(context);
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 4),
+                      ],
                       LButton(
-                        label: tr('Đúc lại cấp {level} · {p0} mảnh', {'level': h.level, 'p0': goldReforgeCost(it.slot)}),
+                        label: h.goldSwapPrice == 0 ? tr('Đổi bộ · miễn phí') : tr('Đổi bộ · {p0} mảnh', {'p0': h.goldSwapPrice}),
                         small: true,
-                        color: const Color(0xFF8A6A1A),
-                        enabled: h.canReforgeGold(it),
-                        onTap: () {
-                          if (h.reforgeGold(it) != null) {
+                        fit: true,
+                        color: const Color(0xFF6A5A2A),
+                        enabled: h.goldShards >= h.goldSwapPrice,
+                        onTap: () async {
+                          final to = await showGoldSwap(context, it);
+                          if (to != null && h.swapGold(it, to) != null) {
                             SaveService.instance.save();
-                            Navigator.pop(context);
+                            if (context.mounted) Navigator.pop(context);
                           }
                         },
                       ),

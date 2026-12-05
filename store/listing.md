@@ -61,14 +61,16 @@ Hỗ trợ: trungsmail@gmail.com
 ❄️ Lễ hội Đông Chí 15/12 – 4/1: điểm danh mỗi ngày nhận Hoa Tuyết, quà lớn ngày 7, 14, 21.
 🏆 Bảng hạ boss Băng Long: top 1 «Đông Chí Bá Chủ», top 10 «Đông Chí Thập Kiệt».
 🎁 Cửa hàng Hoa Tuyết thêm Tiên Ngọc, Linh Nguyên, áo Hàn Nguyệt Băng Tâm Y, Tuyết Lộc cho Thần Lộc.
-🔥 Liệt Hỏa Bang mạnh hơn: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu (không áp dụng ở Lôi đài).
+🔥 Liệt Hỏa Bang mạnh hơn: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu (trừ Lôi đài).
+⚖️ Bộ Hoàng Kim: đủ 7 món cùng hệ phái +8% công lực, +8% kỹ năng; Bích Hải đổi hồi chiêu thành Nội công; đổi bộ miễn phí 7 lần.
 
 ## What's new (1.32.0, en-US)
 1.32.0
-❄️ Winter Solstice Festival, Dec 15 – Jan 4: daily check-in for Snowflakes, big gifts on days 7, 14 and 21.
+❄️ Winter Solstice Festival, Dec 15 – Jan 4: daily check-in, big gifts on days 7, 14 and 21.
 🏆 Ice Dragon boss board: 1st «Solstice Overlord», top 10 «Solstice Ten Heroes».
-🎁 Snowflake shop adds Immortal Jade, Spirit Essence, the Frost Moon Robe and a Snow Deer look for the Divine Deer.
-🔥 Blazing Fire Clan is tougher: Fire God's Guard cuts damage taken by 30% (not in the Arena).
+🎁 Snowflake shop: Immortal Jade, Spirit Essence, Frost Moon Robe, Snow Deer look.
+🔥 Blazing Fire Clan: Fire God's Guard cuts damage taken by 30% (not in the Arena).
+⚖️ Golden sets: a full set of your own phase adds 8% attack and skill power; Azure Sea Tide gives Inner Power, not cooldown; 7 free set changes.
 
 ## 更新內容（1.32.0，zh-TW）
 1.32.0
@@ -76,6 +78,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏆 冰龍擊殺首領榜：第 1 名「冬至霸主」，前 10 名「冬至十傑」。
 🎁 雪花商店新增仙玉、靈元、寒月冰心衣與神鹿外觀雪鹿燈會。
 🔥 烈火幫強化：火神護體減少 30% 所受傷害（擂台不適用）。
+⚖️ 黃金套裝：集齊與門派同屬性的 7 件，攻擊 +8%、技能威力 +8%。碧海潮音的冷卻縮減改為內功。免費更換套裝 7 次。
 
 ## 업데이트 내용 (1.32.0, ko-KR)
 1.32.0
@@ -83,6 +86,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏆 빙룡 보스 처치 순위: 1위 «동지 패주», 상위 10위 «동지 십걸».
 🎁 눈꽃 상점에 선옥, 영원, 한월빙심의, 신록 외형 설록 등회 추가.
 🔥 열화방 강화: 화신호체가 받는 피해 30% 감소(뇌대 제외).
+⚖️ 황금 세트: 문파와 같은 속성 7개 착용 시 공격력 +8%, 스킬 위력 +8%. 벽해조음은 쿨감 대신 내공. 세트 변경 무료 7회.
 
 ## Có gì mới (bản 1.31.1, ≤ 500 ký tự)
 1.31.1

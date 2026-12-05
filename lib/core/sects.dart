@@ -56,6 +56,9 @@ enum Bonus {
   skillDmg,
   cdr,
   dotPct,
+
+  /// Nội công (the fourth attribute) +%: Hoàng Kim Bích Hải (1.32.0).
+  enePct,
 }
 
 class SkillDef {

@@ -12,6 +12,66 @@ import '../services/save.dart';
 import 'theme.dart';
 import '../core/i18n.dart';
 
+/// "7 món cùng hệ môn phái: Công lực +8%, Uy lực kỹ năng +8%".
+String goldOwnText() => tr('Bản mệnh (đủ 7 món bộ cùng hệ môn phái): {p0}', {'p0': bonusText(goldOwnBonus)});
+
+/// Đổi bộ: picks the set [it] moves to; null when closed.
+Future<GoldSetDef?> showGoldSwap(BuildContext context, Item it) {
+  final h = SaveService.instance.hero;
+  const gold = Color(goldItemColor);
+  return showDialog<GoldSetDef>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: lacquer,
+      title: Text(tr('Đổi bộ Hoàng Kim'), style: titleStyle(17, color: gold)),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                  h.goldSwapPrice == 0
+                      ? tr('Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Còn {n} lần miễn phí.', {'n': goldSwapFree - h.goldSwaps})
+                      : tr('Giữ nguyên cường hóa, sao, ngọc, Khai Quang và dòng phụ. Mỗi lần {p0} Mảnh Hoàng Kim (có {p1}).', {'p0': goldSwapCost, 'p1': h.goldShards}),
+                  style: small.copyWith(fontSize: 11.5)),
+              Text(goldOwnText(), style: small.copyWith(fontSize: 11.5, color: goldLight)),
+              const SizedBox(height: 6),
+              for (final s in goldSets)
+                if (s.id != it.set)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: InkWell(
+                      onTap: () => Navigator.pop(ctx, s),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: s.hanh == h.hanh ? gold : creamDim.withValues(alpha: 0.4)),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(s.hanh == h.hanh ? tr('{p0} · bản mệnh', {'p0': tr(s.name)}) : tr(s.name),
+                                style: bold.copyWith(fontSize: 13, color: s.hanh == h.hanh ? gold : cream)),
+                            Text(
+                                [for (final m in goldSetMarks) tr('{mark} món: {p0}', {'mark': m, 'p0': bonusText(s.bonusAt(m))})].join(' · '),
+                                style: small.copyWith(fontSize: 10.5, color: creamDim)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      ),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng')))],
+    ),
+  );
+}
+
 /// Thợ rèn tab: forge Hoàng Kim set pieces from Mảnh Hoàng Kim.
 class GoldTab extends StatefulWidget {
   const GoldTab({super.key, required this.onChanged});
@@ -361,6 +421,7 @@ class _GoldTabState extends State<GoldTab> {
                 '({p1}% công lực, hành {hanhLabel})', {'p0': (goldBurstChance * 100).round(), 'burst': s.burst, 'p1': (goldBurstPower * 100).round(), 'hanhLabel': tr(s.hanh.label)}) : ''}),
             style: small.copyWith(fontSize: 11.5, color: worn >= mark ? _gold : creamDim),
           ),
+        if (s.hanh == h.hanh) Text(goldOwnText(), style: small.copyWith(fontSize: 11.5, color: worn >= 7 ? _gold : creamDim)),
         const SizedBox(height: 8),
         Text(tr('Đúc món mới ở cấp {level} (Truyền thuyết, 3 lỗ khảm, chỉ số gốc cao hơn):', {'level': h.level}),
             style: small.copyWith(color: cream)),
