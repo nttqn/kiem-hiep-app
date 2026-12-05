@@ -48,7 +48,7 @@ String codexLandPage(String mapId, [int star = 1]) => star <= 1 ? 'm:$mapId' : '
 final List<MapDef> codexLands = [for (final m in fieldMaps) if (m.rebirths == 0) m];
 
 /// 1.31.0: Cửu U Ma Vực and U Minh Huyết Hải have pages too, past the title.
-final List<MapDef> codexAllLands = [for (final m in fieldMaps) if (!m.id.startsWith('fest_')) m];
+final List<MapDef> codexAllLands = [for (final m in fieldMaps) if (!m.id.startsWith('fest_') && !m.ticketed) m];
 
 /// [m]'s place in [codexAllLands], for its gold.
 int codexLandIndex(MapDef m) => math.max(0, codexAllLands.indexWhere((x) => x.id == m.id));

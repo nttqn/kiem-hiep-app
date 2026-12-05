@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/alchemy.dart';
 import '../core/ngo_dao.dart';
 import '../core/arena.dart';
+import '../core/cam_dia.dart';
 import '../core/content.dart';
 import '../core/hanh.dart';
 import '../core/hero.dart';
@@ -206,6 +207,11 @@ class TopInfo extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(tr(world.map.name), style: bold.copyWith(fontSize: 13, color: goldLight)),
+                      if (world.map.ticketed) ...[
+                        const SizedBox(width: 8),
+                        const Icon(Icons.hourglass_bottom, size: 14, color: Color(0xFFFFB0A0)),
+                        Text(camDiaClock(world.hero.bcLeft), style: body.copyWith(fontSize: 12, color: const Color(0xFFFFB0A0))),
+                      ],
                       if (world.night) ...[
                         const SizedBox(width: 8),
                         const Icon(Icons.nightlight_round, size: 14, color: Color(0xFFB8C8F0)),

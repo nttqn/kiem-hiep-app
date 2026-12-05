@@ -755,6 +755,21 @@ class _PlayScreenState extends State<PlayScreen> {
         break;
       case EvKind.merchant:
         Future.microtask(_merchant);
+      case EvKind.ticketOut:
+        // Huyết Hải Cấm Địa: the ticket ran out; home after the banner.
+        _showBanner(e.text, Color(e.color));
+        SaveService.instance.save();
+        Future.delayed(const Duration(milliseconds: 2500), _leaveWhenFree);
+    }
+  }
+
+  /// Leaves once nothing (a dialog, the bag) is open over the field.
+  void _leaveWhenFree() {
+    if (!mounted) return;
+    if (ModalRoute.of(context)?.isCurrent == true) {
+      _leave();
+    } else {
+      Future.delayed(const Duration(seconds: 1), _leaveWhenFree);
     }
   }
 

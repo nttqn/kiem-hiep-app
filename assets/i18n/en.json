@@ -3943,5 +3943,19 @@
  "Rã đồ Hoàng Kim": "Break Golden gear",
  "Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.": "Break {itName}: get back {p0} Gold Shards (forging + Consecrate) for {p1} gold. Socketed gems return to the bag.",
  "Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).": "Enhancement +{plus} and {star} stars will be lost. To keep them, move them to another piece first (Move stars, Swap enhancement too).",
- "Rã": "Break"
+ "Rã": "Break",
+ "Cần đạt {p0}.": "Requires {p0}.",
+ "Hôm nay đã mua đủ {n} vé.": "Already bought {n} tickets today.",
+ "Huyết Hải Cấm Địa": "Forbidden Blood Sea",
+ "Cấm địa sâu nhất của Huyết Hải, quái dày đặc, Ma Đế hồi sinh liên tục. Chỉ bậc Hóa Thần mới được bước vào.": "The deepest forbidden reach of the Sea of Blood: monsters swarm and the Demon Emperor keeps rising. Only Spirit Severing masters may enter.",
+ "Hết thời gian Cấm Địa, trở về thành.": "Forbidden Sea time is up. Returning to town.",
+ "Hóa Thần · Vé": "Spirit Severing · Ticket",
+ "Vé còn {p0} · chỉ tính lúc ở trong": "Ticket left {p0} · counts only inside",
+ "Vé {p0} lượng / {p1} phút · tối đa {p2} vé mỗi ngày": "Ticket {p0} gold / {p1} min · up to {p2} a day",
+ "Mua vé": "Buy ticket",
+ "Cần {p0}": "Requires {p0}",
+ "Vé {p0}": "{p0} ticket",
+ "{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.": "{p0} gold: {p1} minutes of training in the Forbidden Sea, counted only while inside. Denser monsters, EXP x1.5, the Demon Emperor returns after 60 seconds.",
+ "Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng": "Bought today {p0}/{p1} · You have {p2} gold",
+ "Mua và vào": "Buy and enter"
 }

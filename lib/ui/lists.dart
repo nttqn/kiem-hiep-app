@@ -2,10 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../core/cam_dia.dart';
 import '../core/content.dart';
 import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/luan_hoi.dart';
+import '../core/ngo_dao.dart';
+import '../core/world_boss.dart' show vnDayKey;
+import '../services/analytics.dart';
 import '../core/tower.dart';
 import '../services/save.dart';
 import 'bounty_view.dart';
@@ -25,7 +29,7 @@ class MapListScreen extends StatelessWidget {
     final h = SaveService.instance.hero;
     // Cửu U Ma Vực last, shown to everyone as something to aim for.
     final all = fieldMaps;
-    bool isOpen(MapDef m) => h.level >= m.entryLv && h.rebirths >= m.rebirths;
+    bool isOpen(MapDef m) => m.ticketed ? h.camDiaOpen : h.level >= m.entryLv && h.rebirths >= m.rebirths;
     final last = all.lastIndexWhere(isOpen);
     return SubScreen(
       title: tr('Luyện công'),
@@ -66,7 +70,7 @@ class MapListScreen extends StatelessWidget {
                             children: [
                               Text(tr(m.name), style: titleStyle(18, color: cream)),
                               const SizedBox(width: 10),
-                              Text(m.rebirths > 0 ? tr('{p0} chuyển · Thần Thiết', {'p0': m.rebirths == 6 ? tr('Lục') : tr('Ngũ')}) : tr('Cấp {minLv}–{maxLv}', {'minLv': m.minLv, 'maxLv': m.maxLv}),
+                              Text(m.ticketed ? tr('Hóa Thần · Vé') : m.rebirths > 0 ? tr('{p0} chuyển · Thần Thiết', {'p0': m.rebirths == 6 ? tr('Lục') : tr('Ngũ')}) : tr('Cấp {minLv}–{maxLv}', {'minLv': m.minLv, 'maxLv': m.maxLv}),
                                   style: bold.copyWith(color: goldLight)),
                               if (fit) ...[
                                 const SizedBox(width: 8),
@@ -75,6 +79,12 @@ class MapListScreen extends StatelessWidget {
                             ],
                           ),
                           Text(tr(m.desc), style: small),
+                          if (m.ticketed)
+                            Text(
+                                h.bcLeft > 0
+                                    ? tr('Vé còn {p0} · chỉ tính lúc ở trong', {'p0': camDiaClock(h.bcLeft)})
+                                    : tr('Vé {p0} lượng / {p1} phút · tối đa {p2} vé mỗi ngày', {'p0': fmt(camDiaFee), 'p1': camDiaMinutes, 'p2': camDiaDayBuys}),
+                                style: small.copyWith(color: goldLight)),
                           const SizedBox(height: 2),
                           Wrap(
                             spacing: 10,
@@ -86,7 +96,14 @@ class MapListScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    open
+                    open && m.ticketed && h.bcLeft <= 0
+                        ? LButton(
+                            label: tr('Mua vé'),
+                            small: true,
+                            color: seal,
+                            onTap: () => _buyTicket(context, m),
+                          )
+                        : open
                         ? LButton(
                             label: tr('Vào'),
                             small: true,
@@ -94,7 +111,7 @@ class MapListScreen extends StatelessWidget {
                             onTap: () => Navigator.of(context).pushReplacement(fadeRoute(PlayScreen.field(m))),
                           )
                         : Text(
-                            m.rebirths > 0 ? tr('Cần Chuyển sinh {rebirths}\ncấp {entryLv}', {'rebirths': m.rebirths, 'entryLv': m.entryLv}) : tr('Cần cấp {entryLv}', {'entryLv': m.entryLv}),
+                            m.ticketed ? tr('Cần {p0}', {'p0': daoName(camDiaDao)}) : m.rebirths > 0 ? tr('Cần Chuyển sinh {rebirths}\ncấp {entryLv}', {'rebirths': m.rebirths, 'entryLv': m.entryLv}) : tr('Cần cấp {entryLv}', {'entryLv': m.entryLv}),
                             style: small,
                             textAlign: TextAlign.center),
                   ],
@@ -106,6 +123,50 @@ class MapListScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Huyết Hải Cấm Địa's ticket: what it costs and gives, then in.
+Future<void> _buyTicket(BuildContext context, MapDef m) async {
+  final h = SaveService.instance.hero;
+  final day = vnDayKey();
+  final why = h.camDiaCantBuy(day);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: lacquer,
+      title: Text(tr('Vé {p0}', {'p0': tr(m.name)}), style: titleStyle(19)),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+                tr('{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.',
+                    {'p0': fmt(camDiaFee), 'p1': camDiaMinutes}),
+                style: body),
+            const SizedBox(height: 6),
+            Text(tr('Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng', {'p0': h.camDiaBought(day), 'p1': camDiaDayBuys, 'p2': fmt(h.gold)}), style: small),
+            if (why != null) ...[
+              const SizedBox(height: 6),
+              Text(why, style: small.copyWith(color: const Color(0xFFFF8A7A))),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
+        TextButton(
+          key: const ValueKey('camDiaBuy'),
+          onPressed: why == null ? () => Navigator.pop(ctx, true) : null,
+          child: Text(tr('Mua và vào')),
+        ),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted || !h.buyCamDia(day)) return;
+  SaveService.instance.save();
+  Analytics.instance.log('camdia_ticket', {'n': h.bcBuys, 'dao': h.daoLv});
+  Navigator.of(context).pushReplacement(fadeRoute(PlayScreen.field(m)));
 }
 
 /// Tháp Thử Luyện entry: best floor and a button to climb on.

@@ -370,6 +370,10 @@ class MapDef {
     this.height = 2200,
     this.rebirths = 0,
     this.mul = 1,
+    this.bossRespawn = 150,
+    this.campExtra = 0,
+    this.dao = 0,
+    this.expMul = 1,
   });
 
   final String id;
@@ -387,6 +391,21 @@ class MapDef {
 
   /// HP and attack multiplier on top of the monsters' level.
   final double mul;
+
+  /// Seconds its boss takes to come back after it falls.
+  final int bossRespawn;
+
+  /// Monsters each camp holds beyond the usual 4 to 6.
+  final int campExtra;
+
+  /// EXP multiplier on its kills.
+  final double expMul;
+
+  /// Đạo hạnh tầng needed to enter (Huyết Hải Cấm Địa, 1.32.0).
+  final int dao;
+
+  /// Entered only with a Cấm Địa ticket ([HeroData.bcLeft]).
+  bool get ticketed => dao > 0;
 
   /// The hero may enter a little below the map's range.
   int get entryLv => rebirths > 0 ? abyssEntryLv : (minLv <= 1 ? 1 : minLv - 2);
@@ -426,6 +445,33 @@ const MapDef huyetHaiMap = MapDef(
 
 /// About 2.5 times Cửu U's monsters.
 const double huyetHaiMul = 16;
+
+/// Huyết Hải Cấm Địa (1.32.0): U Minh Huyết Hải's monsters and boss for
+/// heroes from Hóa Thần on, with half again as many monsters a camp, the
+/// boss back in 60 s instead of 150 and EXP x1.5. Measured with Tuyết Đế's
+/// save (Thủy, 16M lực chiến, 10 min auto x2 seeds): U Minh 1.4M lượng,
+/// ~570 Thần Thiết, ~150M EXP, ~21 bosses an hour; here 2.0M, ~1,080,
+/// ~280M EXP, ~51 bosses (kills only +30%: the hero, not the monsters, is
+/// the limit, hence the EXP bonus). Iron stays far under hoard_check's
+/// 2,500 an hour. A ticket is about two hours of lượng: net of what it
+/// earns, an hour here costs ~2.4M for ~1.9x the EXP and Thần Thiết. Entered with a ticket bought with
+/// lượng ([camDiaFee]); the ticket's minutes run only while in it. Top
+/// players asked for a quicker place to train; paid in lượng, not money,
+/// so it is a sink for what they earn, not a pay-to-win shortcut.
+const MapDef camDiaMap = MapDef(
+    id: 'camdia', name: 'Huyết Hải Cấm Địa',
+    desc: 'Cấm địa sâu nhất của Huyết Hải, quái dày đặc, Ma Đế hồi sinh liên tục. Chỉ bậc Hóa Thần mới được bước vào.',
+    minLv: 99, maxLv: 99, theme: MapTheme.bloodSea,
+    mobs: ['hhWolf', 'hhGolem', 'hhSoul'], boss: 'hhLord',
+    rebirths: 6, mul: huyetHaiMul, bossRespawn: 60, campExtra: 3, dao: camDiaDao, expMul: 1.5);
+
+/// Hóa Thần tầng 1 (ngo_dao.dart: the fifth cảnh giới, nine tầng each).
+const int camDiaDao = 37;
+
+/// Lượng for one ticket, minutes it holds, and tickets a hero may buy a day.
+const int camDiaFee = 3000000;
+const int camDiaMinutes = 60;
+const int camDiaDayBuys = 3;
 
 /// Thần Thiết chance a kill and the boss's handful on a map that needs
 /// [rebirths] rebirths: Cửu U's at five, double at six.
@@ -529,7 +575,7 @@ const MapDef conLonMap = MapDef(
 /// Hoa Sơn, Cửu U Ma Vực last.
 final fieldMaps = <MapDef>[
   ...maps.sublist(0, 3), mieuCuongMap, ...maps.sublist(3, 5), tayVucMap, ...maps.sublist(5, 7), dongHaiMap,
-  ...maps.sublist(7), conLonMap, abyssMap, huyetHaiMap,
+  ...maps.sublist(7), conLonMap, abyssMap, huyetHaiMap, camDiaMap,
 ];
 
 /// Side lands open to every hero (not Cửu U nor festivals).
@@ -543,6 +589,7 @@ final Map<String, MapDef> mapById = {
   for (final m in maps) m.id: m,
   abyssMap.id: abyssMap,
   huyetHaiMap.id: huyetHaiMap,
+  camDiaMap.id: camDiaMap,
   for (final m in sideMaps) m.id: m,
 };
 

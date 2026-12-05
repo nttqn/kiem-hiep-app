@@ -58,19 +58,21 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.0, ≤ 500 ký tự)
 1.32.0
-❄️ Lễ hội Đông Chí 15/12 – 4/1: điểm danh mỗi ngày nhận Hoa Tuyết, quà lớn ngày 7, 14, 21.
-🏆 Bảng hạ boss Băng Long: top 1 «Đông Chí Bá Chủ», top 10 «Đông Chí Thập Kiệt».
-🎁 Cửa hàng Hoa Tuyết thêm Tiên Ngọc, Linh Nguyên, áo Hàn Nguyệt Băng Tâm Y, Tuyết Lộc cho Thần Lộc.
-🔥 Liệt Hỏa Bang mạnh hơn: Hỏa Thần Hộ Thể giảm 30% sát thương phải chịu (trừ Lôi đài).
-⚖️ Bộ Hoàng Kim: đủ 7 món cùng hệ phái +8% công lực, +8% kỹ năng; Bích Hải đổi hồi chiêu thành Nội công; Rã đồ Hoàng Kim hoàn mảnh.
+❄️ Lễ hội Đông Chí 15/12 – 4/1: điểm danh nhận Hoa Tuyết, quà lớn ngày 7, 14, 21.
+🏆 Bảng hạ boss Băng Long: top 1 «Đông Chí Bá Chủ», top 10 «Thập Kiệt».
+🎁 Cửa hàng Hoa Tuyết: Tiên Ngọc, Linh Nguyên, áo và Tuyết Lộc mới.
+🔥 Liệt Hỏa Bang: Hỏa Thần Hộ Thể giảm 30% sát thương (trừ Lôi đài).
+⚖️ Bộ Hoàng Kim: đủ 7 món cùng hệ phái +8% công lực, +8% kỹ năng; Bích Hải ra Nội công; Rã đồ hoàn mảnh.
+🩸 Huyết Hải Cấm Địa cho bậc Hóa Thần: quái dày, EXP x1.5, boss 60 giây, vé bằng lượng.
 
 ## What's new (1.32.0, en-US)
 1.32.0
-❄️ Winter Solstice Festival, Dec 15 – Jan 4: daily check-in, big gifts on days 7, 14 and 21.
-🏆 Ice Dragon boss board: 1st «Solstice Overlord», top 10 «Solstice Ten Heroes».
-🎁 Snowflake shop: Immortal Jade, Spirit Essence, Frost Moon Robe, Snow Deer look.
-🔥 Blazing Fire Clan: Fire God's Guard cuts damage taken by 30% (not in the Arena).
-⚖️ Golden sets: a full set of your own phase adds 8% attack and skill power; Azure Sea Tide gives Inner Power, not cooldown; break Golden gear for shards.
+❄️ Winter Solstice Festival, Dec 15 – Jan 4: daily check-in, gifts on days 7, 14, 21.
+🏆 Ice Dragon board: 1st «Solstice Overlord», top 10 «Ten Heroes».
+🎁 Snowflake shop: Immortal Jade, Spirit Essence, a robe, a deer look.
+🔥 Blazing Fire Clan: Fire God's Guard cuts damage by 30% (not in Arena).
+⚖️ Golden sets: full set of your phase +8% attack and skill power; Azure Sea gives Inner Power; break for shards.
+🩸 Forbidden Blood Sea (Spirit Severing): more monsters, EXP x1.5, 60 s boss.
 
 ## 更新內容（1.32.0，zh-TW）
 1.32.0
@@ -79,6 +81,7 @@ Hỗ trợ: trungsmail@gmail.com
 🎁 雪花商店新增仙玉、靈元、寒月冰心衣與神鹿外觀雪鹿燈會。
 🔥 烈火幫強化：火神護體減少 30% 所受傷害（擂台不適用）。
 ⚖️ 黃金套裝：集齊與門派同屬性的 7 件，攻擊 +8%、技能威力 +8%。碧海潮音的冷卻縮減改為內功。新增分解黃金裝備，返還碎片。
+🩸 血海禁地（化神以上）：妖魔更密，經驗 x1.5，首領 60 秒重生，以銀兩購票。
 
 ## 업데이트 내용 (1.32.0, ko-KR)
 1.32.0
@@ -87,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 🎁 눈꽃 상점에 선옥, 영원, 한월빙심의, 신록 외형 설록 등회 추가.
 🔥 열화방 강화: 화신호체가 받는 피해 30% 감소(뇌대 제외).
 ⚖️ 황금 세트: 문파와 같은 속성 7개 착용 시 공격력 +8%, 스킬 위력 +8%. 벽해조음은 쿨감 대신 내공. 황금 장비 분해로 조각 반환.
+🩸 혈해 금지(화신 이상): 몬스터 증가, 경험치 x1.5, 보스 60초 부활, 냥으로 입장권.
 
 ## Có gì mới (bản 1.31.1, ≤ 500 ký tự)
 1.31.1

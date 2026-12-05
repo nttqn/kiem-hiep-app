@@ -50,11 +50,12 @@ const double heroRadius = 18;
 const int fieldBossRespawnSec = 150;
 
 /// Seconds still to wait, on entering a field, for a boss last felled at
-/// [killedAtMs] (null: never); a clock set back counts as a full wait.
-double fieldBossWait(int? killedAtMs, int nowMs) {
+/// [killedAtMs] (null: never) that comes back after [respawn] seconds; a
+/// clock set back counts as a full wait.
+double fieldBossWait(int? killedAtMs, int nowMs, [int respawn = fieldBossRespawnSec]) {
   if (killedAtMs == null) return 0;
-  final left = fieldBossRespawnSec - (nowMs - killedAtMs) / 1000;
-  return left.clamp(0, fieldBossRespawnSec).toDouble();
+  final left = respawn - (nowMs - killedAtMs) / 1000;
+  return left.clamp(0, respawn).toDouble();
 }
 
 /// Autopilot, ranged heroes: a melee monster this close makes them back off
@@ -375,7 +376,7 @@ class Drop {
   bool taken = false;
 }
 
-enum EvKind { notice, heroDied, wave, cleared, failed, boss, loot, shake, merchant, bagFull }
+enum EvKind { notice, heroDied, wave, cleared, failed, boss, loot, shake, merchant, bagFull, ticketOut }
 
 /// What the renderer's particles show: a hit landing, a critical one, a
 /// monster falling, a boss falling.
@@ -550,6 +551,9 @@ class World {
   final List<_Camp> _camps = [];
   Mob? boss;
   double bossRespawnAt = -1;
+
+  /// The Cấm Địa ticket ran out ([EvKind.ticketOut] sent).
+  bool ticketOut = false;
 
   // Dungeon.
   int wave = -1;
@@ -1095,14 +1099,14 @@ class World {
           .floor()
           .clamp(0, map.mobs.length - 1);
       final def = mobById[map.mobs[i < 2 ? 0 : kind]]!;
-      final camp = _Camp(p[0], p[1], def, lv, 4 + r.nextInt(3));
+      final camp = _Camp(p[0], p[1], def, lv, 4 + r.nextInt(3) + map.campExtra);
       _camps.add(camp);
       for (var k = 0; k < camp.count; k++) {
         _spawnInCamp(_camps.length - 1);
       }
     }
     // A boss felled lately is still on its way back (1.24.1).
-    final wait = fieldBossWait(hero.fieldBossAt[map.id], GameClock.nowMs());
+    final wait = fieldBossWait(hero.fieldBossAt[map.id], GameClock.nowMs(), map.bossRespawn);
     if (wait <= 0) {
       _spawnBoss();
     } else {
@@ -2261,7 +2265,7 @@ class World {
     hero.tickKyBless(dt);
     if (mode == WorldMode.dungeon) _updateDungeon(dt);
     if (mode == WorldMode.field) {
-      _updateField();
+      _updateField(dt);
       _updateDig();
     }
     if (mode == WorldMode.field || realm != null) _updateHerbs();
@@ -2326,7 +2330,7 @@ class World {
     }
   }
 
-  void _updateField() {
+  void _updateField(double dt) {
     final ky = _kyPending;
     if (ky != null && player.alive) {
       _kyPending = null;
@@ -2353,6 +2357,14 @@ class World {
     for (final m in dead) {
       mobs.remove(m);
       _spawnInCamp(m.camp);
+    }
+    // Huyết Hải Cấm Địa: the ticket runs down only while inside.
+    if (dungeon == null && map.ticketed && !ticketOut) {
+      hero.bcLeft = math.max(0, hero.bcLeft - dt);
+      if (hero.bcLeft <= 0) {
+        ticketOut = true;
+        events.add(GameEvent(EvKind.ticketOut, text: tr('Hết thời gian Cấm Địa, trở về thành.'), color: 0xFFFF6A4A, big: true));
+      }
     }
     if ((boss == null || !boss!.alive) && bossRespawnAt > 0 &&
         time >= bossRespawnAt) {
@@ -3434,7 +3446,7 @@ class World {
         expLevelFactor(hero.level, m.level) *
         hero.expMul *
         // Tougher monsters of a field like Cửu U Ma Vực pay somewhat more.
-        (dungeon == null ? math.sqrt(map.mul) : 1);
+        (dungeon == null ? math.sqrt(map.mul) * map.expMul : 1);
     // What the bar really gets: gainExp adds the rebirth bonus (+50% each),
     // which the number used to leave out (a cs6 hero saw a quarter of it).
     _text(m.x, m.y - 70, '+${(xp * (1 + rebirthExp * hero.rebirths)).round()} EXP', 0xFFB8E0FF, small: true);
@@ -3546,7 +3558,7 @@ class World {
         drops.add(Drop(m.x - 30, m.y, gem: Gem(m.def.hanh, math.min(maxDropTier, dropTier(m.level, boss: true) + 1))));
       }
       if (m == boss) {
-        bossRespawnAt = time + fieldBossRespawnSec;
+        bossRespawnAt = time + (dungeon == null ? map.bossRespawn : fieldBossRespawnSec);
         if (dungeon == null) hero.fieldBossAt[map.id] = GameClock.nowMs();
       } else if (!m.elite && m.camp >= 0) {
         m.respawnAt = time + 9 + rng.nextDouble() * 6;

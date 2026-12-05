@@ -3943,5 +3943,19 @@
  "Rã đồ Hoàng Kim": "分解黃金裝備",
  "Rã {itName}: nhận lại {p0} Mảnh Hoàng Kim (đúc + Khai Quang), tốn {p1} lượng. Ngọc khảm trả về túi.": "分解 {itName}：返還 {p0} 黃金碎片（鑄造 + 開光），花費 {p1} 兩。鑲嵌的寶石退回背包。",
  "Cường hóa +{plus} và {star} sao sẽ mất. Muốn giữ, hãy chuyển sang món khác trước (Chuyển sao, Đổi cả cường hóa).": "強化 +{plus} 與 {star} 星將會消失。想保留請先轉移到其他裝備（轉移星級、強化一併互換）。",
- "Rã": "分解"
+ "Rã": "分解",
+ "Cần đạt {p0}.": "需達到{p0}。",
+ "Hôm nay đã mua đủ {n} vé.": "今日已購滿 {n} 張門票。",
+ "Huyết Hải Cấm Địa": "血海禁地",
+ "Cấm địa sâu nhất của Huyết Hải, quái dày đặc, Ma Đế hồi sinh liên tục. Chỉ bậc Hóa Thần mới được bước vào.": "血海最深處的禁地，妖魔密布，魔帝不斷重生。唯有化神境界方可踏入。",
+ "Hết thời gian Cấm Địa, trở về thành.": "禁地時間已到，返回城中。",
+ "Hóa Thần · Vé": "化神 · 門票",
+ "Vé còn {p0} · chỉ tính lúc ở trong": "門票剩 {p0} · 僅在其中時計時",
+ "Vé {p0} lượng / {p1} phút · tối đa {p2} vé mỗi ngày": "門票 {p0} 兩 / {p1} 分鐘 · 每日最多 {p2} 張",
+ "Mua vé": "購買門票",
+ "Cần {p0}": "需{p0}",
+ "Vé {p0}": "{p0}門票",
+ "{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.": "{p0} 兩：於禁地修煉 {p1} 分鐘，僅計算身處其中的時間。妖魔更密，經驗 x1.5，魔帝 60 秒後重生。",
+ "Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng": "今日已購 {p0}/{p1} · 持有 {p2} 兩",
+ "Mua và vào": "購買並進入"
 }

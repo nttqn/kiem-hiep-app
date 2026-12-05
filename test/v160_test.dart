@@ -121,7 +121,8 @@ void main() {
   group('U Minh Huyết Hải', () {
     test('opens at the sixth rebirth, scaled up, listed last, off the story road', () {
       expect(huyetHaiMap.rebirths, 6);
-      expect(fieldMaps.last, huyetHaiMap);
+      // 1.32.0: Huyết Hải Cấm Địa (ticketed) comes after it.
+      expect(fieldMaps.lastWhere((m) => !m.ticketed), huyetHaiMap);
       expect(maps.contains(huyetHaiMap), isFalse);
       expect(isSideMap(huyetHaiMap), isTrue);
       for (final id in [...huyetHaiMap.mobs, huyetHaiMap.boss]) {

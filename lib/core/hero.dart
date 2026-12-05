@@ -447,6 +447,12 @@ class HeroData {
   /// faster than standing there).
   final Map<String, int> fieldBossAt = {};
 
+  /// Huyết Hải Cấm Địa (1.32.0, cam_dia.dart): ticket seconds left, which
+  /// run only while inside, and the VN day and tickets bought that day.
+  double bcLeft = 0;
+  String bcDay = '';
+  int bcBuys = 0;
+
   /// Times reborn (chuyển sinh), 0..[maxRebirths].
   int rebirths = 0;
 
@@ -3848,6 +3854,7 @@ class HeroData {
         'mail': mailClaimed.toList(),
         if (mailJade.isNotEmpty) 'mj': mailJade.toList(),
         if (fieldBossAt.isNotEmpty) 'fba': fieldBossAt,
+        if (bcDay.isNotEmpty || bcLeft > 0) 'bc': [bcLeft.round(), bcDay, bcBuys],
         'fat': [fatigueDay, fatigueSec.round()],
         'fun': [bornDay, deaths, funnel.toList()],
         if (bornLang.isNotEmpty) 'bl': bornLang,
@@ -4345,6 +4352,14 @@ class HeroData {
     (m['fba'] as Map? ?? const {}).forEach((k, v) {
       if (v is int) h.fieldBossAt['$k'] = v;
     });
+    final bc = m['bc'];
+    if (bc is List && bc.length >= 3) {
+      try {
+        h.bcLeft = (bc[0] as num).toDouble().clamp(0, 3600.0 * 24);
+        h.bcDay = bc[1] as String;
+        h.bcBuys = math.max(0, (bc[2] as num).toInt());
+      } catch (_) {}
+    }
     final fat = m['fat'];
     if (fat is List && fat.length == 2) {
       h.fatigueDay = fat[0] as String;
