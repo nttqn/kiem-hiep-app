@@ -142,7 +142,7 @@ void main() {
       final h = HeroData(name: 'N', hanh: Hanh.kim)..level = 20;
       h.manorVisit(t0);
       expect(h.manor.silkWaiting(t0 + 3600000), silkPerHour(1).floor());
-      expect(h.manor.silkWaiting(t0 + 100 * 3600000), (silkStoreHours * silkPerHour(1)).floor());
+      expect(h.manor.silkWaiting(t0 + 100 * 3600000), h.manor.silkCap);
       final n = h.manorCollectSilk(t0 + 4 * 3600000);
       expect(h.manor.silk, n);
       expect(h.manor.silkWaiting(t0 + 4 * 3600000), 0);

@@ -86,43 +86,60 @@ class _ManorScreenState extends State<ManorScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(tr('Ruộng linh thảo'), style: titleStyle(18)),
-                      const Spacer(),
+                      // Title and buttons shrink on a 700-wide phone: with the
+                      // ad button showing the row ran 118 px over (1.32.1).
+                      Flexible(
+                        flex: 2,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Ruộng linh thảo'), style: titleStyle(18))),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
                       if (h.manorHasGrowing(_now) && h.manorAdsLeft(vnDayKey()) > 0)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: ValueListenableBuilder<bool>(
-                            valueListenable: AdsService.instance.rewardedReady,
-                            builder: (_, ready, _) => LButton(
-                              label: tr('Nhanh 1 giờ ({p0})', {'p0': h.manorAdsLeft(vnDayKey())}),
-                              icon: Icons.ondemand_video,
-                              small: true,
-                              color: const Color(0xFF8A5A10),
-                              enabled: ready,
-                              onTap: () async {
-                                if (!await AdsService.instance.showRewarded() || !mounted) return;
-                                if (h.hurryManor(vnDayKey(), _now)) _done(tr('Linh thảo lớn nhanh thêm 1 giờ!'));
-                              },
+                        Flexible(
+                          flex: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ValueListenableBuilder<bool>(
+                              valueListenable: AdsService.instance.rewardedReady,
+                              builder: (_, ready, _) => LButton(
+                                label: tr('Nhanh 1 giờ ({p0})', {'p0': h.manorAdsLeft(vnDayKey())}),
+                                icon: Icons.ondemand_video,
+                                small: true,
+                                fit: true,
+                                color: const Color(0xFF8A5A10),
+                                enabled: ready,
+                                onTap: () async {
+                                  if (!await AdsService.instance.showRewarded() || !mounted) return;
+                                  if (h.hurryManor(vnDayKey(), _now)) _done(tr('Linh thảo lớn nhanh thêm 1 giờ!'));
+                                },
+                              ),
                             ),
                           ),
                         ),
-                      LButton(
-                        label: ripe > 0 ? tr('Thu hoạch ({ripe})', {'ripe': ripe}) : tr('Chưa có ruộng chín'),
-                        icon: Icons.agriculture,
-                        small: true,
-                        color: jade,
-                        enabled: ripe > 0,
-                        onTap: () => _done(h.manorHarvest(_now).join(', ')),
+                      Flexible(
+                        flex: 3,
+                        child: LButton(
+                          label: ripe > 0 ? tr('Thu hoạch ({ripe})', {'ripe': ripe}) : tr('Chưa chín'),
+                          icon: Icons.agriculture,
+                          small: true,
+                          fit: true,
+                          color: jade,
+                          enabled: ripe > 0,
+                          onTap: () => _done(h.manorHarvest(_now).join(', ')),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
                   Expanded(
                     child: GridView.count(
-                      crossAxisCount: 3,
+                      // Eight fields since 1.32.1: four across, two rows.
+                      crossAxisCount: 4,
                       mainAxisSpacing: 8,
                       crossAxisSpacing: 8,
-                      childAspectRatio: 1.25,
+                      childAspectRatio: 0.95,
                       children: [for (var i = 0; i < manorPlots; i++) _plot(i)],
                     ),
                   ),
@@ -153,7 +170,7 @@ class _ManorScreenState extends State<ManorScreen> {
     final ready = p.ready(now);
     final unlockAt = [for (var l = 1; l <= manorMaxLevel; l++) if (manorPlotsAt(l) > i) l].firstOrNull ?? manorMaxLevel;
     final label = locked
-        ? tr('Mở ở trang viên cấp {unlockAt}', {'unlockAt': unlockAt})
+        ? tr('TV cấp {openLv}', {'openLv': unlockAt})
         : p.empty
             ? tr('Trống · chạm để gieo')
             : ready
@@ -187,7 +204,9 @@ class _ManorScreenState extends State<ManorScreen> {
                 padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
                 child: Text(label,
                     style: small.copyWith(fontSize: 10.5, color: ready ? const Color(0xFF8CE07A) : cream),
-                    maxLines: 1,
+                    // Two lines: four fields across leave ~95 px for
+                    // "Huyết Sâm · còn 7 giờ 59 phút".
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center),
               ),
@@ -260,7 +279,8 @@ class _ManorScreenState extends State<ManorScreen> {
   Widget _silkCard() {
     final now = _now;
     final waiting = m.silkWaiting(now);
-    final full = waiting >= (silkStoreHours * silkPerHour(m.level)).floor();
+    final full = waiting >= m.silkCap;
+    final price = silkPrice(h.level, h.rebirths);
     return Panel(
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -273,7 +293,7 @@ class _ManorScreenState extends State<ManorScreen> {
               Text(tr('Nhà tằm'), style: titleStyle(17)),
             ],
           ),
-          Text(tr('Nhả {p0} tơ mỗi giờ, chứa tối đa {p1} giờ.', {'p0': silkPerHour(m.level).toStringAsFixed(1), 'p1': silkStoreHours.round()}),
+          Text(tr('Nhả {p0} tơ mỗi giờ, chứa tối đa {p1} giờ.', {'p0': silkPerHour(m.level).toStringAsFixed(1), 'p1': silkStoreHours(m.level).round()}),
               style: small.copyWith(fontSize: 11)),
           const SizedBox(height: 4),
           Text(full ? tr('Đã đầy: {waiting} tơ', {'waiting': waiting}) : tr('Đang chờ: {waiting} tơ', {'waiting': waiting}),
@@ -288,16 +308,58 @@ class _ManorScreenState extends State<ManorScreen> {
             onTap: () => _done(tr('+{p0} Tơ tằm', {'p0': h.manorCollectSilk(_now)})),
           ),
           const SizedBox(height: 6),
-          LButton(
-            label: tr('Bán 10 tơ (+{p0})', {'p0': fmt(10 * silkPrice(h.level))}),
-            small: true,
-            color: const Color(0xFF8A5A10),
-            enabled: m.silk >= 10,
-            onTap: () => _done(tr('+{p0} lượng', {'p0': fmt(h.manorSellSilk(10))})),
+          Text(tr('Giá bán: {p0} lượng một tơ', {'p0': fmt(price)}), style: small.copyWith(fontSize: 11)),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: LButton(
+                  label: tr('Bán 10'),
+                  small: true,
+                  fit: true,
+                  color: const Color(0xFF8A5A10),
+                  enabled: m.silk >= 10,
+                  onTap: () => _done(tr('+{p0} lượng', {'p0': fmt(h.manorSellSilk(10))})),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: LButton(
+                  label: tr('Bán hết'),
+                  small: true,
+                  fit: true,
+                  color: const Color(0xFF8A5A10),
+                  enabled: m.silk > 0,
+                  onTap: _sellAll,
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
+  }
+
+  /// Every Tơ in hand for gold, after one confirm (1.32.1: selling ten at a
+  /// time wore players' thumbs out).
+  Future<void> _sellAll() async {
+    final n = m.silk;
+    if (n <= 0) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: lacquer,
+        title: Text(tr('Bán hết tơ'), style: titleStyle(20)),
+        content: Text(tr('Bán {p0} tơ lấy {p1} lượng?', {'p0': fmt(n), 'p1': fmt(n * silkPrice(h.level, h.rebirths))}),
+            style: body),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Bán'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    _done(tr('+{p0} lượng', {'p0': fmt(h.manorSellSilk(n))}));
   }
 
   Widget _estateCard() {

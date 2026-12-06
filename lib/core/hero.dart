@@ -3195,7 +3195,7 @@ class HeroData {
     n = math.min(n, manor.silk);
     if (n <= 0) return 0;
     manor.silk -= n;
-    final g = n * silkPrice(level);
+    final g = n * silkPrice(level, rebirths);
     gold += g;
     return g;
   }

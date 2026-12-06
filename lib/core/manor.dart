@@ -9,11 +9,15 @@ import 'sects.dart';
 /// bonuses. Gold and Tơ raise the estate, which opens more fields and
 /// speeds everything up. Times are server time (GameClock), in ms.
 const int manorOpenLevel = 12;
-const int manorMaxLevel = 10;
-const int manorPlots = 6;
+/// Levels 11-15 (1.32.1) were added for endgame heroes whose Tơ had
+/// nothing left to buy: two more fields, a bigger house, a second row of
+/// keepsakes, all paid mostly in Tơ.
+const int manorMaxLevel = 15;
+const int manorPlots = 8;
 
-/// Fields open at estate level: 2 at first, all six by level 7.
-int manorPlotsAt(int level) => const [2, 3, 4, 4, 5, 5, 6, 6, 6, 6][(level - 1).clamp(0, 9)];
+/// Fields open at estate level: 2 at first, six by level 7, eight by 14.
+int manorPlotsAt(int level) =>
+    const [2, 3, 4, 4, 5, 5, 6, 6, 6, 6, 6, 7, 7, 8, 8][(level - 1).clamp(0, manorMaxLevel - 1)];
 
 /// A crop: a herb tier sown for a time, yielding a handful of that herb.
 class Crop {
@@ -43,16 +47,19 @@ int cropYield(int level) => 3 + level ~/ 2;
 int cropMinutes(Crop c, int level) => (c.minutes * (1 - 0.04 * (level - 1))).round();
 
 /// Tơ tằm spun an hour at estate [level], and how many hours the house
-/// holds before it stops (so a week away is not a fortune).
+/// holds before it stops (so a week away is not a fortune): 12 hours, two
+/// more a level past the tenth.
 double silkPerHour(int level) => 3 + level * 1.5;
-const double silkStoreHours = 12;
+double silkStoreHours(int level) => 12.0 + 2 * math.max(0, level - 10);
 
-/// Gold one Tơ sells for, by hero level.
-int silkPrice(int heroLevel) => 20 + heroLevel * 2;
+/// Gold one Tơ sells for, by hero level; each rebirth adds the base again
+/// (1.32.1: at 99 it was 218, nothing next to endgame income).
+int silkPrice(int heroLevel, [int rebirths = 0]) => (20 + heroLevel * 2) * (1 + rebirths);
 
-/// Raising the estate from [level] to the next: gold and Tơ.
-int manorUpGold(int level) => 4000 * level * level;
-int manorUpSilk(int level) => 25 * level;
+/// Raising the estate from [level] to the next: gold and Tơ. Past level 10
+/// the Tơ is the real price: 600, 1200 … 3000.
+int manorUpGold(int level) => level < 10 ? 4000 * level * level : 1000000 * (level - 8);
+int manorUpSilk(int level) => level < 10 ? 25 * level : 600 * (level - 9);
 
 /// Keepsakes laid out in the hall; each bought once, all count at once.
 class Keepsake {
@@ -75,6 +82,12 @@ const keepsakes = <Keepsake>[
   Keepsake('giabinh', 'Giá binh khí', 'Binh khí các phái bày ngay ngắn.', 440, Bonus.critDmg, 0.04, 6),
   Keepsake('chuong', 'Chuông đồng cổ', 'Tiếng chuông tỉnh thức, chiêu thức nhanh nhạy.', 560, Bonus.skillDmg, 0.015, 8),
   Keepsake('luhuong', 'Lư hương trầm', 'Khói trầm thanh tịnh, thân pháp nhẹ nhàng.', 700, Bonus.dodge, 0.006, 10),
+  // Second row (1.32.1), for estates past level 10.
+  Keepsake('thuphap', 'Bức thư pháp "Võ"', 'Một chữ Võ viết một nét, khí thế như kiếm.', 1000, Bonus.atkPct, 0.02, 11),
+  Keepsake('binhngoc', 'Bình ngọc bích', 'Ngọc ấm giữ khí, thân thể cường tráng.', 1500, Bonus.hpPct, 0.02, 12),
+  Keepsake('giaptotruyen', 'Giáp tổ truyền', 'Bộ giáp đời trước truyền lại, vết đao còn nguyên.', 2000, Bonus.defPct, 0.02, 13),
+  Keepsake('kythu', 'Kỳ thư cổ', 'Sách võ chép tay, mỗi lần đọc lại ngộ thêm một chiêu.', 2500, Bonus.skillDmg, 0.02, 14),
+  Keepsake('longdinh', 'Long đỉnh đồng', 'Đỉnh đồng khắc rồng, tụ khí cả trang viên.', 3000, Bonus.critDmg, 0.06, 15),
 ];
 
 final Map<String, Keepsake> keepsakeById = {for (final k in keepsakes) k.id: k};
@@ -121,12 +134,15 @@ class Manor {
   /// Tơ waiting in the house at [nowMs].
   int silkWaiting(int nowMs) {
     if (silkSince <= 0 || nowMs <= silkSince) return 0;
-    final hours = math.min(silkStoreHours, (nowMs - silkSince) / 3600000);
+    final hours = math.min(silkStoreHours(level), (nowMs - silkSince) / 3600000);
     return (hours * silkPerHour(level)).floor();
   }
 
   /// When the house fills up.
-  int silkFullAt() => silkSince + (silkStoreHours * 3600000).round();
+  int silkFullAt() => silkSince + (silkStoreHours(level) * 3600000).round();
+
+  /// The most Tơ the house holds.
+  int get silkCap => (silkStoreHours(level) * silkPerHour(level)).floor();
 
   Map<Bonus, double> bonuses() {
     final out = <Bonus, double>{};
