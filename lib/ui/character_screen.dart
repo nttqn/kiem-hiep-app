@@ -1321,6 +1321,9 @@ class _ItemDialogState extends State<ItemDialog> {
         if (it.glow > 0)
           Text(tr('Khai Quang {glow}: chỉ số gốc +{p0}%', {'glow': it.glow, 'p0': (glowPct(it.glow) * 100).round()}),
               style: bold.copyWith(fontSize: 13, color: const Color(goldItemColor))),
+        if (it.tien > 0)
+          Text(tr('Tiên phẩm {tien}: chỉ số gốc +{p0}%', {'tien': it.tien, 'p0': (tienBasePct * 100 * it.tien).round()}),
+              style: bold.copyWith(fontSize: 13, color: const Color(0xFF9FF0E0))),
         for (final e in it.bonus.entries)
           Text('${tr(e.key.label)} ${e.key.format(e.value)}',
               style: body.copyWith(fontSize: 13, color: const Color(0xFF8AC8FF))),

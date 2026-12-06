@@ -2483,6 +2483,7 @@
  "{rarityLabel} · {slotLabel} · Cấp {level}": "{rarityLabel} · {slotLabel} · Lv {level}",
  "Bộ {sName} ({p0}/7)": "{sName} set ({p0}/7)",
  "Khai Quang {glow}: chỉ số gốc +{p0}%": "Consecrate {glow}: base stats +{p0}%",
+ "Tiên phẩm {tien}: chỉ số gốc +{p0}%": "Immortal grade {tien}: base stats +{p0}%",
  "Lỗ khảm trống": "Empty socket",
  "Quy tắc Kênh Thế Giới": "World Chat rules",
  "• Mọi người chơi đều đọc được tin của bạn, kèm tên nhân vật, môn phái và cấp.\n• Mỗi người gửi một tin mỗi {inMinutes} phút, tối đa {chatMaxLen} chữ.\n• Không chửi bới, xúc phạm, quấy rối, phân biệt, nội dung người lớn, lừa đảo, quảng cáo hay để lộ thông tin cá nhân. Từ tục bị tự động che.\n• Chạm vào tin của người khác để Báo cáo hoặc Chặn. Tài khoản vi phạm sẽ bị cấm chat và tin bị xoá.\n• Tin cũ tự xoá sau {inDays} ngày.": "• Every player can read your messages, with your hero's name, sect and level.\n• One message every {inMinutes} minutes, up to {chatMaxLen} characters.\n• No swearing, insults, harassment, discrimination, adult content, scams, ads or sharing personal information. Bad words are masked automatically.\n• Tap someone else's message to Report or Block. Accounts that break the rules are muted and their messages removed.\n• Old messages are deleted after {inDays} days.",

@@ -2483,6 +2483,7 @@
  "{rarityLabel} · {slotLabel} · Cấp {level}": "{rarityLabel} · {slotLabel} · 等級 {level}",
  "Bộ {sName} ({p0}/7)": "{sName}套裝（{p0}/7）",
  "Khai Quang {glow}: chỉ số gốc +{p0}%": "開光 {glow}：基礎屬性 +{p0}%",
+ "Tiên phẩm {tien}: chỉ số gốc +{p0}%": "仙品 {tien}：基礎屬性 +{p0}%",
  "Lỗ khảm trống": "空鑲嵌孔",
  "Quy tắc Kênh Thế Giới": "世界頻道規則",
  "• Mọi người chơi đều đọc được tin của bạn, kèm tên nhân vật, môn phái và cấp.\n• Mỗi người gửi một tin mỗi {inMinutes} phút, tối đa {chatMaxLen} chữ.\n• Không chửi bới, xúc phạm, quấy rối, phân biệt, nội dung người lớn, lừa đảo, quảng cáo hay để lộ thông tin cá nhân. Từ tục bị tự động che.\n• Chạm vào tin của người khác để Báo cáo hoặc Chặn. Tài khoản vi phạm sẽ bị cấm chat và tin bị xoá.\n• Tin cũ tự xoá sau {inDays} ngày.": "• 所有玩家都能看到你的訊息，以及角色名稱、門派與等級。\n• 每人每 {inMinutes} 分鐘可發一則訊息，最多 {chatMaxLen} 字。\n• 禁止謾罵、侮辱、騷擾、歧視、成人內容、詐騙、廣告或洩露個人資訊。粗話會被自動遮蔽。\n• 點擊他人訊息可檢舉或封鎖。違規帳號將被禁言並刪除訊息。\n• 舊訊息會在 {inDays} 天後自動刪除。",
