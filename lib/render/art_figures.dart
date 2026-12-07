@@ -46,6 +46,7 @@ class HumanLook {
     this.aura = 0,
     this.brightGlow = false,
     this.starBlade = false,
+    this.plate = false,
   });
 
   final int skin, robe, trim, pants, hairColor;
@@ -71,6 +72,10 @@ class HumanLook {
 
   /// A ★10 weapon (1.32.1): a pulsing red glow and red sparks along it.
   final bool starBlade;
+
+  /// Giáp vảy (1.32.1): a level-80+ armour turns the cloth chest into
+  /// lamellar plates, the skirt keeping the sect's colour.
+  final bool plate;
 
   /// Worn gear look tiers, 0..[maxGearTier]; 0 draws the plain sect outfit.
   final int hat, armor, belt, boots, weaponTier;
@@ -107,6 +112,7 @@ class HeroGear {
     this.cape = false,
     this.divine = 0,
     this.starBlade = false,
+    this.plate = false,
   });
 
   factory HeroGear.of(Map<Slot, Item> equip, {bool hideHat = false, int divine = 0}) {
@@ -124,6 +130,7 @@ class HeroGear {
       cape: a != null && (gearTier(a) >= maxGearTier || a.rarity == Rarity.legend),
       divine: divine,
       starBlade: w != null && w.star >= maxStar,
+      plate: gearTier(a) >= maxGearTier,
     );
   }
 
@@ -139,6 +146,9 @@ class HeroGear {
   /// The weapon is at ★10 ([HumanLook.starBlade]).
   final bool starBlade;
 
+  /// Level-80+ armour ([HumanLook.plate]).
+  final bool plate;
+
   @override
   bool operator ==(Object other) =>
       other is HeroGear &&
@@ -151,10 +161,11 @@ class HeroGear {
       other.glow == glow &&
       other.cape == cape &&
       other.divine == divine &&
-      other.starBlade == starBlade;
+      other.starBlade == starBlade &&
+      other.plate == plate;
 
   @override
-  int get hashCode => Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine, starBlade);
+  int get hashCode => Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine, starBlade, plate);
 }
 
 /// Current flash (0..1) toward white applied to every colour, for hits.
@@ -1009,6 +1020,8 @@ HumanLook heroLook(Hanh h,
     aura: o != null && o.aura != 0 ? o.aura : (gear.divine >= 7 ? divineColor(gear.divine) : 0),
     brightGlow: gear.divine > 0,
     starBlade: gear.starBlade,
+    // An outfit keeps its own chest.
+    plate: o == null && gear.plate,
   );
 }
 

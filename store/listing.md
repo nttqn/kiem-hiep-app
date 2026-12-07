@@ -63,6 +63,7 @@ Hỗ trợ: trungsmail@gmail.com
 🧵 Tơ tằm bán giá cao hơn theo mỗi lần chuyển sinh, thêm nút Bán hết.
 ⭐ Bộ ★10: đủ 7 món ★10 thêm Công lực +5%, Sinh lực +5% và hào quang sao đỏ; vũ khí ★10 rực sáng đỏ.
 ✨ Trang bị Tiên phẩm hiện rõ dòng "chỉ số gốc +5% mỗi phẩm".
+🛡️ Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
 
 ## What's new (1.32.1, en-US)
 1.32.1
@@ -71,6 +72,7 @@ Hỗ trợ: trungsmail@gmail.com
 🧵 Silk sells for more with each rebirth, plus a Sell all button.
 ⭐ ★10 Set: all 7 pieces at ★10 add Attack +5%, HP +5% and a red star aura; a ★10 weapon glows red.
 ✨ Immortal-grade gear now shows its "base stats +5% per grade" line.
+🛡️ Level 80+ armour now shows as iron plate on your hero.
 
 ## 更新內容（1.32.1，zh-TW）
 1.32.1
@@ -79,6 +81,7 @@ Hỗ trợ: trungsmail@gmail.com
 🧵 蠶絲售價隨每次轉生提高，新增「全部賣出」。
 ⭐ ★10 套裝：7 件皆 ★10，攻擊 +5%、生命 +5%，並有紅星光環；★10 武器泛紅光。
 ✨ 仙品裝備現在顯示「基礎屬性每品 +5%」。
+🛡️ 80 級以上的鎧甲在角色身上顯示為鐵甲。
 
 ## 업데이트 내용 (1.32.1, ko-KR)
 1.32.1
@@ -87,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 🧵 실 판매가가 환생할 때마다 상승, 모두 판매 버튼 추가.
 ⭐ ★10 세트: 7부위 모두 ★10이면 공격력 +5%, 생명력 +5%, 붉은 별 오라. ★10 무기는 붉게 빛남.
 ✨ 선품 장비에 "선품마다 기본 능력치 +5%" 줄 표시.
+🛡️ 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 
 ## Có gì mới (bản 1.32.0, ≤ 500 ký tự)
 1.32.0

@@ -160,7 +160,7 @@ void drawChibi(Canvas c, HumanLook k,
   final bShoulder = const Offset(-5, -34);
   final bHand = k.zombie ? const Offset(13, -33) : Offset(-8 + swing, -21);
   _shape(c, _sleevePath(bShoulder, bHand, 3, 5.5),
-      _flat(shade(k.robe, -0.25)), ow: 2);
+      _flat(shade(k.plate ? _iron : k.robe, -0.25)), ow: 2);
   _hand(c, bHand + (k.zombie ? const Offset(2, 0) : const Offset(0, 2)), k.skin);
 
   // ---- robe skirt
@@ -198,18 +198,21 @@ void drawChibi(Canvas c, HumanLook k,
     ..quadraticBezierTo(-9.5, -30, -8.5, -37)
     ..close();
   _shape(c, torso, _lit(k.robe, const Rect.fromLTRB(-9, -40, 9, -24)));
+  if (k.plate) _lamellar(c, k, torso, skirt, waist);
   // Cross collar: undershirt V and lapel.
-  final v = Path()
-    ..moveTo(-1.5, -38.5)
-    ..lineTo(5.5, -38)
-    ..lineTo(2.5, -31)
-    ..close();
-  c.drawPath(v, _flat(0xFFF4ECDC));
-  c.drawLine(const Offset(-2.5, -38.5), const Offset(5, -27), _outline(3.6));
-  c.drawLine(const Offset(-2.5, -38.5), const Offset(5, -27),
-      _o
-        ..color = col(k.armor == 0 ? k.trim : _edge(k))
-        ..strokeWidth = 2.2);
+  if (!k.plate) {
+    final v = Path()
+      ..moveTo(-1.5, -38.5)
+      ..lineTo(5.5, -38)
+      ..lineTo(2.5, -31)
+      ..close();
+    c.drawPath(v, _flat(0xFFF4ECDC));
+    c.drawLine(const Offset(-2.5, -38.5), const Offset(5, -27), _outline(3.6));
+    c.drawLine(const Offset(-2.5, -38.5), const Offset(5, -27),
+        _o
+          ..color = col(k.armor == 0 ? k.trim : _edge(k))
+          ..strokeWidth = 2.2);
+  }
   if (k.armor >= 3) {
     // Hộ tâm kính: the round chest mirror.
     c.drawCircle(const Offset(-4, -30.5), 2.6, _outline(1.4));
@@ -262,7 +265,7 @@ void drawChibi(Canvas c, HumanLook k,
   final longW = k.weapon == Weapon.staff || k.weapon == Weapon.spear;
   if (longW) _chibiWeapon(c, k, hand, wAng, t);
   _shape(c, _sleevePath(const Offset(4, -34), hand, 3, 5.5),
-      _lit(k.robe, Rect.fromPoints(const Offset(4, -34), hand)), ow: 2);
+      _lit(k.plate ? _iron : k.robe, Rect.fromPoints(const Offset(4, -34), hand)), ow: 2);
   if (k.armor >= 2) _pauldron(c, k);
 
   if (!longW) _chibiWeapon(c, k, hand, wAng, t);
@@ -291,6 +294,58 @@ int _edge(HumanLook k) => switch (k.armor) {
       2 => _silver,
       _ => _gold,
     };
+
+/// Iron of the lamellar chest, and its scale lines.
+const int _iron = 0xFF7E8B9A;
+
+/// Giáp vảy ([HumanLook.plate]): rows of overlapping iron scales over the
+/// chest and a short fringe of them below the belt, a gold-edged collar.
+void _lamellar(Canvas c, HumanLook k, Path torso, Path skirt, double waist) {
+  final line = _o
+    ..color = col(shade(_iron, -0.6))
+    ..strokeWidth = 0.7;
+  final hi = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.6
+    ..color = col(0xFFE8EEF4).withValues(alpha: 0.7);
+  void scales(Path clip, Rect area, double top, double bottom) {
+    c.save();
+    c.clipPath(clip);
+    c.drawRect(area, _lit(_iron, area, light: 0.35, dark: 0.35));
+    var row = 0;
+    for (var y = top; y < bottom; y += 3.2, row++) {
+      for (var x = -12.0 + (row.isOdd ? 2.0 : 0); x < 12; x += 4.0) {
+        final s = Path()
+          ..moveTo(x - 2.0, y)
+          ..lineTo(x - 2.0, y + 2.0)
+          ..quadraticBezierTo(x, y + 4.0, x + 2.0, y + 2.0)
+          ..lineTo(x + 2.0, y);
+        c.drawPath(s, line);
+        c.drawLine(Offset(x - 0.9, y + 0.6), Offset(x - 0.9, y + 1.5), hi);
+      }
+    }
+    c.restore();
+  }
+
+  scales(torso, const Rect.fromLTRB(-10, -41, 10, -23), -37.5, -24);
+  // The fringe under the belt: a band of the skirt, cut to its edge.
+  final fringe = Path.combine(PathOperation.intersect, skirt,
+      Path()..addRect(Rect.fromLTRB(-waist - 4, -26, waist + 4, -19)));
+  scales(fringe, Rect.fromLTRB(-waist - 4, -26, waist + 4, -18), -26, -19);
+  c.drawPath(fringe, _outline(1.4));
+  c.drawPath(torso, _outline(1.8));
+  // Collar and the plates' gold rim.
+  c.drawLine(const Offset(-6.5, -36.8), const Offset(6.5, -36.8),
+      _o
+        ..color = col(_gold)
+        ..strokeWidth = 2);
+  c.drawLine(const Offset(-6.5, -36.8), const Offset(6.5, -36.8), _outline(0.6));
+  c.drawLine(Offset(-waist - 2.5, -19.4), Offset(waist + 2.5, -19.4),
+      _o
+        ..color = col(k.armor >= 4 ? _gold : _silver)
+        ..strokeWidth = 1.2);
+}
 
 /// Shoulder plate on the near arm, from armour tier 2.
 void _pauldron(Canvas c, HumanLook k) {
