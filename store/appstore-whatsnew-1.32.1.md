@@ -5,7 +5,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 
 ## Tiếng Việt (vi)
 
-Trang viên cấp 15, bày biện mới, bán tơ nhanh hơn
+★10 thức tỉnh, Trang viên cấp 15, giáp sắt
 • Trang viên mở tới cấp 15: thêm 2 ô ruộng (8 ô), nhà tằm chứa tới 22 giờ.
 • 5 món bày biện mới (cấp 11–15): công lực, sinh lực, phòng thủ, kỹ năng, sát thương chí mạng.
 • Tơ tằm bán giá cao hơn theo mỗi lần chuyển sinh, thêm nút Bán hết.
@@ -15,7 +15,7 @@ Trang viên cấp 15, bày biện mới, bán tơ nhanh hơn
 
 ## English (U.S.) (en-US)
 
-Estate level 15, new keepsakes, faster silk selling
+★10 Awakening, estate level 15, iron armour
 • The estate now goes to level 15: 2 more fields (8 in all), the silk house holds up to 22 hours.
 • 5 new keepsakes (levels 11–15): attack, HP, defence, skill power, crit damage.
 • Silk sells for more with each rebirth, plus a Sell all button.
@@ -25,7 +25,7 @@ Estate level 15, new keepsakes, faster silk selling
 
 ## 繁體中文 (zh-Hant)
 
-莊園 15 級、新擺設、蠶絲一鍵賣出
+★10 覺醒、莊園 15 級、鐵甲
 • 莊園開放至 15 級：多 2 塊田（共 8 塊），蠶房最多存 22 小時。
 • 5 件新擺設（11–15 級）：攻擊、生命、防禦、技能威力、暴擊傷害。
 • 蠶絲售價隨每次轉生提高，新增「全部賣出」。
@@ -35,7 +35,7 @@ Estate level 15, new keepsakes, faster silk selling
 
 ## 한국어 (ko)
 
-장원 15레벨, 새 장식, 실 일괄 판매
+★10 각성, 장원 15레벨, 철갑
 • 장원 15레벨까지 개방: 밭 2칸 추가(총 8칸), 누에집 최대 22시간 보관.
 • 새 장식 5종(11–15레벨): 공격력, 생명력, 방어력, 스킬 위력, 치명 피해.
 • 실 판매가가 환생할 때마다 상승, 모두 판매 버튼 추가.
