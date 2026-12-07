@@ -10,6 +10,7 @@ import '../core/mail.dart';
 import '../core/world_boss.dart';
 import 'cloud.dart';
 import 'language.dart';
+import 'save.dart';
 
 /// Hòm thư and Sự kiện: reads the gifts posted in `mail` and the boosts in
 /// `events` (Firebase console). No sign-in needed.
@@ -21,7 +22,14 @@ class MailService extends ChangeNotifier {
   MailService._();
   static final MailService instance = MailService._();
 
-  List<MailDef> mails = const [];
+  List<MailDef> _mails = const [];
+
+  /// Open mails for the hero playing now: one sent to a single character
+  /// slot (1.32.1) shows only while that slot is active.
+  List<MailDef> get mails {
+    final slot = SaveService.instance.active;
+    return [for (final m in _mails) if (m.slot < 0 || m.slot == slot) m];
+  }
 
   /// Every mail document as last heard, before the day and player filter.
   List<MailDef> get _all {
@@ -54,8 +62,8 @@ class MailService extends ChangeNotifier {
   Future<void> refresh() async {
     final dbg = debugMails;
     if (dbg != null) {
-      if (!identical(mails, dbg)) {
-        mails = dbg;
+      if (!identical(_mails, dbg)) {
+        _mails = dbg;
         notifyListeners();
       }
       return;
@@ -105,7 +113,7 @@ class MailService extends ChangeNotifier {
   void _filter() {
     final today = vnDayKey();
     final uid = CloudSave.instance.user?.uid;
-    mails = [
+    _mails = [
       for (final m in _all)
         if (m.openOn(today) && (m.uid.isEmpty || m.uid == uid)) m,
     ]..sort((a, b) => b.from.compareTo(a.from));

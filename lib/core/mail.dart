@@ -14,6 +14,9 @@ import 'i18n.dart';
 /// Ngọc, 1.13.1), `souls` (Hung Thú Tinh Phách, 1.28.1). 1.22: `title_zh_Hant` / `body_zh_Hant` for players in
 /// that language, and `lang` (`"vi"`, `"zh_Hant"`) to post a gift to one
 /// language only. One document stays one gift whatever the language.
+/// 1.32.1: `uid` may be a whole leaderboard row id, `<uid>_<slot>`, to
+/// send to one character only; older apps compare it whole with the
+/// account and so show it to no one.
 class MailDef {
   const MailDef({
     required this.id,
@@ -33,6 +36,7 @@ class MailDef {
     this.jade = 0,
     this.souls = 0,
     this.uid = '',
+    this.slot = -1,
     this.card = 0,
   });
 
@@ -42,6 +46,9 @@ class MailDef {
   /// Only for this account (its Firebase uid, the part of a leaderboard row
   /// id before "_"); empty for everyone. Days of Nguyệt thẻ given (1.8.0).
   final String uid;
+
+  /// The one character slot it is for (0-based, as in a row id), or -1.
+  final int slot;
   final int card;
 
   /// Open on Vietnam day [day].
@@ -80,6 +87,14 @@ class MailDef {
     }
 
     final body = localField(m, 'body');
+    var uid = m['uid'] is String ? (m['uid'] as String).trim() : '';
+    var slot = -1;
+    // Firebase uids have no "_": a trailing _N is the slot of a row id.
+    final row = RegExp(r'^([A-Za-z0-9]+)_(\d)$').firstMatch(uid);
+    if (row != null) {
+      uid = row.group(1)!;
+      slot = int.parse(row.group(2)!);
+    }
     return MailDef(
       id: id,
       title: title.trim(),
@@ -97,7 +112,8 @@ class MailDef {
       mpPots: n('mpPots', 999),
       jade: n('jade', 200),
       souls: n('souls', 20),
-      uid: m['uid'] is String ? (m['uid'] as String).trim() : '',
+      uid: uid,
+      slot: slot,
       card: n('card', 90),
     );
   }
