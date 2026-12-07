@@ -2746,13 +2746,22 @@ class HeroData {
 
   int manualLevel(String key) => manualLevelOf(manualPagesOf(key));
 
-  void addManualPage(String key, [int n = 1]) => manualPages[key] = manualPagesOf(key) + n;
+  /// Adds [n] pages to school [key]; those past [manualFullPages] turn into
+  /// [sparePageCoins] cống hiến each (1.32.1).
+  void addManualPage(String key, [int n = 1]) {
+    final keep = math.min(n, math.max(0, manualFullPages - manualPagesOf(key)));
+    if (keep > 0) manualPages[key] = manualPagesOf(key) + keep;
+    sectCoins += (n - keep) * sparePageCoins;
+  }
 
-  /// A random page for one of the hero's skills; returns its name.
+  /// A random page for one of the hero's skills, to a school not yet full
+  /// while there is one; returns its name, and what a spare one became.
   String gainManualPage(math.Random rng) {
-    final key = rollManualPage(sect, rng);
+    final key = rollManualPage(sect, rng, manualPagesOf);
+    final spare = manualPagesOf(key) >= manualFullPages;
     addManualPage(key);
-    return manualPageName(sect, key);
+    final name = manualPageName(sect, key);
+    return spare ? tr('{name} (đã đủ): +{coins} cống hiến', {'name': name, 'coins': sparePageCoins}) : name;
   }
 
   ManualKind? manualOf(String skillId) {
@@ -4054,6 +4063,19 @@ class HeroData {
       (manual[1] as Map).forEach((k, v) {
         if (v is int && v >= 0 && v < ManualKind.values.length) h.manualOn['$k'] = v;
       });
+      // 1.32.1: pages saved past a full school turn into cống hiến once.
+      var spare = 0;
+      h.manualPages.updateAll((k, v) {
+        if (v <= manualFullPages) return v;
+        spare += v - manualFullPages;
+        return manualFullPages;
+      });
+      if (spare > 0) {
+        h.sectCoins += spare * sparePageCoins;
+        h.notices.add(Notice(
+            tr('{n} trang bí kíp thừa đổi thành {coins} cống hiến', {'n': spare, 'coins': spare * sparePageCoins}),
+            color: 0xFFC88CFF));
+      }
     }
     final fish = m['fish'];
     if (fish is List && fish.length == 5) {

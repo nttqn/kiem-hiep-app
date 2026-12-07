@@ -3979,5 +3979,7 @@
  "★10 thức tỉnh: {line}": "★10 Awakening: {line}",
  "Bộ ★10 ({n}/7)": "★10 Set ({n}/7)",
  "{at} món: {line}": "{at} pieces: {line}",
- ", hào quang sao đỏ": ", red star aura"
+ ", hào quang sao đỏ": ", red star aura",
+ "{name} (đã đủ): +{coins} cống hiến": "{name} (full): +{coins} contribution",
+ "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "{n} spare manual pages turned into {coins} contribution"
 }

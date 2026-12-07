@@ -346,6 +346,8 @@ Future<String?> pickManualPage(BuildContext context, HeroData h) {
                           label: '${tr(manualKinds[k]!.name)} ${h.manualPagesOf(manualKey(sect.skills[i].id, k))}',
                           small: true,
                           color: const Color(0xFF5A3A7A),
+                          // A full school takes no more pages.
+                          enabled: h.manualPagesOf(manualKey(sect.skills[i].id, k)) < manualFullPages,
                           onTap: () => Navigator.pop(ctx, manualKey(sect.skills[i].id, k)),
                         ),
                       ),

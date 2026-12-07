@@ -12,6 +12,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món, đủ 7 có hào quang sao đỏ; vũ khí ★10 sáng đỏ.
 • Trang bị Tiên phẩm hiện rõ dòng chỉ số gốc +5% mỗi phẩm.
 • Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
+• Trang bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi thành cống hiến.
 
 ## English (U.S.) (en-US)
 
@@ -22,6 +23,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • Each ★10 piece awakens its own line; ★10 Set bonuses at 3/5/7 pieces (7: red star aura); ★10 weapons glow red.
 • Immortal-grade gear now shows its base stats +5% per grade line.
 • Level 80+ armour now shows as iron plate on your hero.
+• Manual pages go to schools not yet full; spare pages turn into contribution.
 
 ## 繁體中文 (zh-Hant)
 
@@ -32,6 +34,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 每件 ★10 覺醒專屬屬性；★10 套裝 3/5/7 件分段加成（7 件：紅星光環）；★10 武器泛紅光。
 • 仙品裝備現在顯示基礎屬性每品 +5%。
 • 80 級以上的鎧甲在角色身上顯示為鐵甲。
+• 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
 
 ## 한국어 (ko)
 
@@ -42,3 +45,4 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • ★10 장비마다 고유 각성 능력, ★10 세트 3/5/7부위 단계 보너스(7부위: 붉은 별 오라), ★10 무기는 붉게 빛남.
 • 선품 장비에 선품마다 기본 능력치 +5% 줄 표시.
 • 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
+• 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.

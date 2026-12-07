@@ -3979,5 +3979,7 @@
  "★10 thức tỉnh: {line}": "★10 각성: {line}",
  "Bộ ★10 ({n}/7)": "★10 세트 ({n}/7)",
  "{at} món: {line}": "{at}부위: {line}",
- ", hào quang sao đỏ": ", 붉은 별 오라"
+ ", hào quang sao đỏ": ", 붉은 별 오라",
+ "{name} (đã đủ): +{coins} cống hiến": "{name} (완성): 공헌 +{coins}",
+ "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "남는 비급 {n}장이 공헌 {coins}(으)로 전환"
 }

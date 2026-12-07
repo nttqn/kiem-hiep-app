@@ -58,39 +58,43 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1
-🏡 Trang viên mở tới cấp 15: thêm 2 ô ruộng (8 ô), nhà tằm chứa tới 22 giờ.
-🏺 5 món bày biện mới (cấp 11–15): công lực, sinh lực, phòng thủ, kỹ năng, ST chí mạng.
-🧵 Tơ tằm bán giá cao hơn theo mỗi lần chuyển sinh, thêm nút Bán hết.
+🏡 Trang viên lên cấp 15: 8 ô ruộng, nhà tằm chứa tới 22 giờ.
+🏺 5 món bày biện mới (cấp 11–15).
+🧵 Tơ tằm bán giá cao hơn theo chuyển sinh, thêm nút Bán hết.
 ⭐ Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món, đủ 7 có hào quang sao đỏ; vũ khí ★10 sáng đỏ.
 ✨ Trang bị Tiên phẩm hiện rõ dòng "chỉ số gốc +5% mỗi phẩm".
 🛡️ Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
+📜 Trang bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi thành cống hiến.
 
 ## What's new (1.32.1, en-US)
 1.32.1
-🏡 Estate now goes to level 15: 2 more fields (8 in all), the silk house holds up to 22 hours.
-🏺 5 new keepsakes (levels 11–15): attack, HP, defence, skill power, crit damage.
+🏡 Estate up to level 15: 8 fields, the silk house holds 22 hours.
+🏺 5 new keepsakes (levels 11–15).
 🧵 Silk sells for more with each rebirth, plus a Sell all button.
 ⭐ Each ★10 piece awakens its own line; ★10 Set bonuses at 3/5/7 pieces (7: red star aura); ★10 weapons glow red.
 ✨ Immortal-grade gear now shows its "base stats +5% per grade" line.
 🛡️ Level 80+ armour now shows as iron plate on your hero.
+📜 Manual pages go to schools not yet full; spare pages turn into contribution.
 
 ## 更新內容（1.32.1，zh-TW）
 1.32.1
-🏡 莊園開放至 15 級：多 2 塊田（共 8 塊），蠶房最多存 22 小時。
-🏺 5 件新擺設（11–15 級）：攻擊、生命、防禦、技能威力、暴擊傷害。
+🏡 莊園開放至 15 級：共 8 塊田，蠶房最多存 22 小時。
+🏺 5 件新擺設（11–15 級）。
 🧵 蠶絲售價隨每次轉生提高，新增「全部賣出」。
 ⭐ 每件 ★10 覺醒專屬屬性；★10 套裝 3/5/7 件分段加成（7 件：紅星光環）；★10 武器泛紅光。
 ✨ 仙品裝備現在顯示「基礎屬性每品 +5%」。
 🛡️ 80 級以上的鎧甲在角色身上顯示為鐵甲。
+📜 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
 
 ## 업데이트 내용 (1.32.1, ko-KR)
 1.32.1
-🏡 장원 15레벨까지 개방: 밭 2칸 추가(총 8칸), 누에집 최대 22시간 보관.
-🏺 새 장식 5종(11–15레벨): 공격력, 생명력, 방어력, 스킬 위력, 치명 피해.
+🏡 장원 15레벨까지 개방: 밭 총 8칸, 누에집 최대 22시간 보관.
+🏺 새 장식 5종(11–15레벨).
 🧵 실 판매가가 환생할 때마다 상승, 모두 판매 버튼 추가.
 ⭐ ★10 장비마다 고유 각성 능력, ★10 세트 3/5/7부위 단계 보너스(7부위: 붉은 별 오라), ★10 무기는 붉게 빛남.
 ✨ 선품 장비에 "선품마다 기본 능력치 +5%" 줄 표시.
 🛡️ 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
+📜 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.
 
 ## Có gì mới (bản 1.32.0, ≤ 500 ký tự)
 1.32.0

@@ -138,11 +138,30 @@ String manualEffect(SkillDef s, ManualKind k, int lv, Hanh hanh) {
   };
 }
 
-/// A random page for one of [sect]'s active skills.
-String rollManualPage(SectDef sect, math.Random rng) {
-  final idx = manualSkills(sect);
-  final s = sect.skills[idx[rng.nextInt(idx.length)]];
-  final kinds = manualKindsFor(s);
+/// Pages that bring a school to [maxManualLevel]; more add nothing.
+const int manualFullPages = 15;
+
+/// Cống hiến a page beyond a full school turns into (1.32.1): a quarter of
+/// a chosen page at Tàng Kinh Các, so buying pages to turn back never pays.
+/// Before, spare pages piled up doing nothing and players asked for them.
+const int sparePageCoins = 20;
+
+/// A random page for one of [sect]'s active skills. With [pagesOf] (1.32.1)
+/// it goes to a school not yet full while there is one: a skill first,
+/// then one of its open schools; once every school is full, any.
+String rollManualPage(SectDef sect, math.Random rng, [int Function(String key)? pagesOf]) {
+  bool open(String id, ManualKind k) => pagesOf == null || pagesOf(manualKey(id, k)) < manualFullPages;
+  final all = [for (final i in manualSkills(sect)) sect.skills[i]];
+  final withRoom = [
+    for (final s in all)
+      if (manualKindsFor(s).any((k) => open(s.id, k))) s,
+  ];
+  final pool = withRoom.isEmpty ? all : withRoom;
+  final s = pool[rng.nextInt(pool.length)];
+  final kinds = [
+    for (final k in manualKindsFor(s))
+      if (withRoom.isEmpty || open(s.id, k)) k,
+  ];
   return manualKey(s.id, kinds[rng.nextInt(kinds.length)]);
 }
 
