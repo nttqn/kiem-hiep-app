@@ -13,6 +13,9 @@ import '../core/realm.dart';
 import '../core/scenery.dart';
 import '../core/sects.dart';
 import '../core/world.dart';
+import '../core/arena.dart' show ArenaRival;
+import '../core/hero_look.dart' show lookItems;
+import '../core/star_up.dart' show fullMaxStars;
 import 'art_chibi.dart';
 import 'art_figures.dart';
 import 'art_fx.dart';
@@ -34,6 +37,11 @@ double mobTop(MobDef d) => switch (d.body) {
       Body.brute => 72,
     } *
     d.size;
+
+/// Whether another player's copy wears Bộ ★10, read once from their board
+/// look and remembered.
+final Expando<bool> _rivalStarsMemo = Expando();
+bool _rivalStars(ArenaRival r) => _rivalStarsMemo[r] ??= fullMaxStars(lookItems(r.look));
 
 class WorldRenderer {
   /// Dev build only: no damage numbers or monster bars (clean thumbnails).
@@ -406,6 +414,8 @@ class WorldRenderer {
         drawMount(c, mount, walk: m.walk, moving: m.moving, t: t);
         c.translate(0, -mountSeatOf(mount));
       }
+      final stars = !dying && _rivalStars(rival);
+      if (stars) drawStarAura(c, t, front: false);
       drawChibi(c, rivalLook(rival),
           walk: m.walk,
           moving: m.moving && mount == null,
@@ -413,6 +423,7 @@ class WorldRenderer {
           cast: d.ranged,
           t: t,
           hurt: dying);
+      if (stars) drawStarAura(c, t, front: true);
     } else if (!(liteGraphics &&
         MobSprites.baked(d) &&
         sprites.draw(c, d,
@@ -469,6 +480,8 @@ class WorldRenderer {
       drawMount(c, mount, walk: p.walk, moving: p.moving, t: t);
       c.translate(0, -mountSeatOf(mount));
     }
+    final stars = fullMaxStars(h.equip.values);
+    if (stars) drawStarAura(c, t, front: false);
     drawChibi(c, lookOfHero(h),
         walk: p.walk,
         // A rider sits still while the mount runs.
@@ -477,6 +490,7 @@ class WorldRenderer {
         cast: h.sect.basic.name == 'ranged',
         t: t,
         hurt: p.hurt > 0.05 || !p.alive);
+    if (stars) drawStarAura(c, t, front: true);
     setTint();
     c.restore();
   }
@@ -659,12 +673,15 @@ class WorldRenderer {
       drawMount(c, mount, walk: a.walk, moving: a.moving, t: t);
       c.translate(0, -mountSeatOf(mount));
     }
+    final stars = ally != null && _rivalStars(ally);
+    if (stars) drawStarAura(c, t + 1.3, front: false);
     drawChibi(c, ally != null ? rivalLook(ally) : companionLook(d!, a.bond),
         walk: a.walk,
         moving: a.moving && mount == null,
         attack: a.attackAnim,
         cast: a.sect.basic == BasicKind.ranged,
         t: t + 1.3);
+    if (stars) drawStarAura(c, t + 1.3, front: true);
     c.restore();
   }
 

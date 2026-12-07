@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kiem_hiep/core/activity.dart';
 import 'package:kiem_hiep/core/battle_pass.dart';
+import 'package:kiem_hiep/core/clock.dart';
 import 'package:kiem_hiep/core/costumes.dart';
 import 'package:kiem_hiep/core/guide.dart';
 import 'package:kiem_hiep/core/hanh.dart';
@@ -19,6 +20,12 @@ const _day = '20261130'; // season 1, its fourth week
 const _next = '20261214'; // season 2
 
 void main() {
+  // Claims roll the season by today's clock: pin it inside season 1, or the
+  // tests break once season 1 is over (they did on 2026-12-07).
+  final realClock = GameClock.deviceMs;
+  setUp(() => GameClock.deviceMs = () => DateTime.utc(2026, 11, 30, 5).millisecondsSinceEpoch);
+  tearDown(() => GameClock.deviceMs = realClock);
+
   test('seasons are four Săn quái weeks from Monday 9/11', () {
     expect(passSeasonOf('20261026'), 0, reason: 'not open yet');
     expect(passSeasonOf('20261108'), 0);

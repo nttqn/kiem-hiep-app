@@ -509,6 +509,22 @@ class ItemTile extends StatelessWidget {
                   ),
                 ),
               ),
+            if (it != null && it.star >= maxStar)
+              // ★10 (1.32.1): a red rim with a glow inside, still (no timer).
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(starHighColor), width: 1.8),
+                      gradient: RadialGradient(
+                        colors: [const Color(starHighColor).withValues(alpha: 0), const Color(starHighColor).withValues(alpha: 0.38)],
+                        stops: const [0.55, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             if (it != null && it.plus > 0)
               Positioned(
                 right: 3,

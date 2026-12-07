@@ -17,6 +17,52 @@ int rebirthColor(int n) => const [
       0xFFFFD34A,
     ][(n - 1).clamp(0, 4)];
 
+/// Bộ ★10 (1.32.1): ten red stars circling the chest. Drawn twice around the
+/// figure: [front] false before it (the far half, dimmer, and a soft red
+/// glow), true after it (the near half), so the ring passes behind the body.
+/// The origin is the figure's feet, after any mount seat.
+void drawStarAura(Canvas c, double t, {required bool front}) {
+  const colr = Color(starHighColor);
+  const n = 10;
+  const cy = -40.0, rx = 34.0, ry = 10.0;
+  final orbit = Rect.fromCenter(center: const Offset(0, cy), width: rx * 2, height: ry * 2);
+  if (!front) {
+    c.drawOval(Rect.fromCenter(center: const Offset(0, cy), width: 80, height: 44),
+        Paint()
+          ..color = colr.withValues(alpha: 0.14 + 0.05 * math.sin(t * 3))
+          ..maskFilter = softBlur(12));
+    // The far half of the orbit, faint.
+    c.drawArc(orbit, math.pi, math.pi, false, Paint()
+      ..color = colr.withValues(alpha: 0.3)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1);
+  } else {
+    c.drawArc(orbit, 0, math.pi, false, Paint()
+      ..color = colr.withValues(alpha: 0.6)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.3);
+  }
+  final paint = Paint();
+  for (var i = 0; i < n; i++) {
+    final a = t * 1.1 + i * math.pi * 2 / n;
+    final depth = math.sin(a); // > 0: in front of the body
+    if ((depth > 0) != front) continue;
+    final p = Offset(math.cos(a) * rx, cy + depth * ry);
+    final r = 4.2 + depth * 1.2;
+    final star = Path();
+    for (var k = 0; k < 10; k++) {
+      final rr = k.isEven ? r : r * 0.45;
+      final ang = -math.pi / 2 + k * math.pi / 5 + t * 2;
+      final q = p + Offset(math.cos(ang) * rr, math.sin(ang) * rr);
+      k == 0 ? star.moveTo(q.dx, q.dy) : star.lineTo(q.dx, q.dy);
+    }
+    star.close();
+    paint.color = colr.withValues(alpha: front ? 0.95 : 0.5);
+    c.drawPath(star, paint);
+    if (front) c.drawCircle(p, r * 0.35, paint..color = const Color(0xFFFFE0D0));
+  }
+}
+
 /// The aura under a reborn hero, drawn at the feet before the figure: a
 /// pillar of soft light, a turning ring of runes and rising motes. It grows
 /// with each rebirth.

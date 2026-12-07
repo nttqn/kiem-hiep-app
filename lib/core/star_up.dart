@@ -40,9 +40,21 @@ const starStoneCost = [10, 20, 35, 55, 80, 100, 125, 150, 180, 220];
 const starSoulCost = [0, 0, 0, 2, 4, 5, 6, 7, 8, 10];
 int starGoldCost(int star) => 500000 * (star + 1);
 
-/// The star lines of every worn item.
+/// Bộ ★10 (1.32.1): every slot worn at ★[maxStar] adds this on top, and
+/// the hero wears a ring of red stars (art_fx drawStarAura). ★10 used to be
+/// only the last step of the same climb.
+const starFullSetBonus = <Bonus, double>{Bonus.atkPct: 0.05, Bonus.hpPct: 0.05};
+
+/// Worn pieces at ★[maxStar].
+int maxStarPieces(Iterable<Item> worn) => worn.where((it) => it.star >= maxStar).length;
+
+/// Every slot filled with a ★[maxStar] piece.
+bool fullMaxStars(Iterable<Item> worn) => maxStarPieces(worn) >= Slot.values.length;
+
+/// The star lines of every worn item, and the Bộ ★10 bonus.
 Map<Bonus, double> starBonuses(Iterable<Item> worn) {
   final out = <Bonus, double>{};
+  if (fullMaxStars(worn)) out.addAll(starFullSetBonus);
   for (final it in worn) {
     if (it.star <= 0) continue;
     final l = starLines[it.slot]!;
