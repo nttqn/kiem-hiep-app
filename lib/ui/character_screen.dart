@@ -1302,17 +1302,26 @@ class _ItemDialogState extends State<ItemDialog> {
     ];
   }
 
-  /// Bộ ★10: lit red once all seven worn pieces are ★10, grey before.
-  Widget _maxStarSetLine() {
+  static const _offStar = Color(0xFF9A8A7A);
+
+  /// ★10 thức tỉnh: the piece's own line, red once it is ★10, grey on the
+  /// way (from ★6) so the goal shows.
+  Widget _awakenLine(Item it) => Text(
+      tr('★10 thức tỉnh: {line}', {'line': bonusText(starAwaken[it.slot]!)}),
+      style: bold.copyWith(fontSize: 12.5, color: it.star >= maxStar ? const Color(starHighColor) : _offStar));
+
+  /// Bộ ★10: each tier lit red once that many worn pieces are ★10.
+  List<Widget> _maxStarSetLines() {
     final n = maxStarPieces(h.equip.values);
-    final on = n >= Slot.values.length;
-    return Text(
-        tr('Bộ ★10 ({n}/7): Công lực +{p0}%, Sinh lực +{p1}%, hào quang sao đỏ', {
-          'n': n,
-          'p0': (starFullSetBonus[Bonus.atkPct]! * 100).round(),
-          'p1': (starFullSetBonus[Bonus.hpPct]! * 100).round(),
-        }),
-        style: bold.copyWith(fontSize: 12.5, color: on ? const Color(starHighColor) : const Color(0xFF9A8A7A)));
+    return [
+      Text(tr('Bộ ★10 ({n}/7)', {'n': n}),
+          style: bold.copyWith(fontSize: 12.5, color: n >= starSetTiers.first.$1 ? const Color(starHighColor) : _offStar)),
+      for (final (at, m) in starSetTiers)
+        Text(
+            '  ${tr('{at} món: {line}', {'at': at, 'line': bonusText(m)})}'
+            '${at >= Slot.values.length ? tr(', hào quang sao đỏ') : ''}',
+            style: bold.copyWith(fontSize: 12, color: n >= at ? const Color(starHighColor) : _offStar)),
+    ];
   }
 
   Widget _statsBlock(Item it, Color rc, String where) {
@@ -1331,7 +1340,8 @@ class _ItemDialogState extends State<ItemDialog> {
               style: bold.copyWith(fontSize: 13)),
         if (it.star > 0)
           Text('★ ${starLines[it.slot]!.at(it.star)}', style: bold.copyWith(fontSize: 13, color: const Color(0xFFFFD34A))),
-        if (it.star >= maxStar) _maxStarSetLine(),
+        if (it.star > starLowMax) _awakenLine(it),
+        if (it.star >= maxStar) ..._maxStarSetLines(),
         if (it.glow > 0)
           Text(tr('Khai Quang {glow}: chỉ số gốc +{p0}%', {'glow': it.glow, 'p0': (glowPct(it.glow) * 100).round()}),
               style: bold.copyWith(fontSize: 13, color: const Color(goldItemColor))),

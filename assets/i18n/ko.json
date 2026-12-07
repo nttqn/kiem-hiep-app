@@ -3975,5 +3975,9 @@
  "Vé {p0}": "{p0} 입장권",
  "{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.": "{p0}냥: 금지에서 {p1}분 수련, 안에 있는 시간만 차감. 몬스터 증가, 경험치 x1.5, 마제는 60초 후 부활.",
  "Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng": "오늘 구매 {p0}/{p1} · 보유 {p2}냥",
- "Mua và vào": "구매 후 입장"
+ "Mua và vào": "구매 후 입장",
+ "★10 thức tỉnh: {line}": "★10 각성: {line}",
+ "Bộ ★10 ({n}/7)": "★10 세트 ({n}/7)",
+ "{at} món: {line}": "{at}부위: {line}",
+ ", hào quang sao đỏ": ", 붉은 별 오라"
 }

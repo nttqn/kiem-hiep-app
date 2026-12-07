@@ -40,9 +40,28 @@ const starStoneCost = [10, 20, 35, 55, 80, 100, 125, 150, 180, 220];
 const starSoulCost = [0, 0, 0, 2, 4, 5, 6, 7, 8, 10];
 int starGoldCost(int star) => 500000 * (star + 1);
 
-/// Bộ ★10 (1.32.1): every slot worn at ★[maxStar] adds this on top, and
-/// the hero wears a ring of red stars (art_fx drawStarAura). ★10 used to be
-/// only the last step of the same climb.
+/// ★10 thức tỉnh (1.32.1): a piece reaching ★[maxStar] wakes a line of its
+/// slot's own, about five ordinary stars' worth. ★10 used to be only the
+/// last step of the same climb (+4% base, half a line) for 220 Tinh Thạch
+/// and 10 Tinh Phách, and players found it not worth it.
+const starAwaken = <Slot, Map<Bonus, double>>{
+  Slot.weapon: {Bonus.skillDmg: 0.10},
+  Slot.hat: {Bonus.hpPct: 0.06},
+  Slot.armor: {Bonus.defPct: 0.08, Bonus.hpPct: 0.03},
+  Slot.belt: {Bonus.hpPct: 0.06},
+  Slot.boots: {Bonus.aspd: 0.03},
+  Slot.amulet: {Bonus.critDmg: 0.12},
+  Slot.ring: {Bonus.atkPct: 0.06},
+};
+
+/// Bộ ★10 (1.32.1): worn ★[maxStar] pieces add each tier they reach, so the
+/// set pays on the way and not only at seven. The last tier also gives the
+/// hero a ring of red stars (art_fx drawStarAura).
+const starSetTiers = <(int, Map<Bonus, double>)>[
+  (3, {Bonus.atkPct: 0.02, Bonus.hpPct: 0.02}),
+  (5, {Bonus.atkPct: 0.02, Bonus.hpPct: 0.02}),
+  (7, starFullSetBonus),
+];
 const starFullSetBonus = <Bonus, double>{Bonus.atkPct: 0.05, Bonus.hpPct: 0.05};
 
 /// Worn pieces at ★[maxStar].
@@ -51,14 +70,20 @@ int maxStarPieces(Iterable<Item> worn) => worn.where((it) => it.star >= maxStar)
 /// Every slot filled with a ★[maxStar] piece.
 bool fullMaxStars(Iterable<Item> worn) => maxStarPieces(worn) >= Slot.values.length;
 
-/// The star lines of every worn item, and the Bộ ★10 bonus.
+/// The star lines of every worn item, their ★10 thức tỉnh lines and the
+/// Bộ ★10 tiers reached.
 Map<Bonus, double> starBonuses(Iterable<Item> worn) {
   final out = <Bonus, double>{};
-  if (fullMaxStars(worn)) out.addAll(starFullSetBonus);
+  void add(Map<Bonus, double> m) => m.forEach((b, v) => out[b] = (out[b] ?? 0) + v);
+  final n = maxStarPieces(worn);
+  for (final (at, m) in starSetTiers) {
+    if (n >= at) add(m);
+  }
   for (final it in worn) {
     if (it.star <= 0) continue;
     final l = starLines[it.slot]!;
     out[l.bonus] = (out[l.bonus] ?? 0) + l.per * starLineUnits(it.star);
+    if (it.star >= maxStar) add(starAwaken[it.slot]!);
   }
   return out;
 }

@@ -3975,5 +3975,9 @@
  "Vé {p0}": "{p0} ticket",
  "{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.": "{p0} gold: {p1} minutes of training in the Forbidden Sea, counted only while inside. Denser monsters, EXP x1.5, the Demon Emperor returns after 60 seconds.",
  "Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng": "Bought today {p0}/{p1} · You have {p2} gold",
- "Mua và vào": "Buy and enter"
+ "Mua và vào": "Buy and enter",
+ "★10 thức tỉnh: {line}": "★10 Awakening: {line}",
+ "Bộ ★10 ({n}/7)": "★10 Set ({n}/7)",
+ "{at} món: {line}": "{at} pieces: {line}",
+ ", hào quang sao đỏ": ", red star aura"
 }

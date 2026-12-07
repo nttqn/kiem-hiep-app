@@ -42,14 +42,35 @@ void main() {
     expect(maxStarPieces(six.equip.values), 6);
     expect(fullMaxStars(six.equip.values), isFalse);
     expect(fullMaxStars(seven.equip.values), isTrue);
-    // The seventh piece's own ★9 → ★10 step is in both; the set adds 5%.
+    // The seventh piece (the ring) adds its half line, its thức tỉnh
+    // line and the 7-piece tier.
     final lines6 = starBonuses(six.equip.values), lines7 = starBonuses(seven.equip.values);
     final ring = starLines[Slot.ring]!;
     final hp = starLines[Slot.hat]!;
-    expect(lines7[Bonus.atkPct]! - lines6[Bonus.atkPct]!, closeTo(0.05 + ring.per * 0.5, 1e-9));
-    expect(lines7[Bonus.hpPct]! - lines6[Bonus.hpPct]!, closeTo(0.05, 1e-9), reason: 'hat and belt not the 7th slot');
+    expect(lines7[Bonus.atkPct]! - lines6[Bonus.atkPct]!, closeTo(0.05 + ring.per * 0.5 + starAwaken[Slot.ring]![Bonus.atkPct]!, 1e-9));
+    expect(lines7[Bonus.hpPct]! - lines6[Bonus.hpPct]!, closeTo(0.05, 1e-9), reason: 'the ring gives no HP');
     expect(hp.bonus, Bonus.hpPct);
     expect(seven.allBonuses()[Bonus.atkPct]! - six.allBonuses()[Bonus.atkPct]!, greaterThan(0.05));
+  });
+
+  test('one ★10 piece wakes its line; 3 and 5 pieces reach their tiers', () {
+    final none = starBonuses(_hero(0).equip.values), one = starBonuses(_hero(1).equip.values);
+    // _hero(1): only the weapon (slot 0) is ★10.
+    final w = starLines[Slot.weapon]!;
+    expect(one[Bonus.skillDmg]! - none[Bonus.skillDmg]!, closeTo(w.per * 0.5 + 0.10, 1e-9));
+    expect(one[Bonus.atkPct] ?? 0, closeTo(none[Bonus.atkPct] ?? 0, 1e-9), reason: 'no tier at one piece');
+    double atk(int n) => starBonuses(_hero(n).equip.values)[Bonus.atkPct] ?? 0;
+    double hp(int n) => starBonuses(_hero(n).equip.values)[Bonus.hpPct] ?? 0;
+    // Slots 0..6: weapon, hat, armor, belt, boots, amulet, ring.
+    expect(Slot.values.map((s) => s.name).toList(), ['weapon', 'hat', 'armor', 'belt', 'boots', 'amulet', 'ring']);
+    // Third piece (armor): its awaken hp 3% plus the 3-piece tier 2% / 2%.
+    expect(atk(3) - atk(2), closeTo(0.02, 1e-9));
+    expect(hp(3) - hp(2), closeTo(0.02 + 0.03, 1e-9));
+    // Fifth piece (boots): the 5-piece tier.
+    expect(atk(5) - atk(4), closeTo(0.02, 1e-9));
+    expect(hp(5) - hp(4), closeTo(0.02, 1e-9));
+    // A full set: tiers 9% / 9% over none, plus ring 6% / hat, belt 6% each, armor 3%.
+    expect(atk(7) - atk(0), closeTo(0.09 + 0.06 + starLines[Slot.ring]!.per * 0.5, 1e-9));
   });
 
   test("another player's look tells whether they wear the set", () {

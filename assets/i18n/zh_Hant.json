@@ -3975,5 +3975,9 @@
  "Vé {p0}": "{p0}門票",
  "{p0} lượng: {p1} phút luyện công trong Cấm Địa, chỉ tính thời gian ở bên trong. Quái dày hơn, kinh nghiệm x1.5, Ma Đế hồi sinh sau 60 giây.": "{p0} 兩：於禁地修煉 {p1} 分鐘，僅計算身處其中的時間。妖魔更密，經驗 x1.5，魔帝 60 秒後重生。",
  "Hôm nay đã mua {p0}/{p1} vé · Đang có {p2} lượng": "今日已購 {p0}/{p1} · 持有 {p2} 兩",
- "Mua và vào": "購買並進入"
+ "Mua và vào": "購買並進入",
+ "★10 thức tỉnh: {line}": "★10 覺醒：{line}",
+ "Bộ ★10 ({n}/7)": "★10 套裝（{n}/7）",
+ "{at} món: {line}": "{at} 件：{line}",
+ ", hào quang sao đỏ": "、紅星光環"
 }

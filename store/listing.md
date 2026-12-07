@@ -61,7 +61,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏡 Trang viên mở tới cấp 15: thêm 2 ô ruộng (8 ô), nhà tằm chứa tới 22 giờ.
 🏺 5 món bày biện mới (cấp 11–15): công lực, sinh lực, phòng thủ, kỹ năng, ST chí mạng.
 🧵 Tơ tằm bán giá cao hơn theo mỗi lần chuyển sinh, thêm nút Bán hết.
-⭐ Bộ ★10: đủ 7 món ★10 thêm Công lực +5%, Sinh lực +5% và hào quang sao đỏ; vũ khí ★10 rực sáng đỏ.
+⭐ Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món, đủ 7 có hào quang sao đỏ; vũ khí ★10 sáng đỏ.
 ✨ Trang bị Tiên phẩm hiện rõ dòng "chỉ số gốc +5% mỗi phẩm".
 🛡️ Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
 
@@ -70,7 +70,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏡 Estate now goes to level 15: 2 more fields (8 in all), the silk house holds up to 22 hours.
 🏺 5 new keepsakes (levels 11–15): attack, HP, defence, skill power, crit damage.
 🧵 Silk sells for more with each rebirth, plus a Sell all button.
-⭐ ★10 Set: all 7 pieces at ★10 add Attack +5%, HP +5% and a red star aura; a ★10 weapon glows red.
+⭐ Each ★10 piece awakens its own line; ★10 Set bonuses at 3/5/7 pieces (7: red star aura); ★10 weapons glow red.
 ✨ Immortal-grade gear now shows its "base stats +5% per grade" line.
 🛡️ Level 80+ armour now shows as iron plate on your hero.
 
@@ -79,7 +79,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏡 莊園開放至 15 級：多 2 塊田（共 8 塊），蠶房最多存 22 小時。
 🏺 5 件新擺設（11–15 級）：攻擊、生命、防禦、技能威力、暴擊傷害。
 🧵 蠶絲售價隨每次轉生提高，新增「全部賣出」。
-⭐ ★10 套裝：7 件皆 ★10，攻擊 +5%、生命 +5%，並有紅星光環；★10 武器泛紅光。
+⭐ 每件 ★10 覺醒專屬屬性；★10 套裝 3/5/7 件分段加成（7 件：紅星光環）；★10 武器泛紅光。
 ✨ 仙品裝備現在顯示「基礎屬性每品 +5%」。
 🛡️ 80 級以上的鎧甲在角色身上顯示為鐵甲。
 
@@ -88,7 +88,7 @@ Hỗ trợ: trungsmail@gmail.com
 🏡 장원 15레벨까지 개방: 밭 2칸 추가(총 8칸), 누에집 최대 22시간 보관.
 🏺 새 장식 5종(11–15레벨): 공격력, 생명력, 방어력, 스킬 위력, 치명 피해.
 🧵 실 판매가가 환생할 때마다 상승, 모두 판매 버튼 추가.
-⭐ ★10 세트: 7부위 모두 ★10이면 공격력 +5%, 생명력 +5%, 붉은 별 오라. ★10 무기는 붉게 빛남.
+⭐ ★10 장비마다 고유 각성 능력, ★10 세트 3/5/7부위 단계 보너스(7부위: 붉은 별 오라), ★10 무기는 붉게 빛남.
 ✨ 선품 장비에 "선품마다 기본 능력치 +5%" 줄 표시.
 🛡️ 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 
