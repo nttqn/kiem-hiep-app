@@ -1020,8 +1020,8 @@ HumanLook heroLook(Hanh h,
     aura: o != null && o.aura != 0 ? o.aura : (gear.divine >= 7 ? divineColor(gear.divine) : 0),
     brightGlow: gear.divine > 0,
     starBlade: gear.starBlade,
-    // An outfit keeps its own chest.
-    plate: o == null && gear.plate,
+    // Over an outfit too: its colours stay on the skirt and trim.
+    plate: gear.plate,
   );
 }
 

@@ -11,8 +11,8 @@ import 'package:kiem_hiep/core/items.dart';
 import 'package:kiem_hiep/render/art_chibi.dart';
 import 'package:kiem_hiep/render/art_figures.dart';
 
-/// 1.32.1 Giáp vảy: level-80+ armour draws the chest as iron scales,
-/// unless an outfit is worn.
+/// 1.32.1 Giáp vảy: level-80+ armour draws the chest as iron scales, over
+/// an outfit too.
 Item _armor(int level) => Item(
     slot: Slot.armor, level: level, rarity: Rarity.legend, base: const {}, bonus: const {}, name: 'Giáp');
 
@@ -24,11 +24,11 @@ HeroData _hero(Hanh hanh, int armorLv, {bool female = false}) =>
           slot: Slot.weapon, level: armorLv, rarity: Rarity.legend, base: const {}, bonus: const {}, name: 'K');
 
 void main() {
-  test('level-80 armour turns the chest to plates; 79 and outfits do not', () {
+  test('level-80 armour turns the chest to plates, outfit or not; 79 does not', () {
     expect(lookOfHero(_hero(Hanh.kim, 80)).plate, isTrue);
     expect(lookOfHero(_hero(Hanh.kim, 79)).plate, isFalse);
     final dressed = _hero(Hanh.kim, 99)..costume = costumes.first.id;
-    expect(lookOfHero(dressed).plate, isFalse);
+    expect(lookOfHero(dressed).plate, isTrue);
     final rival = ArenaRival(
         name: 'R', hanh: Hanh.moc, level: 99, rebirths: 1, power: 1,
         look: lookRow(_hero(Hanh.moc, 90)) as Map<String, dynamic>);
@@ -36,7 +36,7 @@ void main() {
   });
 
   testWidgets('every sect in plates draws', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(1200, 560));
+    await tester.binding.setSurfaceSize(const Size(1200, 840));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     Widget fig(HeroData h) => SizedBox(
           width: 120,
@@ -51,6 +51,9 @@ void main() {
             Row(children: [
               for (final s in Hanh.values) fig(_hero(s, 60)),
               for (final s in Hanh.values) fig(_hero(s, 60, female: true)),
+            ]),
+            Row(children: [
+              for (final o in costumes.take(10)) fig(_hero(Hanh.values[o.id.length % 5], 99)..costume = o.id),
             ]),
             Row(children: [
               for (final s in Hanh.values) fig(_hero(s, 99)),
