@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../core/content.dart';
 import '../core/gold_sets.dart';
+import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/manuals.dart';
 import '../core/sect_duty.dart';
@@ -279,6 +280,7 @@ class _SectScreenState extends State<SectScreen> {
       _ => tr(o.name),
     };
     final pageLocked = o.kind == SectWare.page && !h.manualOpen;
+    final left = o.perWeek > 0 ? h.wareLeft(o.wareId, o.perWeek) : -1;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Panel(
@@ -293,7 +295,10 @@ class _SectScreenState extends State<SectScreen> {
                   Text(
                     locked
                         ? tr('Cần chức {p0}', {'p0': tr(sectRanks[o.rank].name)})
-                        : (pageLocked ? tr('Bí kíp mở ở cấp {manualOpenLevel}', {'manualOpenLevel': manualOpenLevel}) : tr('{price} cống hiến', {'price': o.price})),
+                        : (pageLocked
+                            ? tr('Bí kíp mở ở cấp {manualOpenLevel}', {'manualOpenLevel': manualOpenLevel})
+                            : tr('{price} cống hiến', {'price': o.price}) +
+                                (left >= 0 ? tr(' · tuần này còn {left}/{per}', {'left': left, 'per': o.perWeek}) : '')),
                     style: small.copyWith(fontSize: 11, color: locked || pageLocked ? const Color(0xFFFF8A7A) : creamDim),
                   ),
                 ],
@@ -303,14 +308,19 @@ class _SectScreenState extends State<SectScreen> {
               label: tr('Đổi'),
               small: true,
               color: jade,
-              enabled: !locked && !pageLocked && h.sectCoins >= o.price,
+              enabled: !locked && !pageLocked && left != 0 && h.sectCoins >= o.price,
               onTap: () async {
                 String? page;
+                Hanh? hanh;
                 if (o.kind == SectWare.page) {
                   page = await pickManualPage(context, h);
                   if (page == null) return;
                 }
-                if (h.sectBuy(o, _rng, page: page)) _changed();
+                if (o.kind == SectWare.gem7) {
+                  hanh = await _pickHanh(context);
+                  if (hanh == null) return;
+                }
+                if (h.sectBuy(o, _rng, page: page, hanh: hanh)) _changed();
               },
             ),
           ],
@@ -319,6 +329,29 @@ class _SectScreenState extends State<SectScreen> {
     );
   }
 }
+
+/// Lets the player pick the hành of a bought ngọc bậc 7.
+Future<Hanh?> _pickHanh(BuildContext context) => showDialog<Hanh>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: lacquer,
+        title: Text(tr('Chọn hành của ngọc'), style: titleStyle(18)),
+        content: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final x in Hanh.values)
+              LButton(
+                label: tr(x.label),
+                small: true,
+                color: Color(x.color),
+                onTap: () => Navigator.pop(ctx, x),
+              ),
+          ],
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Hủy')))],
+      ),
+    );
 
 /// Lets the player pick a skill and school for a bought page.
 Future<String?> pickManualPage(BuildContext context, HeroData h) {

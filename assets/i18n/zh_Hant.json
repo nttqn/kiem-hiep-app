@@ -3981,5 +3981,12 @@
  "{at} món: {line}": "{at} 件：{line}",
  ", hào quang sao đỏ": "、紅星光環",
  "{name} (đã đủ): +{coins} cống hiến": "{name}（已滿）：貢獻 +{coins}",
- "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "{n} 頁多餘秘笈轉為 {coins} 貢獻"
+ "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "{n} 頁多餘秘笈轉為 {coins} 貢獻",
+ "10 Tinh Thạch": "10 星石",
+ "30 Thần Thiết": "30 神鐵",
+ "Ngọc bậc 7, hành tự chọn": "7 階寶石，自選五行",
+ " · tuần này còn {left}/{per}": " · 本週剩 {left}/{per}",
+ "Chọn hành của ngọc": "選擇寶石五行",
+ "1 Hung Thú Tinh Phách": "1 凶獸精魄",
+ "5 Tiên Ngọc": "5 仙玉"
 }

@@ -10,6 +10,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 5 món bày biện mới (cấp 11–15): công lực, sinh lực, phòng thủ, kỹ năng, sát thương chí mạng.
 • Tơ tằm bán giá cao hơn theo mỗi lần chuyển sinh, thêm nút Bán hết.
 • Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món, đủ 7 có hào quang sao đỏ; vũ khí ★10 sáng đỏ.
+• Tàng Kinh Các và Tiệm Uy danh bán thêm Tinh Thạch, Thần Thiết, Tinh Phách, Tiên Ngọc, ngọc bậc 7 (giới hạn theo tuần).
 • Trang bị Tiên phẩm hiện rõ dòng chỉ số gốc +5% mỗi phẩm.
 • Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
 • Trang bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi thành cống hiến.
@@ -21,6 +22,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 5 new keepsakes (levels 11–15): attack, HP, defence, skill power, crit damage.
 • Silk sells for more with each rebirth, plus a Sell all button.
 • Each ★10 piece awakens its own line; ★10 Set bonuses at 3/5/7 pieces (7: red star aura); ★10 weapons glow red.
+• The Scripture Pavilion and Renown Shop now sell Star Stones, Divine Iron, Beast Souls, Immortal Jade and tier 7 gems (weekly limits).
 • Immortal-grade gear now shows its base stats +5% per grade line.
 • Level 80+ armour now shows as iron plate on your hero.
 • Manual pages go to schools not yet full; spare pages turn into contribution.
@@ -32,6 +34,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 5 件新擺設（11–15 級）：攻擊、生命、防禦、技能威力、暴擊傷害。
 • 蠶絲售價隨每次轉生提高，新增「全部賣出」。
 • 每件 ★10 覺醒專屬屬性；★10 套裝 3/5/7 件分段加成（7 件：紅星光環）；★10 武器泛紅光。
+• 藏經閣、威名商店新增星石、神鐵、凶獸精魄、仙玉、7 階寶石（每週限購）。
 • 仙品裝備現在顯示基礎屬性每品 +5%。
 • 80 級以上的鎧甲在角色身上顯示為鐵甲。
 • 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
@@ -43,6 +46,7 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 새 장식 5종(11–15레벨): 공격력, 생명력, 방어력, 스킬 위력, 치명 피해.
 • 실 판매가가 환생할 때마다 상승, 모두 판매 버튼 추가.
 • ★10 장비마다 고유 각성 능력, ★10 세트 3/5/7부위 단계 보너스(7부위: 붉은 별 오라), ★10 무기는 붉게 빛남.
+• 장경각·위명 상점에 성석, 신철, 흉수정백, 선옥, 7단계 보석 추가(주간 한정).
 • 선품 장비에 선품마다 기본 능력치 +5% 줄 표시.
 • 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 • 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.

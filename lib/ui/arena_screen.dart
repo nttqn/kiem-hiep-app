@@ -496,13 +496,21 @@ class _ArenaScreenState extends State<ArenaScreen> {
                     ),
                     child: Row(
                       children: [
-                        Expanded(child: Text(tr(o.name), style: small.copyWith(fontSize: 11.5, color: cream))),
+                        Expanded(
+                            child: Text(
+                                tr(o.name) +
+                                    (o.perWeek > 0
+                                        ? tr(' · tuần này còn {left}/{per}', {'left': h.wareLeft(o.wareId, o.perWeek), 'per': o.perWeek})
+                                        : ''),
+                                style: small.copyWith(fontSize: 11.5, color: cream))),
                         const SizedBox(width: 6),
                         LButton(
                           label: o.kind == ArenaWare.mount && h.ownsMount(o.id) ? tr('Đã có') : fmt(o.price),
                           small: true,
                           color: jade,
-                          enabled: h.arenaCoins >= o.price && !(o.kind == ArenaWare.mount && h.ownsMount(o.id)),
+                          enabled: h.arenaCoins >= o.price &&
+                              !(o.kind == ArenaWare.mount && h.ownsMount(o.id)) &&
+                              (o.perWeek == 0 || h.wareLeft(o.wareId, o.perWeek) > 0),
                           onTap: () {
                             if (!h.arenaBuy(o, _rng)) return;
                             SaveService.instance.save();

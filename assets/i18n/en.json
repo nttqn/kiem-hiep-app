@@ -3981,5 +3981,12 @@
  "{at} món: {line}": "{at} pieces: {line}",
  ", hào quang sao đỏ": ", red star aura",
  "{name} (đã đủ): +{coins} cống hiến": "{name} (full): +{coins} contribution",
- "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "{n} spare manual pages turned into {coins} contribution"
+ "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "{n} spare manual pages turned into {coins} contribution",
+ "10 Tinh Thạch": "10 Star Stones",
+ "30 Thần Thiết": "30 Divine Iron",
+ "Ngọc bậc 7, hành tự chọn": "Tier 7 gem, element of your choice",
+ " · tuần này còn {left}/{per}": " · {left}/{per} left this week",
+ "Chọn hành của ngọc": "Choose the gem's element",
+ "1 Hung Thú Tinh Phách": "1 Beast Soul",
+ "5 Tiên Ngọc": "5 Immortal Jade"
 }

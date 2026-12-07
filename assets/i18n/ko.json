@@ -3981,5 +3981,12 @@
  "{at} món: {line}": "{at}부위: {line}",
  ", hào quang sao đỏ": ", 붉은 별 오라",
  "{name} (đã đủ): +{coins} cống hiến": "{name} (완성): 공헌 +{coins}",
- "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "남는 비급 {n}장이 공헌 {coins}(으)로 전환"
+ "{n} trang bí kíp thừa đổi thành {coins} cống hiến": "남는 비급 {n}장이 공헌 {coins}(으)로 전환",
+ "10 Tinh Thạch": "성석 10개",
+ "30 Thần Thiết": "신철 30개",
+ "Ngọc bậc 7, hành tự chọn": "7단계 보석, 속성 선택",
+ " · tuần này còn {left}/{per}": " · 이번 주 {left}/{per} 남음",
+ "Chọn hành của ngọc": "보석 속성 선택",
+ "1 Hung Thú Tinh Phách": "흉수정백 1개",
+ "5 Tiên Ngọc": "선옥 5개"
 }

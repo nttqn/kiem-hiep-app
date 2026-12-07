@@ -295,6 +295,21 @@ class HeroData {
   /// week, and every Tinh Phách ever bought (the ceilings allow them).
   int soulPackWeek = 0, soulPackN = 0, soulsBought = 0;
 
+  /// Weekly wares of Tàng Kinh Các and Tiệm Uy danh (1.32.1): the week and
+  /// buys by ware id ([SectOffer.wareId], [ArenaOffer.wareId]).
+  int wareWeek = 0;
+  final Map<String, int> wareBuys = {};
+
+  /// Buys of [id] left this week at [perWeek] a week.
+  int wareLeft(String id, int perWeek) {
+    final w = huntWeekOf(vnDayKey());
+    if (w != wareWeek) {
+      wareWeek = w;
+      wareBuys.clear();
+    }
+    return math.max(0, perWeek - (wareBuys[id] ?? 0));
+  }
+
   /// Mộc nhân luyện công (1.27.0): best damage a second.
   int dummyBest = 0;
 
@@ -2287,8 +2302,16 @@ class HeroData {
   bool arenaBuy(ArenaOffer o, math.Random rng) {
     if (arenaCoins < o.price) return false;
     if (o.kind == ArenaWare.mount && ownsMount(o.id)) return false;
+    if (o.perWeek > 0 && wareLeft(o.wareId, o.perWeek) <= 0) return false;
     arenaCoins -= o.price;
+    if (o.perWeek > 0) wareBuys[o.wareId] = (wareBuys[o.wareId] ?? 0) + 1;
     switch (o.kind) {
+      case ArenaWare.souls:
+        beastSouls += o.count;
+      case ArenaWare.jade:
+        tienJade += o.count;
+      case ArenaWare.stones:
+        starStones += o.count;
       case ArenaWare.mount:
         _grantMount(mountById[o.id]!, quiet: true);
       case ArenaWare.gem:
@@ -2720,11 +2743,19 @@ class HeroData {
   }
 
   /// Buys from Tàng Kinh Các; [page] names the page for a page offer.
-  bool sectBuy(SectOffer o, math.Random rng, {String? page}) {
+  bool sectBuy(SectOffer o, math.Random rng, {String? page, Hanh? hanh}) {
     if (sectCoins < o.price || sectRank < o.rank) return false;
     if (o.kind == SectWare.page && page == null) return false;
+    if (o.perWeek > 0 && wareLeft(o.wareId, o.perWeek) <= 0) return false;
     sectCoins -= o.price;
+    if (o.perWeek > 0) wareBuys[o.wareId] = (wareBuys[o.wareId] ?? 0) + 1;
     switch (o.kind) {
+      case SectWare.stones:
+        starStones += o.count;
+      case SectWare.iron:
+        divineIron += o.count;
+      case SectWare.gem7:
+        addGem(Gem(hanh ?? Hanh.values[rng.nextInt(5)], maxRewardGemTier));
       case SectWare.potions:
         hpPots += 10;
         mpPots += 10;
@@ -3749,6 +3780,7 @@ class HeroData {
         'gl': [goldIn, goldOut],
         if (goldBought > 0) 'gbo': goldBought,
         if (soulsBought > 0) 'spk': [soulPackWeek, soulPackN, soulsBought],
+        if (wareBuys.isNotEmpty) 'ptw': [wareWeek, wareBuys],
         if (dummyBest > 0) 'dmy': dummyBest,
         if (itemUid > 0) 'iuid': itemUid,
         if (gearSets.any((s) => s != null)) 'gsets': [for (final s in gearSets) s?.toJson()],
@@ -3910,6 +3942,13 @@ class HeroData {
       for (var i = 0; i < gsets.length && i < gearSetCount; i++) {
         h.gearSets[i] = GearSet.fromJson(gsets[i]);
       }
+    }
+    final ptw = m['ptw'];
+    if (ptw is List && ptw.length == 2 && ptw[0] is num && ptw[1] is Map) {
+      h.wareWeek = (ptw[0] as num).toInt();
+      (ptw[1] as Map).forEach((k, v) {
+        if (v is num && v > 0) h.wareBuys['$k'] = v.toInt();
+      });
     }
     final spk = m['spk'];
     if (spk is List && spk.length >= 3) {

@@ -176,17 +176,25 @@ int dutyGold(int level) => 80 + level * 25;
 /// Gold to swap the current duty for another.
 int dutyRerollCost(int level) => 200 + level * 40;
 
-/// Tàng Kinh Các wares bought with cống hiến.
-enum SectWare { page, shards, gem, potions }
+/// Tàng Kinh Các wares bought with cống hiến. 1.32.1 adds endgame ones
+/// with a weekly limit (Tinh Thạch, Thần Thiết, a ngọc bậc 7 of a chosen
+/// hành): players had cống hiến and nothing left to spend it on.
+enum SectWare { page, shards, gem, potions, stones, iron, gem7 }
 
 class SectOffer {
-  const SectOffer(this.kind, this.name, this.price, this.rank);
+  const SectOffer(this.kind, this.name, this.price, this.rank, {this.count = 1, this.perWeek = 0});
   final SectWare kind;
   final String name;
   final int price;
 
   /// Chức vị needed to buy it.
   final int rank;
+
+  /// How many it gives; buys a week (0: no limit).
+  final int count, perWeek;
+
+  /// Key of its weekly count.
+  String get wareId => 'sect:${kind.name}';
 }
 
 const sectOffers = <SectOffer>[
@@ -194,6 +202,9 @@ const sectOffers = <SectOffer>[
   SectOffer(SectWare.gem, 'Ngọc ngũ hành theo chức vị', 50, 1),
   SectOffer(SectWare.page, 'Trang bí kíp tự chọn', 80, 2),
   SectOffer(SectWare.shards, '3 Mảnh Hoàng Kim', 90, 4),
+  SectOffer(SectWare.stones, '10 Tinh Thạch', 150, 4, count: 10, perWeek: 5),
+  SectOffer(SectWare.iron, '30 Thần Thiết', 100, 4, count: 30, perWeek: 5),
+  SectOffer(SectWare.gem7, 'Ngọc bậc 7, hành tự chọn', 600, 4, perWeek: 1),
 ];
 
 /// Tier of the gem the sect sells at chức vị [r].

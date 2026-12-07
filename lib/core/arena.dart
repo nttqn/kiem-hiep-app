@@ -268,11 +268,18 @@ List<ArenaRival> pickRivals(List<ArenaRival> pool, List<ArenaRival> bots, int po
   return out;
 }
 
-/// What the Lôi đài shop sells for Uy danh.
-enum ArenaWare { mount, gem, herbs, pill }
+/// What the Lôi đài shop sells for Uy danh. 1.32.1 adds endgame wares with
+/// a weekly limit: Tinh Phách, Tiên Ngọc, Tinh Thạch.
+enum ArenaWare { mount, gem, herbs, pill, souls, jade, stones }
 
 class ArenaOffer {
-  const ArenaOffer(this.kind, this.name, this.price, {this.id = '', this.tier = 0, this.count = 1});
+  const ArenaOffer(this.kind, this.name, this.price, {this.id = '', this.tier = 0, this.count = 1, this.perWeek = 0});
+
+  /// Buys a week (0: no limit).
+  final int perWeek;
+
+  /// Key of its weekly count.
+  String get wareId => 'arena:${kind.name}';
   final ArenaWare kind;
   final String name;
   final int price;
@@ -292,5 +299,8 @@ List<ArenaOffer> arenaShop(int level) {
     ArenaOffer(ArenaWare.herbs, tr('5 dược liệu bậc {p0}', {'p0': herb + 1}), 80 + herb * 60, tier: herb, count: 5),
     const ArenaOffer(ArenaWare.pill, 'Song Bội Đan', 150, id: 'songboi'),
     const ArenaOffer(ArenaWare.pill, 'Tẩy Tủy Đan', 1200, id: 'taytuy'),
+    const ArenaOffer(ArenaWare.souls, '1 Hung Thú Tinh Phách', 500, count: 1, perWeek: 2),
+    const ArenaOffer(ArenaWare.jade, '5 Tiên Ngọc', 400, count: 5, perWeek: 2),
+    const ArenaOffer(ArenaWare.stones, '10 Tinh Thạch', 200, count: 10, perWeek: 3),
   ];
 }
