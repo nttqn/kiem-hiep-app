@@ -260,12 +260,12 @@ void drawChibi(Canvas c, HumanLook k,
   }
   final hand = Offset(hxA, hyA);
   final longW = k.weapon == Weapon.staff || k.weapon == Weapon.spear;
-  if (longW) _chibiWeapon(c, k, hand, wAng);
+  if (longW) _chibiWeapon(c, k, hand, wAng, t);
   _shape(c, _sleevePath(const Offset(4, -34), hand, 3, 5.5),
       _lit(k.robe, Rect.fromPoints(const Offset(4, -34), hand)), ow: 2);
   if (k.armor >= 2) _pauldron(c, k);
 
-  if (!longW) _chibiWeapon(c, k, hand, wAng);
+  if (!longW) _chibiWeapon(c, k, hand, wAng, t);
   _hand(c, hand, k.skin);
   if (k.aura != 0) _motes(c, k.aura, t, behind: false);
   c.restore();
@@ -761,7 +761,7 @@ double _restAngle(Weapon w) => switch (w) {
       _ => 0.0,
     };
 
-void _chibiWeapon(Canvas c, HumanLook k, Offset hand, double ang) {
+void _chibiWeapon(Canvas c, HumanLook k, Offset hand, double ang, double t) {
   c.save();
   c.translate(hand.dx, hand.dy);
   c.rotate(ang);
@@ -784,6 +784,7 @@ void _chibiWeapon(Canvas c, HumanLook k, Offset hand, double ang) {
           ..color = col(k.glow).withValues(alpha: k.brightGlow ? 0.75 : 0.5)
           ..maskFilter = softBlur(5));
   }
+  if (k.starBlade) drawStarBlade(c, k.weapon, t, front: false);
   switch (k.weapon) {
     case Weapon.staff:
       _limb(c, const Offset(-20, 0), const Offset(34, 0),
@@ -885,6 +886,7 @@ void _chibiWeapon(Canvas c, HumanLook k, Offset hand, double ang) {
     case Weapon.none:
       break;
   }
+  if (k.starBlade) drawStarBlade(c, k.weapon, t, front: true);
   c.restore();
 }
 

@@ -60,7 +60,20 @@ void main() {
     expect(fullMaxStars(lookItems(short)), isFalse);
   });
 
-  testWidgets('the aura and the ★10 tile draw', (tester) async {
+  test('a ★10 weapon alone lights the blade, on the hero and on a rival', () {
+    expect(Slot.weapon.index, 0);
+    final one = _hero(1), none = _hero(0);
+    expect(lookOfHero(one).starBlade, isTrue);
+    expect(lookOfHero(none).starBlade, isFalse);
+    expect(fullMaxStars(one.equip.values), isFalse);
+    final rival = ArenaRival(
+        name: 'R', hanh: Hanh.hoa, level: 99, rebirths: 3, power: 1, look: lookRow(one) as Map<String, dynamic>);
+    expect(rivalLook(rival).starBlade, isTrue);
+  });
+
+  testWidgets('the aura, the ★10 tile and ★10 blades draw', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1000, 320));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final h = _hero(7);
     await tester.pumpWidget(MaterialApp(
       theme: buildTheme(),
@@ -76,6 +89,14 @@ void main() {
               ),
             ),
             ItemTile(item: h.equip[Slot.weapon], size: 64),
+            for (final hanh in Hanh.values)
+              RepaintBoundary(
+                child: SizedBox(
+                  width: 120,
+                  height: 300,
+                  child: CustomPaint(painter: _BladePainter(hanh, 0.7)),
+                ),
+              ),
           ],
         ),
       ),
@@ -85,6 +106,24 @@ void main() {
       await expectLater(find.byType(Scaffold), matchesGoldenFile('goldens/star10.png'));
     }
   });
+}
+
+class _BladePainter extends CustomPainter {
+  _BladePainter(this.hanh, this.t);
+  final Hanh hanh;
+  final double t;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final h = HeroData(name: 'K', hanh: hanh)..level = 99;
+    h.equip[Slot.weapon] = _piece(Slot.weapon, maxStar);
+    c.translate(s.width / 2, s.height * 0.8);
+    c.scale(2.6);
+    drawChibi(c, lookOfHero(h), t: t);
+  }
+
+  @override
+  bool shouldRepaint(_BladePainter old) => false;
 }
 
 class _AuraPainter extends CustomPainter {

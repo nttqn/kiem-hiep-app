@@ -45,6 +45,7 @@ class HumanLook {
     this.pendant = 0,
     this.aura = 0,
     this.brightGlow = false,
+    this.starBlade = false,
   });
 
   final int skin, robe, trim, pants, hairColor;
@@ -67,6 +68,9 @@ class HumanLook {
 
   /// A wider, stronger weapon glow (Thần binh).
   final bool brightGlow;
+
+  /// A ★10 weapon (1.32.1): a pulsing red glow and red sparks along it.
+  final bool starBlade;
 
   /// Worn gear look tiers, 0..[maxGearTier]; 0 draws the plain sect outfit.
   final int hat, armor, belt, boots, weaponTier;
@@ -102,6 +106,7 @@ class HeroGear {
     this.glow = 0,
     this.cape = false,
     this.divine = 0,
+    this.starBlade = false,
   });
 
   factory HeroGear.of(Map<Slot, Item> equip, {bool hideHat = false, int divine = 0}) {
@@ -118,6 +123,7 @@ class HeroGear {
       glow: w != null && w.rarity.index >= Rarity.rare.index ? w.color : 0,
       cape: a != null && (gearTier(a) >= maxGearTier || a.rarity == Rarity.legend),
       divine: divine,
+      starBlade: w != null && w.star >= maxStar,
     );
   }
 
@@ -130,6 +136,9 @@ class HeroGear {
   /// from Thánh binh motes rise around the hero.
   final int divine;
 
+  /// The weapon is at ★10 ([HumanLook.starBlade]).
+  final bool starBlade;
+
   @override
   bool operator ==(Object other) =>
       other is HeroGear &&
@@ -141,10 +150,11 @@ class HeroGear {
       other.pendant == pendant &&
       other.glow == glow &&
       other.cape == cape &&
-      other.divine == divine;
+      other.divine == divine &&
+      other.starBlade == starBlade;
 
   @override
-  int get hashCode => Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine);
+  int get hashCode => Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine, starBlade);
 }
 
 /// Current flash (0..1) toward white applied to every colour, for hits.
@@ -432,6 +442,7 @@ void _weapon(Canvas c, HumanLook k, double x, double y, double ang, double attac
       ..maskFilter = softBlur(4);
     c.drawRect(const Rect.fromLTRB(-2, -3, 30, 3), g);
   }
+  if (k.starBlade) drawStarBlade(c, w, _t, front: false);
   switch (w) {
     case Weapon.staff:
       c.drawLine(const Offset(-18, 0), const Offset(34, 0), lineOf(0xFF8A5A2A, 3.4));
@@ -494,6 +505,7 @@ void _weapon(Canvas c, HumanLook k, double x, double y, double ang, double attac
     case Weapon.none:
       break;
   }
+  if (k.starBlade) drawStarBlade(c, w, _t, front: true);
   c.restore();
 }
 
@@ -996,6 +1008,7 @@ HumanLook heroLook(Hanh h,
     pendant: gear.pendant,
     aura: o != null && o.aura != 0 ? o.aura : (gear.divine >= 7 ? divineColor(gear.divine) : 0),
     brightGlow: gear.divine > 0,
+    starBlade: gear.starBlade,
   );
 }
 
@@ -1027,5 +1040,61 @@ HumanLook _sectLook(Hanh h, bool female, int glow) {
           skin: 0xFFE8B888, robe: 0xFFC9A15A, trim: 0xFF2A3A5A, pants: 0xFF5A4A3A,
           hair: Hair.bun, weapon: Weapon.sword, blade: 0xFFF0E8C8,
           female: female, glow: glow);
+  }
+}
+
+/// Where a weapon's glow runs along its local x axis (hand at 0).
+(double, double) _bladeSpan(Weapon w) => switch (w) {
+      Weapon.staff => (-20, 40),
+      Weapon.spear => (-16, 48),
+      Weapon.saber => (4, 32),
+      Weapon.bigSaber => (4, 42),
+      Weapon.sword => (3, 36),
+      Weapon.dagger || Weapon.darts => (0, 16),
+      Weapon.none => (0, 0),
+    };
+
+/// A ★10 weapon (1.32.1), in the weapon's own frame: [front] false draws a
+/// pulsing red glow under the blade, true red sparks running along it.
+void drawStarBlade(Canvas c, Weapon w, double t, {required bool front}) {
+  if (w == Weapon.none) return;
+  final (a, b) = _bladeSpan(w);
+  const red = starHighColor;
+  if (!front) {
+    final pulse = 0.5 + 0.5 * math.sin(t * 4);
+    c.drawRect(
+        Rect.fromLTRB(a - 4, -7, b + 4, 7),
+        Paint()
+          ..color = col(red).withValues(alpha: (0.35 + 0.25 * pulse) * _alpha)
+          ..maskFilter = softBlur(7));
+    c.drawRect(
+        Rect.fromLTRB(a, -2.6, b, 2.6),
+        Paint()
+          ..color = col(0xFFFF9A8A).withValues(alpha: (0.35 + 0.3 * pulse) * _alpha)
+          ..maskFilter = softBlur(2.5));
+    return;
+  }
+  final glow = Paint()..maskFilter = softBlur(1.6);
+  final core = Paint();
+  for (var i = 0; i < 3; i++) {
+    final ph = (t * 0.9 + i / 3) % 1;
+    final x = a + (b - a) * ph;
+    final y = math.sin(ph * math.pi * 2 + i) * 2.2;
+    final s = math.sin(ph * math.pi) * 2.6 + 0.6;
+    final al = math.sin(ph * math.pi) * _alpha;
+    glow.color = col(red).withValues(alpha: 0.9 * al);
+    c.drawCircle(Offset(x, y), s * 1.2, glow);
+    final star = Path()
+      ..moveTo(x, y - s)
+      ..lineTo(x + s * 0.3, y - s * 0.3)
+      ..lineTo(x + s, y)
+      ..lineTo(x + s * 0.3, y + s * 0.3)
+      ..lineTo(x, y + s)
+      ..lineTo(x - s * 0.3, y + s * 0.3)
+      ..lineTo(x - s, y)
+      ..lineTo(x - s * 0.3, y - s * 0.3)
+      ..close();
+    core.color = col(0xFFFFE8E0).withValues(alpha: al);
+    c.drawPath(star, core);
   }
 }
