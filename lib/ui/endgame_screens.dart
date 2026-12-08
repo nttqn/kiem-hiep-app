@@ -9,6 +9,7 @@ import '../core/hero.dart';
 import '../core/hung_thu.dart';
 import '../core/ma_vuc.dart';
 import '../core/nightmare.dart';
+import '../core/sweep.dart';
 import '../core/tam_ma.dart';
 import '../core/world_boss.dart';
 import '../services/ads.dart';
@@ -19,6 +20,7 @@ import 'cloud_panel.dart';
 import 'hero_card.dart';
 import 'play_screen.dart';
 import 'sub_screen.dart';
+import 'sweep_ui.dart';
 import 'theme.dart';
 import 'world_boss_screen.dart' show BossPreview;
 import '../core/i18n.dart';
@@ -199,6 +201,16 @@ class _TamMaScreenState extends State<TamMaScreen> {
     if (mounted) setState(() {});
   }
 
+  /// Quét nhanh (1.32.2): every floor whose shadow is far below the hero.
+  Future<void> _sweep() async {
+    final lines = h.tamMaSweep(math.Random());
+    if (lines.isEmpty) return;
+    await SaveService.instance.save();
+    if (!mounted) return;
+    setState(() {});
+    await showSweepResult(context, tr('Quét nhanh Tâm Ma'), lines);
+  }
+
   @override
   Widget build(BuildContext context) {
     h.tmRollDay(vnDayKey());
@@ -219,8 +231,11 @@ class _TamMaScreenState extends State<TamMaScreen> {
                 children: [
                   Text(tr('Tầng {next}', {'next': next}), style: titleStyle(24), textAlign: TextAlign.center),
                   Expanded(
+                    // Fitted to the space left (1.32.2: with Quét nhanh under
+                    // it, the full-size figure ran over the page title).
                     child: Center(
-                      child: ColorFiltered(
+                      child: FittedBox(
+                        child: ColorFiltered(
                         colorFilter: const ColorFilter.matrix([
                           0.5, 0.1, 0.1, 0, 10, //
                           0.1, 0.25, 0.1, 0, 0,
@@ -228,6 +243,7 @@ class _TamMaScreenState extends State<TamMaScreen> {
                           0, 0, 0, 1, 0,
                         ]),
                         child: FigurePreview.of(h, scale: 2.2, aura: true),
+                        ),
                       ),
                     ),
                   ),
@@ -235,6 +251,16 @@ class _TamMaScreenState extends State<TamMaScreen> {
                       textAlign: TextAlign.center),
                   Text(tr('Của bạn: {p0}', {'p0': fmt(h.power)}), style: small, textAlign: TextAlign.center),
                   const SizedBox(height: 6),
+                  if (h.tamMaSweepTo > 0) ...[
+                    LButton(
+                      label: tr('Quét nhanh tới tầng {p0}', {'p0': h.tamMaSweepTo}),
+                      icon: Icons.fast_forward,
+                      small: true,
+                      color: const Color(0xFF6A3A9A),
+                      onTap: _sweep,
+                    ),
+                    const SizedBox(height: 6),
+                  ],
                   LButton(
                     label: left > 0 ? tr('Khiêu chiến · {left} lượt', {'left': left}) : tr('Hết lượt hôm nay'),
                     icon: Icons.whatshot,
@@ -277,6 +303,9 @@ class _TamMaScreenState extends State<TamMaScreen> {
                   _line(tr('{p0} Tinh Thạch, {p1} lượng', {'p0': tamMaStones(next), 'p1': fmt(tamMaGold(next))})),
                   _line(tr('Mỗi 5 tầng: thêm ngọc bậc {p0}. Mỗi 10 tầng: 1 Hung Thú Tinh Phách.', {'p0': tamMaGemTier(next)})),
                   _line(tr('Tinh Thạch dùng để Thăng Tinh trang bị +10 (Thợ rèn).'), color: creamDim),
+                  const SizedBox(height: 6),
+                  _line(tr('Quét nhanh: vượt ngay mọi tầng có Tâm Ma không quá {p0}% lực chiến của bạn, nhận đủ thưởng lần đầu, không mất lượt.',
+                      {'p0': (tamMaSweepShare * 100).round()}), color: creamDim),
                   const SizedBox(height: 6),
                   Text(tr('Tầng cao nhất: {tmBest}', {'tmBest': h.tmBest}), style: bold.copyWith(color: cream)),
                   MatCount(Mat.stone, tr('Tinh Thạch đang có: {p0}', {'p0': fmt(h.starStones)}), style: bold.copyWith(color: cream), size: 20),

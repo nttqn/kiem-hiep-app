@@ -3998,5 +3998,13 @@
  "Tất cả ({n})": "All ({n})",
  "Mở ở cấp {p0}": "Opens at level {p0}",
  "Báo đồ tự bán": "Auto-sell notice",
- "Dòng báo đồ đã bán, phân giải khi về thành": "Shows gear sold or broken down on the way back to town"
+ "Dòng báo đồ đã bán, phân giải khi về thành": "Shows gear sold or broken down on the way back to town",
+ "Quét nhanh Tâm Ma": "Quick sweep: Inner Demon",
+ "Quét nhanh tới tầng {p0}": "Quick sweep to floor {p0}",
+ "Quét nhanh: vượt ngay mọi tầng có Tâm Ma không quá {p0}% lực chiến của bạn, nhận đủ thưởng lần đầu, không mất lượt.": "Quick sweep: clears at once every floor whose Inner Demon is at most {p0}% of your power, with full first-clear rewards and no tries used.",
+ "Quét {dName}": "Sweep {dName}",
+ "Còn {n}/{max} lượt quét ải hôm nay": "{n}/{max} dungeon sweeps left today",
+ "Quét Ác Mộng {p0}": "Sweep Nightmare {p0}",
+ "Lượt thưởng còn {n}/{max}": "Reward tries left {n}/{max}",
+ "Quét": "Sweep"
 }

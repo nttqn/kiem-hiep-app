@@ -8,6 +8,7 @@ import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/luan_hoi.dart';
 import '../core/ngo_dao.dart';
+import '../core/sweep.dart';
 import '../core/world_boss.dart' show vnDayKey;
 import '../services/analytics.dart';
 import '../core/tower.dart';
@@ -18,6 +19,7 @@ import 'nightmare_view.dart';
 import 'play_screen.dart';
 import 'realm_view.dart';
 import 'sub_screen.dart';
+import 'sweep_ui.dart';
 import 'theme.dart';
 import '../core/i18n.dart';
 
@@ -392,6 +394,18 @@ class _DungeonListScreenState extends State<DungeonListScreen> {
     );
   }
 
+  /// Quét (1.32.2): a 3-star dungeon's clear without the fight.
+  Future<void> _sweep(HeroData h, DungeonDef d) async {
+    final day = vnDayKey();
+    final lines = h.sweepDungeon(d, math.Random(), day);
+    if (lines.isEmpty) return;
+    await SaveService.instance.save();
+    if (!mounted) return;
+    setState(() {});
+    await showSweepResult(context, tr('Quét {dName}', {'dName': tr(d.name)}), lines,
+        note: tr('Còn {n}/{max} lượt quét ải hôm nay', {'n': h.sweepsLeft(day), 'max': dungeonSweepsPerDay}));
+  }
+
   Widget _normal(HeroData h) {
     final last = dungeonList.lastIndexWhere((d) => h.level >= d.level - 2);
     return Column(
@@ -453,7 +467,10 @@ class _DungeonListScreenState extends State<DungeonListScreen> {
                                 for (var s = 0; s < 3; s++)
                                   Icon(s < stars ? Icons.star : Icons.star_border, color: goldLight, size: 20),
                                 const Spacer(),
-                                Text(open ? tr('{p0} giây', {'p0': d.timeLimit.round()}) : tr('Cần cấp {p0}', {'p0': d.level - 2}), style: small),
+                                if (open && stars >= 3 && h.sweepsLeft(vnDayKey()) > 0)
+                                  SweepChip(onTap: () => _sweep(h, d))
+                                else
+                                  Text(open ? tr('{p0} giây', {'p0': d.timeLimit.round()}) : tr('Cần cấp {p0}', {'p0': d.level - 2}), style: small),
                               ],
                             ),
                           ],

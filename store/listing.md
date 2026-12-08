@@ -58,35 +58,35 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
-💊 Luyện đan: Đại Song Bội Đan (x2 kinh nghiệm 60 phút) và Đại Hoàn Đan (sinh lực, công, phòng) mở ở cấp 70, dùng Huyết Sâm.
-🌿 Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
-📱 Tự đánh và Treo máy chạy tiếp khi để game cạnh app khác (chia đôi màn hình, cửa sổ nổi), kể cả khi bật tiết kiệm pin.
-🛡️ Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
-🔔 Dòng báo đồ tự bán khi về thành chuyển lên trên, không che nút; tắt được trong Cài đặt.
+⏩ Quét: ải thường 3★ (10 lần/ngày) và Ác Mộng 3★ nhận thưởng ngay không cần đánh; Tâm Ma quét nhanh mọi tầng có bóng ≤ 70% lực chiến.
+💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu bậc cao ra bậc thấp.
+📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình/cửa sổ nổi, kể cả lúc tiết kiệm pin.
+🔔 Báo đồ tự bán chuyển lên trên, không che nút; tắt được trong Cài đặt.
+🛡️ Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
 
 ## What's new (1.32.2, en-US)
 1.32.2
-💊 Alchemy: Great Double Pill (x2 EXP for 60 min) and Great Restoration Pill (HP, attack, defense) open at level 70 and use Blood Ginseng.
-🌿 Split herbs: 1 high-tier herb into 3 of the tier below.
-📱 Auto-fight and AFK keep going with the game beside another app (split screen, floating window), even on battery saver.
-🛡️ Golden Boss board blocks more edited heroes.
-🔔 The auto-sell note on the way back to town moved to the top, off the buttons; can be turned off in Settings.
+⏩ Sweep: 3★ dungeons (10/day) and 3★ Nightmares pay at once; Inner Demon quick-sweeps every floor at ≤ 70% of your power.
+💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs split into lower tiers.
+📱 Auto-fight and AFK keep going in split screen or a floating window, even on battery saver.
+🔔 Auto-sell note moved to the top, off the buttons; can be turned off.
+🛡️ Golden Boss blocks more edited heroes.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
-💊 煉丹：新增大雙倍丹（60 分鐘經驗 x2）與大還丹（氣血、攻擊、防禦），70 級開放，使用血參。
-🌿 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
-📱 遊戲與其他 App 並排（分割畫面、浮動視窗）時，自動戰鬥與掛機會繼續，開啟省電模式也一樣。
-🛡️ 黃金首領排行榜加強阻擋修改數值的角色。
-🔔 回城時的自動賣出通知移到畫面上方，不再遮住按鈕；可在設定中關閉。
+⏩ 掃蕩：三星關卡（每日 10 次）與三星噩夢可直接領獎；心魔可快速掃蕩戰力 ≤ 70% 的所有樓層。
+💊 新增大雙倍丹、大還丹（70 級），使用血參；藥材可分解為低階藥材。
+📱 分割畫面、浮動視窗時自動戰鬥與掛機會繼續，省電模式也一樣。
+🔔 自動賣出通知移到畫面上方，不再遮住按鈕，可在設定中關閉。
+🛡️ 黃金首領加強阻擋修改數值的角色。
 
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
-💊 연단: 대쌍배단(60분간 경험치 2배)과 대환단(체력, 공격, 방어) 추가, 70레벨 개방, 혈삼 사용.
-🌿 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
-📱 게임을 다른 앱과 함께 띄워도(화면 분할, 플로팅 창) 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
-🛡️ 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.
-🔔 마을 귀환 시 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.
+⏩ 소탕: 3성 관문(하루 10회)과 3성 악몽은 바로 보상 획득, 심마는 내 전투력 70% 이하 층을 한 번에 빠른 소탕.
+💊 대쌍배단, 대환단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
+📱 화면 분할·플로팅 창에서도 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
+🔔 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.
+🛡️ 황금 보스에서 능력치 조작 캐릭터 추가 차단.
 
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1

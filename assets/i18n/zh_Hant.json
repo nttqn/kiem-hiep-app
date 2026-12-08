@@ -3998,5 +3998,13 @@
  "Tất cả ({n})": "全部（{n}）",
  "Mở ở cấp {p0}": "等級 {p0} 開放",
  "Báo đồ tự bán": "自動賣出通知",
- "Dòng báo đồ đã bán, phân giải khi về thành": "回城時顯示已賣出、已分解的裝備"
+ "Dòng báo đồ đã bán, phân giải khi về thành": "回城時顯示已賣出、已分解的裝備",
+ "Quét nhanh Tâm Ma": "快速掃蕩心魔",
+ "Quét nhanh tới tầng {p0}": "快速掃蕩至第 {p0} 層",
+ "Quét nhanh: vượt ngay mọi tầng có Tâm Ma không quá {p0}% lực chiến của bạn, nhận đủ thưởng lần đầu, không mất lượt.": "快速掃蕩：心魔戰力不超過你的 {p0}% 的樓層立即通過，領取全部首通獎勵，不消耗次數。",
+ "Quét {dName}": "掃蕩{dName}",
+ "Còn {n}/{max} lượt quét ải hôm nay": "今日關卡掃蕩剩餘 {n}/{max} 次",
+ "Quét Ác Mộng {p0}": "掃蕩噩夢 {p0}",
+ "Lượt thưởng còn {n}/{max}": "獎勵次數剩餘 {n}/{max}",
+ "Quét": "掃蕩"
 }

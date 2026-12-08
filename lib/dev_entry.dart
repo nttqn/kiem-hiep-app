@@ -525,6 +525,15 @@ Future<void> main() async {
     // Tinh Thạch, souls=<n> Tinh Phách, star=<n> every worn item +10 at n stars,
     // ht=<bits> Hung Thú difficulties slain this week.
     h.tmBest = int.tryParse(q['tm'] ?? '') ?? h.tmBest;
+    // stars=all: every regular dungeon at 3 stars (Quét, 1.32.2);
+    // pts=<n>: n potential points in each attribute, for a strong hero.
+    if (q['stars'] == 'all') {
+      for (final d in dungeonList) {
+        h.dungeonStars[d.id] = 3;
+      }
+    }
+    final ptsEach = int.tryParse(q['pts'] ?? '');
+    if (ptsEach != null) h.spent.fillRange(0, h.spent.length, ptsEach);
     final mv = int.tryParse(q['mv'] ?? '');
     if (mv != null) {
       h.mvRollWeek();

@@ -598,6 +598,10 @@ class HeroData {
   final Map<String, int> fishLures = {};
   String fishLure = '';
 
+  // Quét ải (1.32.2): regular dungeon sweeps used on [sweepDay].
+  String sweepDay = '';
+  int sweeps = 0;
+
   // Ải Ác Mộng: best stars by id, and per day the paid clears.
   final Map<String, int> nmStars = {};
   String nmDay = '';
@@ -3865,6 +3869,7 @@ class HeroData {
           if (fishLure.isNotEmpty) 'ms': fishLure,
         },
         'nm': [nmStars, nmDay, nmRuns, nmAds],
+        'swp': [sweepDay, sweeps],
         'realm': [realmStars, realmDay, realmRuns, realmAds],
         'tbd': [tbdMaps, tbdSpot?.mapId ?? '', tbdSpot?.x ?? 0, tbdSpot?.y ?? 0, tbdDay, tbdDropped, tbdDug],
         'lore': lorePages.toList(),
@@ -4177,6 +4182,11 @@ class HeroData {
       h.nmDay = nm[1] as String;
       h.nmRuns = math.max(0, nm[2] as int);
       if (nm.length > 3) h.nmAds = (nm[3] as int).clamp(0, nightmareAdRuns);
+    }
+    final swp = m['swp'];
+    if (swp is List && swp.length == 2 && swp[0] is String && swp[1] is int) {
+      h.sweepDay = swp[0] as String;
+      h.sweeps = math.max(0, swp[1] as int);
     }
     final rl = m['realm'];
     if (rl is List && rl.length == 4) {

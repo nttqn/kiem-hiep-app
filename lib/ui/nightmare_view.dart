@@ -1,13 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/content.dart';
 import '../core/divine.dart';
 import '../core/hero.dart';
 import '../core/nightmare.dart';
+import '../core/sweep.dart';
 import '../core/world_boss.dart';
 import '../services/ads.dart';
 import '../services/save.dart';
 import 'play_screen.dart';
+import 'sweep_ui.dart';
 import 'theme.dart';
 import '../core/i18n.dart';
 
@@ -21,6 +25,17 @@ class NightmareView extends StatefulWidget {
 }
 
 class _NightmareViewState extends State<NightmareView> {
+  /// Quét (1.32.2): a 3-star nightmare on one of the day's paid clears.
+  Future<void> _sweep(HeroData h, DungeonDef d, int i) async {
+    final lines = h.sweepNightmare(d, math.Random(), vnDayKey());
+    if (lines.isEmpty) return;
+    await SaveService.instance.save();
+    if (!mounted) return;
+    setState(() {});
+    await showSweepResult(context, tr('Quét Ác Mộng {p0}', {'p0': i + 1}), lines,
+        note: tr('Lượt thưởng còn {n}/{max}', {'n': h.nmRunsLeft, 'max': h.nmPaidToday}));
+  }
+
   @override
   Widget build(BuildContext context) {
     final HeroData h = SaveService.instance.hero;
@@ -130,6 +145,9 @@ class _NightmareViewState extends State<NightmareView> {
                             for (var s = 0; s < 3; s++)
                               Icon(s < stars ? Icons.star : Icons.star_border, color: goldLight, size: 20),
                             const Spacer(),
+                            if (open && h.canSweepNightmare(d, day))
+                              SweepChip(onTap: () => _sweep(h, d, i))
+                            else
                             Text(
                               open ? (stars == 0 ? tr('Chưa vượt') : tr('{p0} giây', {'p0': d.timeLimit.round()})) : tr('Vượt Ác Mộng {i} trước', {'i': i}),
                               style: small,
