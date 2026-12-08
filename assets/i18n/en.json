@@ -4006,5 +4006,7 @@
  "Còn {n}/{max} lượt quét ải hôm nay": "{n}/{max} dungeon sweeps left today",
  "Quét Ác Mộng {p0}": "Sweep Nightmare {p0}",
  "Lượt thưởng còn {n}/{max}": "Reward tries left {n}/{max}",
- "Quét": "Sweep"
+ "Quét": "Sweep",
+ "Hiện tên chiêu": "Show skill names",
+ "Tên chiêu lớn hiện trên đầu khi tung": "Big skills show their name overhead when cast"
 }

@@ -4006,5 +4006,7 @@
  "Còn {n}/{max} lượt quét ải hôm nay": "今日關卡掃蕩剩餘 {n}/{max} 次",
  "Quét Ác Mộng {p0}": "掃蕩噩夢 {p0}",
  "Lượt thưởng còn {n}/{max}": "獎勵次數剩餘 {n}/{max}",
- "Quét": "掃蕩"
+ "Quét": "掃蕩",
+ "Hiện tên chiêu": "顯示招式名稱",
+ "Tên chiêu lớn hiện trên đầu khi tung": "施放大招時在頭上顯示招式名稱"
 }

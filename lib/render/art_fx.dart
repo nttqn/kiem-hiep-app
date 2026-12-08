@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'dart:ui';
+
+import 'package:flutter/painting.dart';
 
 import '../core/hanh.dart';
 import '../core/items.dart';
@@ -135,7 +136,7 @@ Paint _stroke(int argb, double alpha, double w) => Paint()
 
 /// Effects that sit on the ground, drawn before the actors.
 bool isGroundFx(String k) => const {
-      'quake', 'buddha', 'fireRing', 'healWater', 'potionHp', 'potionMp',
+      'castSeal', 'quake', 'buddha', 'fireRing', 'healWater', 'potionHp', 'potionMp',
       'swordOrbitGround',
     }.contains(k);
 
@@ -143,6 +144,10 @@ void drawFx(Canvas c, Fx f, double t) {
   final p = (f.t / f.life).clamp(0.0, 1.0);
   final fade = 1 - p;
   switch (f.kind) {
+    case 'castSeal':
+      _castSeal(c, f, p, t);
+    case 'callout':
+      if (skillNames) _callout(c, f, p);
     case 'staff' || 'saber' || 'arcGold' || 'arcFire':
       final colr = switch (f.kind) {
         'arcGold' => _gold,
@@ -557,6 +562,121 @@ void drawFx(Canvas c, Fx f, double t) {
         c.drawCircle(Offset(f.x, f.y), 8 * fade, _glow(colr, fade, 5));
       }
   }
+}
+
+/// The seal under a casting hero (1.32.2): a ring of the sect's colour
+/// that opens and turns, eight trigram bars round it, and from tier 1 a
+/// second ring, from tier 2 a column of light, from tier 3 petals of light
+/// thrown out. [Fx.tier] follows the skill's level.
+void _castSeal(Canvas c, Fx f, double p, double t) {
+  final col = f.color;
+  final u = math.min(1.0, p * 3) - 1;
+  final open = 1 + 2.7 * u * u * u + 1.7 * u * u; // ease out, a little past
+  final fade = p < 0.6 ? 1.0 : 1 - (p - 0.6) / 0.4;
+  final r = f.radius * open;
+  if (r <= 1) return;
+  final spin = t * 1.8 + p * 2;
+  c.drawOval(_flat(f.x, f.y, r * 1.05), _glow(col, 0.5 * fade, 12));
+  c.drawOval(_flat(f.x, f.y, r), _a(col, 0.16 * fade));
+  c.drawOval(_flat(f.x, f.y, r), _stroke(col, 0.95 * fade, 3));
+  c.drawOval(_flat(f.x, f.y, r * 0.82), _stroke(0xFFFFF6E0, 0.8 * fade, 1.4));
+  // Eight trigram bars round the ring, turning.
+  for (var i = 0; i < 8; i++) {
+    final a = spin + i * math.pi / 4;
+    final ca = math.cos(a), sa = math.sin(a);
+    final paint = _stroke(i.isEven ? 0xFFFFF6E0 : col, 0.9 * fade, 1.8);
+    for (var k = 0; k < 3; k++) {
+      final rr = r * (0.86 + k * 0.045);
+      final cx = f.x + ca * rr, cy = f.y + sa * rr * 0.5;
+      final tx = -sa * r * 0.11, ty = ca * r * 0.055;
+      if (((i >> k) & 1) == 1) {
+        c.drawLine(Offset(cx - tx, cy - ty), Offset(cx - tx * 0.2, cy - ty * 0.2), paint);
+        c.drawLine(Offset(cx + tx * 0.2, cy + ty * 0.2), Offset(cx + tx, cy + ty), paint);
+      } else {
+        c.drawLine(Offset(cx - tx, cy - ty), Offset(cx + tx, cy + ty), paint);
+      }
+    }
+  }
+  if (f.tier >= 1) {
+    // A second ring turning the other way, with runes on it.
+    final r2 = r * 0.6;
+    c.drawOval(_flat(f.x, f.y, r2), _stroke(col, 0.85 * fade, 2));
+    for (var i = 0; i < 6; i++) {
+      final a = -spin * 1.4 + i * math.pi / 3;
+      c.drawCircle(Offset(f.x + math.cos(a) * r2, f.y + math.sin(a) * r2 * 0.5), 2.6, _a(0xFFFFF6E0, fade));
+    }
+  }
+  if (f.tier >= 2 && p < 0.7) {
+    // A column of light up through the hero.
+    final k = p / 0.7;
+    final h = 150 * Curves.easeOut(math.min(1.0, k * 2));
+    final w = 22 * (1 - k) + 4;
+    c.drawRect(Rect.fromLTRB(f.x - w, f.y - h, f.x + w, f.y), _glow(col, 0.45 * (1 - k), 10));
+    c.drawRect(Rect.fromLTRB(f.x - w * 0.35, f.y - h, f.x + w * 0.35, f.y), _a(0xFFFFF6E0, 0.6 * (1 - k)));
+  }
+  // Motes rising off the seal; more as the skill grows.
+  final n = liteGraphics ? 4 + f.tier * 2 : 6 + f.tier * 4;
+  for (var i = 0; i < n; i++) {
+    final a = _h(i, 11) * math.pi * 2;
+    final d = r * (0.3 + 0.7 * _h(i, 12));
+    final up = p * (50 + 60 * _h(i, 13));
+    c.drawCircle(Offset(f.x + math.cos(a) * d, f.y + math.sin(a) * d * 0.5 - up), 1.6 + 1.6 * _h(i, 14),
+        _a(i % 3 == 0 ? 0xFFFFF6E0 : col, fade));
+  }
+  if (f.tier >= 3) {
+    // Petals of light thrown out flat from the rim.
+    for (var i = 0; i < 12; i++) {
+      final a = i * math.pi / 6 + spin * 0.5;
+      final d = r * (1 + 0.5 * p);
+      c.save();
+      c.translate(f.x + math.cos(a) * d, f.y + math.sin(a) * d * 0.5);
+      c.rotate(a);
+      c.drawOval(const Rect.fromLTRB(-9, -3, 9, 3), _a(i.isEven ? col : 0xFFFFF6E0, 0.85 * fade));
+      c.restore();
+    }
+  }
+}
+
+/// Laid-out callouts by text, colour and size: a dark edge, a rim of the
+/// sect's colour, then the light fill.
+final Map<String, List<TextPainter>> _callouts = {};
+
+/// A big skill's name written above the hero (1.32.2): it bursts in,
+/// floats up and fades, in the sect's colour with a dark edge.
+void _callout(Canvas c, Fx f, double p) {
+  final big = f.tier >= 3;
+  final layers = _callouts['${f.text}|${f.color}|$big'] ??= () {
+    if (_callouts.length > 40) _callouts.clear();
+    final size = big ? 26.0 : 20.0;
+    final base = TextStyle(fontFamily: 'Playfair', fontSize: size, fontWeight: FontWeight.w900, letterSpacing: 1.2);
+    TextPainter lay(Paint paint) => TextPainter(
+          text: TextSpan(text: f.text, style: base.copyWith(foreground: paint)),
+          textDirection: TextDirection.ltr,
+        )..layout();
+    Paint edge(double w, int colr) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeJoin = StrokeJoin.round
+      ..color = Color(colr);
+    return [
+      lay(edge(7, 0xFF1A0E08)),
+      lay(edge(3.5, f.color)),
+      lay(Paint()..color = const Color(0xFFFFF8E0)),
+    ];
+  }();
+  final pop = p < 0.12 ? 1.35 - 0.35 * (p / 0.12) : 1.0;
+  final alpha = p < 0.75 ? 1.0 : 1 - (p - 0.75) / 0.25;
+  final w = layers.last.width, h = layers.last.height;
+  c.save();
+  c.translate(f.x, f.y - 100 - 24 * p);
+  c.scale(pop);
+  c.saveLayer(Rect.fromLTWH(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12),
+      Paint()..color = Color.fromRGBO(255, 255, 255, alpha.clamp(0.0, 1.0)));
+  for (final l in layers) {
+    l.paint(c, Offset(-w / 2, -h / 2));
+  }
+  c.restore();
+  c.restore();
 }
 
 Rect _flat(double x, double y, double r) =>

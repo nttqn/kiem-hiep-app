@@ -129,6 +129,32 @@ class LootNoteSetting {
   }
 }
 
+/// Hiện tên chiêu (1.32.2): the name of a big skill written above the hero
+/// as it is cast. On by default.
+class SkillNameSetting {
+  SkillNameSetting._();
+  static final SkillNameSetting instance = SkillNameSetting._();
+
+  final ValueNotifier<bool> on = ValueNotifier(true);
+
+  Future<void> load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      on.value = prefs.getBool('skill_names') ?? true;
+    } catch (_) {}
+    skillNames = on.value;
+  }
+
+  Future<void> toggle() async {
+    on.value = !on.value;
+    skillNames = on.value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('skill_names', on.value);
+    } catch (_) {}
+  }
+}
+
 /// Tầm nhìn: how much of the map a battle shows. Gần was the only view
 /// before 1.2.8; players on long screens found it narrow.
 class ViewRange {

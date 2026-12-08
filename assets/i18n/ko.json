@@ -4006,5 +4006,7 @@
  "Còn {n}/{max} lượt quét ải hôm nay": "오늘 관문 소탕 {n}/{max}회 남음",
  "Quét Ác Mộng {p0}": "악몽 {p0} 소탕",
  "Lượt thưởng còn {n}/{max}": "보상 횟수 {n}/{max} 남음",
- "Quét": "소탕"
+ "Quét": "소탕",
+ "Hiện tên chiêu": "초식 이름 표시",
+ "Tên chiêu lớn hiện trên đầu khi tung": "큰 초식을 쓸 때 머리 위에 이름 표시"
 }

@@ -320,7 +320,9 @@ class Fx {
       this.x2 = 0,
       this.y2 = 0,
       this.onHero = false,
-      this.color = 0});
+      this.color = 0,
+      this.text = '',
+      this.tier = 0});
   final String kind;
   double x, y;
   final double life;
@@ -330,6 +332,13 @@ class Fx {
 
   /// The element's tint, where the drawing takes one (0 for its own).
   final int color;
+
+  /// What a callout writes (the skill's name, 1.32.2).
+  final String text;
+
+  /// How grand a cast seal is drawn: the skill's level, 0 (below 5) to
+  /// 3 (15, past the breakthrough), so a trained skill looks trained.
+  final int tier;
   double t = 0;
 }
 
@@ -380,7 +389,7 @@ enum EvKind { notice, heroDied, wave, cleared, failed, boss, loot, shake, mercha
 
 /// What the renderer's particles show: a hit landing, a critical one, a
 /// monster falling, a boss falling.
-enum CueKind { hit, crit, death, bossDeath }
+enum CueKind { hit, crit, death, bossDeath, skill }
 
 /// A cue for the renderer's particles. The world only records it; the
 /// battle screen turns it into sparks and dust and clears the list.
@@ -517,6 +526,11 @@ class World {
   /// or a big kill lands) and play in slow motion (a boss falls).
   double hitStop = 0, slowMo = 0;
   double _lastStop = -1;
+  double _lastCallout = -9;
+
+  /// The hit being dealt is the hero's own skill (its burst is drawn in the
+  /// sect's colour).
+  bool _skillCue = false;
 
   /// A boss just came on stage: the battle screen shows them off.
   Mob? introBoss;
@@ -2763,6 +2777,7 @@ class World {
     if (t != null) _aimAt(t.x, t.y);
     final ang = math.atan2(p.aimY, p.aimX);
     _sfx(s.fx);
+    _castFlourish(s, lv);
     switch (s.kind) {
       case SkillKind.arc:
         fx.add(Fx(s.fx, p.x, p.y, life: 0.3, angle: ang, radius: s.range,
@@ -2892,6 +2907,26 @@ class World {
         fx.add(Fx(s.fx, p.x, p.y, life: s.duration, onHero: true));
       case SkillKind.passive:
         break;
+    }
+  }
+
+  /// 1.32.2 (a review: "skills look monotonous"): every cast draws a seal of
+  /// the sect's colour under the hero, grander as the skill levels up, and
+  /// the big ones (cooldown 8 s or more, and the tuyệt kỹ) call their name.
+  void _castFlourish(SkillDef s, int lv) {
+    final p = player;
+    final tier = lv >= 15 ? 3 : lv >= 10 ? 2 : lv >= 5 ? 1 : 0;
+    final col = hero.hanh.color;
+    fx.add(Fx('castSeal', p.x, p.y,
+        life: s.ultimate ? 0.9 : 0.6,
+        radius: s.ultimate ? 72 : 46 + tier * 4,
+        color: col,
+        tier: s.ultimate ? 3 : tier,
+        onHero: true));
+    if (s.ultimate || (s.cooldown >= 8 && time - _lastCallout > 1.2)) {
+      _lastCallout = time;
+      fx.add(Fx('callout', p.x, p.y,
+          life: s.ultimate ? 1.5 : 1.1, color: col, text: tr(s.name), tier: s.ultimate ? 3 : tier, onHero: true));
     }
   }
 
@@ -3318,7 +3353,9 @@ class World {
       dummyReport.hits++;
       if (crit) dummyReport.crits++;
     }
+    _skillCue = skill && as == null;
     _damageMob(m, dmg, crit ? 0xFFFFD34A : 0xFFFFFFFF, big: crit);
+    _skillCue = false;
     if (!m.alive) return;
     if (m.state != MobState.chase) _aggro(m);
     switch (status) {
@@ -3375,7 +3412,11 @@ class World {
     if (dmg > bestHit) bestHit = dmg;
     if (!small) {
       final hy = m.y - 30 * m.def.size;
-      cues.add(VfxCue(big ? CueKind.crit : CueKind.hit, m.x, hy, big ? hero.hanh.color : 0xFFFFF3C4));
+      cues.add(big
+          ? VfxCue(CueKind.crit, m.x, hy, hero.hanh.color)
+          : _skillCue
+              ? VfxCue(CueKind.skill, m.x, hy, hero.hanh.color)
+              : VfxCue(CueKind.hit, m.x, hy, 0xFFFFF3C4));
       // A crit freezes the picture for a blink, at most once a second and
       // never while the hero walks (1.24.2 review: "stutters when moving").
       if (big && !player.moving && time - _lastStop > 1.0) {

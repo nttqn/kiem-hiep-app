@@ -58,25 +58,28 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
-⏩ Quét: ải thường 3★ (10 lần/ngày) và Ác Mộng 3★ nhận thưởng ngay không cần đánh; Tâm Ma quét nhanh mọi tầng có bóng ≤ 70% lực chiến.
-🐉 Thú cưng tiến hóa đổi màu theo hình vẽ, có hào quang.
-💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu bậc cao ra bậc thấp.
-📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình/cửa sổ nổi, kể cả lúc tiết kiệm pin.
-🔔 Báo đồ tự bán lên trên, không che nút; tắt được trong Cài đặt.
-🛡️ Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
+⏩ Quét: ải thường 3★ (10 lần/ngày), Ác Mộng 3★ nhận thưởng ngay; Tâm Ma quét mọi tầng có bóng ≤ 70% lực chiến.
+✨ Chiêu thức có ấn pháp dưới chân lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu môn phái.
+🐉 Thú cưng tiến hóa đổi màu theo hình vẽ.
+💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu.
+📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình, kể cả lúc tiết kiệm pin.
+🔔 Báo đồ tự bán lên trên, không che nút.
+🛡️ Boss Hoàng Kim chặn thêm nhân vật gian lận.
 
 ## What's new (1.32.2, en-US)
 1.32.2
-⏩ Sweep: 3★ dungeons (10/day) and 3★ Nightmares pay at once; Inner Demon quick-sweeps every floor at ≤ 70% of your power.
-🐉 Evolved pets wear their painted colours, with an aura.
-💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs split into lower tiers.
-📱 Auto-fight and AFK keep going in split screen or a floating window, even on battery saver.
-🔔 Auto-sell note moved to the top; can be turned off.
+⏩ Sweep: 3★ dungeons (10/day) and Nightmares pay at once; Inner Demon sweeps floors at ≤ 70% of your power.
+✨ Skills get a seal underfoot that grows with level, names overhead, hits in your sect's colour.
+🐉 Evolved pets wear their painted colours.
+💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs can be split.
+📱 Auto-fight and AFK keep going in split screen, even on battery saver.
+🔔 Auto-sell note moved to the top.
 🛡️ Golden Boss blocks more edited heroes.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
 ⏩ 掃蕩：三星關卡（每日 10 次）與三星噩夢可直接領獎；心魔可快速掃蕩戰力 ≤ 70% 的所有樓層。
+✨ 招式：腳下法印隨招式等級變大，大招名稱顯示於頭上，命中光效採門派顏色。
 🐉 進化寵物換上立繪配色，附光環與光點。
 💊 新增大雙倍丹、大還丹（70 級），使用血參；藥材可分解為低階藥材。
 📱 分割畫面、浮動視窗時自動戰鬥與掛機會繼續，省電模式也一樣。
@@ -86,6 +89,7 @@ Hỗ trợ: trungsmail@gmail.com
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
 ⏩ 소탕: 3성 관문(하루 10회)과 3성 악몽은 바로 보상 획득, 심마는 내 전투력 70% 이하 층을 한 번에 빠른 소탕.
+✨ 초식: 발밑 법인이 초식 레벨에 따라 커지고, 큰 초식 이름이 머리 위에 표시, 타격 효과는 문파 색.
 🐉 진화한 펫이 일러스트 색으로 바뀌고 오라와 빛 입자 추가.
 💊 대쌍배단, 대환단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
 📱 화면 분할·플로팅 창에서도 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.

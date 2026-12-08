@@ -274,6 +274,16 @@ Future<void> showSettings(BuildContext context) {
                   onChanged: (_) => LootNoteSetting.instance.toggle(),
                 ),
               ),
+              ValueListenableBuilder<bool>(
+                valueListenable: SkillNameSetting.instance.on,
+                builder: (_, on, _) => _Toggle(
+                  icon: Icons.auto_awesome_outlined,
+                  label: tr('Hiện tên chiêu'),
+                  hint: tr('Tên chiêu lớn hiện trên đầu khi tung'),
+                  on: on,
+                  onChanged: (_) => SkillNameSetting.instance.toggle(),
+                ),
+              ),
               ListenableBuilder(
                 listenable: NotifyService.instance,
                 builder: (_, _) {

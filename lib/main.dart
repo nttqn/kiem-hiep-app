@@ -33,6 +33,7 @@ Future<void> main() async {
   await LiteMode.instance.load();
   await ShakeSetting.instance.load();
   await LootNoteSetting.instance.load();
+  await SkillNameSetting.instance.load();
   await ViewRange.instance.load();
   await AfkHint.instance.load();
   FrameStats.instance.start();

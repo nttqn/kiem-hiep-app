@@ -71,6 +71,15 @@ class Vfx {
           }
           _add(_P(_K.star, q.x, q.y, 0, 0, 0.22, q.color, 30));
           _add(_P(_K.ring, q.x, q.y, 0, 0, 0.26, q.color, 30));
+        case CueKind.skill:
+          // A skill's blow (1.32.2): a burst in the sect's colour, a star
+          // of light and a ring, bigger than a plain hit.
+          for (var i = 0; i < _n(7); i++) {
+            final a = _rnd(0, math.pi * 2), sp = _rnd(140, 300);
+            _add(_P(_K.spark, q.x, q.y, math.cos(a) * sp, math.sin(a) * sp - 70, _rnd(0.18, 0.32), i.isEven ? q.color : 0xFFFFF6E0, 2));
+          }
+          _add(_P(_K.star, q.x, q.y, 0, 0, 0.18, q.color, 20));
+          if (!liteGraphics) _add(_P(_K.ring, q.x, q.y, 0, 0, 0.24, q.color, 24));
         case CueKind.death:
           // The monster scatters into motes of its own colour and ink.
           for (var i = 0; i < _n((10 * q.size).round()); i++) {
