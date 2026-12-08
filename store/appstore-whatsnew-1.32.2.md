@@ -1,0 +1,33 @@
+# App Store – "Có gì mới" cho iOS 1.32.2
+
+Chỉ phần 1.32.2. Không emoji, không nhắc Android, không nhắc mã quà.
+Dòng "chạy tiếp khi chia đôi màn hình" chỉ có ở bản Play (sửa riêng cho Android), không đưa vào đây.
+Nếu iOS nhảy thẳng từ bản cũ hơn lên 1.32.2 thì ghép thêm appstore-whatsnew-1.32.1.md (và các bản trước nếu cần).
+
+## Tiếng Việt (vi)
+
+Đan dược Huyết Sâm, tách dược liệu
+• Luyện đan: Đại Song Bội Đan (kinh nghiệm x2 trong 60 phút) và Đại Hoàn Đan (sinh lực, công lực, phòng thủ) mở ở cấp 70, dùng Huyết Sâm.
+• Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
+• Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
+
+## English (U.S.) (en-US)
+
+Blood Ginseng pills, herb splitting
+• Alchemy: the Great Double Pill (x2 EXP for 60 minutes) and Great Restoration Pill (HP, attack, defense) open at level 70 and use Blood Ginseng.
+• Split herbs: turn 1 high-tier herb into 3 of the tier below.
+• The Golden Boss board now blocks more edited heroes.
+
+## 繁體中文 (zh-Hant)
+
+血參丹藥、分解藥材
+• 煉丹：新增大雙倍丹（60 分鐘內經驗 x2）與大還丹（氣血、攻擊、防禦），70 級開放，使用血參。
+• 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
+• 黃金首領排行榜加強阻擋修改數值的角色。
+
+## 한국어 (ko)
+
+혈삼 단약, 약재 분해
+• 연단: 대쌍배단(60분간 경험치 2배)과 대환단(체력, 공격력, 방어력) 추가, 70레벨 개방, 혈삼 사용.
+• 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
+• 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.

@@ -200,6 +200,16 @@ service cloud.firestore {
         && (request.resource.data.rebirths > 0
             || request.resource.data.dmg <= 4122 * request.resource.data.level
                 * request.resource.data.level * request.resource.data.level)
+        // Potential points as on Boss Thế Giới (2026-12-08: "hihihehe", cs5,
+        // posted 15.7 billion with 66,686 points where 880 is the most).
+        && (!('pts' in request.resource.data)
+            || (request.resource.data.pts is int
+                && (request.resource.data.pts <= (request.resource.data.level - 1) * 5
+                        + request.resource.data.rebirths * 40 + 190
+                    || (request.resource.data.rebirths >= 6
+                        && request.resource.data.pts <= (request.resource.data.level - 1) * 5
+                            + request.resource.data.level * 5
+                            + request.resource.data.rebirths * 40 + 190))))
         && !exists(/databases/$(database)/documents/lbBans/$(request.auth.uid));
       // A row that is not there is fine to delete (1.13.0: hiding deleted
       // every slot and day, and each missing one counted as a rules error).

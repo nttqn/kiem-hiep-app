@@ -580,12 +580,18 @@ class Leaderboard extends ChangeNotifier {
   }
 
   static bool _plausibleBoss(Map<String, dynamic> m, [bool golden = false]) {
-    final dmg = m['dmg'], cs = m['rebirths'], lv = m['level'];
+    final dmg = m['dmg'], cs = m['rebirths'], lv = m['level'], pts = m['pts'];
     return dmg is num &&
         cs is num &&
         lv is num &&
-        dmg <= (golden ? goldBossDayCap(cs.toInt(), lv.toInt()) : worldBossDayCap(cs.toInt(), lv.toInt()));
+        dmg <= (golden ? goldBossDayCap(cs.toInt(), lv.toInt()) : worldBossDayCap(cs.toInt(), lv.toInt())) &&
+        (pts is! num || pts <= bossPtsCap(cs.toInt(), lv.toInt()));
   }
+
+  /// Potential points a boss row may carry, as firestore.rules allow
+  /// (2026-12-08: a Hoàng Kim row with 66,686 where 880 is the most).
+  static int bossPtsCap(int rebirths, int level) =>
+      (level - 1) * 5 + rebirths * 40 + 190 + (rebirths >= 6 ? level * 5 : 0);
 
   Future<int?> placeBoss(String day, int dmg, {bool golden = false}) async {
     final dbg = debugBoss;

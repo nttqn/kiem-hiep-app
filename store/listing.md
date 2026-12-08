@@ -56,29 +56,55 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
+1.32.2
+💊 Luyện đan: Đại Song Bội Đan (x2 kinh nghiệm 60 phút) và Đại Hoàn Đan (sinh lực, công, phòng) mở ở cấp 70, dùng Huyết Sâm.
+🌿 Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
+📱 Tự đánh và Treo máy chạy tiếp khi để game cạnh app khác (chia đôi màn hình, cửa sổ nổi), kể cả khi bật tiết kiệm pin.
+🛡️ Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
+
+## What's new (1.32.2, en-US)
+1.32.2
+💊 Alchemy: Great Double Pill (x2 EXP for 60 min) and Great Restoration Pill (HP, attack, defense) open at level 70 and use Blood Ginseng.
+🌿 Split herbs: 1 high-tier herb into 3 of the tier below.
+📱 Auto-fight and AFK keep going with the game beside another app (split screen, floating window), even on battery saver.
+🛡️ Golden Boss board blocks more edited heroes.
+
+## 更新內容（1.32.2，zh-TW）
+1.32.2
+💊 煉丹：新增大雙倍丹（60 分鐘經驗 x2）與大還丹（氣血、攻擊、防禦），70 級開放，使用血參。
+🌿 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
+📱 遊戲與其他 App 並排（分割畫面、浮動視窗）時，自動戰鬥與掛機會繼續，開啟省電模式也一樣。
+🛡️ 黃金首領排行榜加強阻擋修改數值的角色。
+
+## 업데이트 내용 (1.32.2, ko-KR)
+1.32.2
+💊 연단: 대쌍배단(60분간 경험치 2배)과 대환단(체력, 공격, 방어) 추가, 70레벨 개방, 혈삼 사용.
+🌿 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
+📱 게임을 다른 앱과 함께 띄워도(화면 분할, 플로팅 창) 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
+🛡️ 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.
+
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1
-🏡 Trang viên cấp 15: 8 ô ruộng, nhà tằm chứa 22 giờ.
+🏡 Trang viên lên cấp 15: 8 ô ruộng, nhà tằm chứa tới 22 giờ.
 🏺 5 món bày biện mới (cấp 11–15).
-🧵 Tơ tằm bán giá cao hơn, thêm nút Bán hết.
-⭐ Mỗi món ★10 thức tỉnh 1 dòng; Bộ ★10 thưởng ở 3/5/7 món; vũ khí ★10 sáng đỏ.
-🏪 Tàng Kinh Các, Tiệm Uy danh bán thêm nguyên liệu và ngọc bậc 7.
+🧵 Tơ tằm bán giá cao hơn theo chuyển sinh, thêm nút Bán hết.
+⭐ Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món; vũ khí ★10 sáng đỏ.
+🏪 Tàng Kinh Các, Tiệm Uy danh bán thêm Tinh Thạch, Thần Thiết, Tinh Phách, Tiên Ngọc, ngọc bậc 7.
 🛡️ Áo giáp cấp 80+ hiện thành giáp sắt.
-📜 Bí kíp ưu tiên kiểu chưa đủ; trang thừa đổi ra cống hiến.
-✨ Tiên phẩm hiện rõ chỉ số gốc.
-💊 Đại Hoàn Đan, Đại Song Bội Đan (cấp 70) dùng Huyết Sâm; tách dược liệu ra bậc thấp.
+📜 Bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi ra cống hiến.
+✨ Tiên phẩm hiện rõ dòng chỉ số gốc.
 
 ## What's new (1.32.1, en-US)
 1.32.1
-🏡 Estate level 15: 8 fields, 22 h silk house.
+🏡 Estate up to level 15: 8 fields, silk house holds 22 h.
 🏺 5 new keepsakes (levels 11–15).
-🧵 Silk sells higher; Sell all button.
-⭐ ★10 pieces awaken a line; ★10 Set bonuses at 3/5/7; red ★10 weapons.
-🏪 Pavilion and Renown Shop sell more materials and tier 7 gems.
+🧵 Silk sells higher per rebirth; new Sell all button.
+⭐ Each ★10 piece awakens a line; ★10 Set bonuses at 3/5/7 pieces; ★10 weapons glow red.
+🏪 Scripture Pavilion and Renown Shop add Star Stones, Divine Iron, Beast Souls, Jade, tier 7 gems.
 🛡️ Level 80+ armour shows as iron plate.
-📜 Manual pages fill unfinished schools first.
-✨ Immortal gear shows its base stats.
-💊 Two lv 70 pills use Blood Ginseng; herbs split to lower tiers.
+📜 Manual pages fill unfinished schools first; spares become contribution.
+✨ Immortal gear shows its base stat line.
 
 ## 更新內容（1.32.1，zh-TW）
 1.32.1
@@ -90,7 +116,6 @@ Hỗ trợ: trungsmail@gmail.com
 ✨ 仙品裝備現在顯示「基礎屬性每品 +5%」。
 🛡️ 80 級以上的鎧甲在角色身上顯示為鐵甲。
 📜 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
-💊 煉丹：新增大還丹、大雙倍丹（70 級）使用血參；藥材可分解為低階藥材。
 
 ## 업데이트 내용 (1.32.1, ko-KR)
 1.32.1
@@ -102,7 +127,6 @@ Hỗ trợ: trungsmail@gmail.com
 ✨ 선품 장비에 "선품마다 기본 능력치 +5%" 줄 표시.
 🛡️ 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 📜 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.
-💊 연단: 대환단, 대쌍배단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
 
 ## Có gì mới (bản 1.32.0, ≤ 500 ký tự)
 1.32.0

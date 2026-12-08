@@ -14,7 +14,6 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • Trang bị Tiên phẩm hiện rõ dòng chỉ số gốc +5% mỗi phẩm.
 • Áo giáp cấp 80 trở lên hiện thành giáp sắt trên nhân vật.
 • Trang bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi thành cống hiến.
-• Luyện đan: Đại Hoàn Đan và Đại Song Bội Đan (cấp 70) dùng Huyết Sâm; tách dược liệu bậc cao thành 3 dược liệu bậc thấp hơn.
 
 ## English (U.S.) (en-US)
 
@@ -27,7 +26,6 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • Immortal-grade gear now shows its base stats +5% per grade line.
 • Level 80+ armour now shows as iron plate on your hero.
 • Manual pages go to schools not yet full; spare pages turn into contribution.
-• Alchemy: the Great Restoration Pill and Great Double Pill (level 70) use Blood Ginseng; split a herb into 3 of the tier below.
 
 ## 繁體中文 (zh-Hant)
 
@@ -40,7 +38,6 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 仙品裝備現在顯示基礎屬性每品 +5%。
 • 80 級以上的鎧甲在角色身上顯示為鐵甲。
 • 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
-• 煉丹：新增大還丹、大雙倍丹（70 級），使用血參；藥材可分解為 3 個低一階的藥材。
 
 ## 한국어 (ko)
 
@@ -53,4 +50,3 @@ Nếu iOS nhảy thẳng từ 1.31.1 lên 1.32.1 thì dùng bản trong appstore
 • 선품 장비에 선품마다 기본 능력치 +5% 줄 표시.
 • 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 • 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.
-• 연단: 대환단, 대쌍배단(70레벨) 추가, 혈삼 사용. 약재 1개를 하위 약재 3개로 분해 가능.
