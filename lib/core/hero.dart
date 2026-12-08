@@ -44,6 +44,7 @@ import 'manuals.dart';
 import 'meridians.dart';
 import 'monthly.dart';
 import 'mount_skins.dart';
+import 'mount_stars.dart';
 import 'mounts.dart';
 import 'nightmare.dart';
 import 'pet_evolve.dart';
@@ -509,6 +510,10 @@ class HeroData {
   // the hero rides at all.
   final Map<String, int> mountLevels = {};
   String activeMount = '';
+
+  /// Stars by mount and Mã Hồn held (mount_stars.dart, 1.32.2).
+  final Map<String, int> mountStars = {};
+  int mountSouls = 0;
 
   /// Mount looks bought, and the one each mount wears.
   final Set<String> ownedSkins = {};
@@ -1016,10 +1021,8 @@ class HeroData {
     final pet = petById[activePet];
     if (pet != null) add({pet.bonus: pet.bonusAt(petLevels[pet.id] ?? 1)});
     final mount = ridingMount;
-    if (mount != null) {
-      final lv = mountLevels[mount.id] ?? 1;
-      add({Bonus.move: mount.moveAt(lv), mount.bonus: mount.bonusAt(lv)});
-    }
+    if (mount != null) add(mount.bonusesAt(mountLevels[mount.id] ?? 1, mountStar(mount.id)));
+    add(stableBonuses);
     buffs.forEach((id, left) {
       final p = pillById[id];
       if (p != null && left > 0) add(p.bonus);
@@ -3443,6 +3446,10 @@ class HeroData {
       petSouls += petSoulRealm;
       lines.add(tr('+{n} Linh Nguyên', {'n': petSoulRealm}));
     }
+    if (d.level >= mountSoulMobLevel) {
+      mountSouls += mountSoulRealm;
+      lines.add(tr('+{n} Mã Hồn', {'n': mountSoulRealm}));
+    }
     gainExp(xp);
     return lines;
   }
@@ -3845,6 +3852,7 @@ class HeroData {
         'lh': [rbQuest, rbDone],
         'bounty': [bountyDay, bountyLeft, bountyAds, [for (final b in bounties) b.toJson()]],
         'mount': [activeMount, riding, mountLevels],
+        if (mountSouls > 0 || mountStars.isNotEmpty) 'mst': [mountSouls, mountStars],
         'mskin': [ownedSkins.toList(), mountSkin],
         'alch': [herbs, pills, buffs, potentialPills],
         'arena': [arenaPoints, arenaCoins, arenaDay, arenaFights, arenaAds, arenaSalaryDay, arenaWins, arenaRefresh],
@@ -4529,6 +4537,13 @@ class HeroData {
       });
       h.riding = mount[1] as bool;
       h.activeMount = h.mountLevels.containsKey(mount[0]) ? mount[0] as String : '';
+    }
+    final mst = m['mst'];
+    if (mst is List && mst.length == 2) {
+      if (mst[0] is int) h.mountSouls = math.max(0, mst[0] as int);
+      (mst[1] as Map? ?? const {}).forEach((k, v) {
+        if (mountById.containsKey(k) && v is int && v > 0) h.mountStars['$k'] = v.clamp(0, maxMountStar);
+      });
     }
     h.unlockMounts(quiet: true);
     final ms = m['mskin'];

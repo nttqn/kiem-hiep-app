@@ -26,6 +26,7 @@ import 'manuals.dart';
 import 'newbie.dart';
 import 'nightmare.dart';
 import 'luan_kiem.dart';
+import 'mount_stars.dart';
 import 'pet_evolve.dart';
 import 'pets.dart';
 import 'realm.dart';
@@ -2925,6 +2926,8 @@ class World {
         onHero: true));
     if (s.ultimate || (s.cooldown >= 8 && time - _lastCallout > 1.2)) {
       _lastCallout = time;
+      // One name at a time: a new one replaces the one still floating.
+      fx.removeWhere((f) => f.kind == 'callout');
       fx.add(Fx('callout', p.x, p.y,
           life: s.ultimate ? 1.5 : 1.1, color: col, text: tr(s.name), tier: s.ultimate ? 3 : tier, onHero: true));
     }
@@ -3579,6 +3582,10 @@ class World {
       final ln = hero.rollPetSoul(m.level, m.big, rng);
       if (ln > 0) {
         events.add(GameEvent(EvKind.loot, text: tr('Nhặt được {n} Linh Nguyên', {'n': ln}), color: 0xFFB8F0C8));
+      }
+      final mh = hero.rollMountSoul(m.level, m.def.boss);
+      if (mh > 0) {
+        events.add(GameEvent(EvKind.loot, text: tr('Nhặt được {n} Mã Hồn', {'n': mh}), color: 0xFFFFB86A));
       }
       // Ghép chữ (1.31.0): letters while a run is on.
       final letters = hero.wordKill(big: m.big, boss: m.def.boss, rng: rng);

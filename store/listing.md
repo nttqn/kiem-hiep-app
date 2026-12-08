@@ -58,26 +58,27 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
-⏩ Quét: ải thường 3★ (10 lần/ngày), Ác Mộng 3★ nhận thưởng ngay; Tâm Ma quét mọi tầng có bóng ≤ 70% lực chiến.
-✨ Chiêu thức có ấn pháp dưới chân lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu môn phái.
+🐎 Thú cưỡi Thăng sao ★1-5 bằng Mã Hồn; Chuồng thú: mọi thú đã có đều cộng chỉ số.
+⏩ Quét: ải 3★ (10 lần/ngày), Ác Mộng 3★ nhận thưởng ngay; Tâm Ma quét tầng có bóng ≤ 70% lực chiến.
+✨ Chiêu thức: ấn pháp lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu môn phái.
 🐉 Thú cưng tiến hóa đổi màu theo hình vẽ.
 💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu.
-📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình, kể cả lúc tiết kiệm pin.
+📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình.
 🔔 Báo đồ tự bán lên trên, không che nút.
-🛡️ Boss Hoàng Kim chặn thêm nhân vật gian lận.
 
 ## What's new (1.32.2, en-US)
 1.32.2
+🐎 Mounts rise to ★5 with Mount Souls; the Stable: every mount you own adds stats.
 ⏩ Sweep: 3★ dungeons (10/day) and Nightmares pay at once; Inner Demon sweeps floors at ≤ 70% of your power.
-✨ Skills get a seal underfoot that grows with level, names overhead, hits in your sect's colour.
+✨ Skills: a seal underfoot that grows with level, names overhead, sect-coloured hits.
 🐉 Evolved pets wear their painted colours.
 💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs can be split.
-📱 Auto-fight and AFK keep going in split screen, even on battery saver.
+📱 Auto-fight and AFK keep going in split screen.
 🔔 Auto-sell note moved to the top.
-🛡️ Golden Boss blocks more edited heroes.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
+🐎 坐騎可用馬魂升星至 ★5；馬廄：擁有的每隻坐騎都會增加屬性。
 ⏩ 掃蕩：三星關卡（每日 10 次）與三星噩夢可直接領獎；心魔可快速掃蕩戰力 ≤ 70% 的所有樓層。
 ✨ 招式：腳下法印隨招式等級變大，大招名稱顯示於頭上，命中光效採門派顏色。
 🐉 進化寵物換上立繪配色，附光環與光點。
@@ -88,6 +89,7 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
+🐎 탈것을 마혼으로 ★5까지 승성, 마구간: 보유한 모든 탈것이 능력치 추가.
 ⏩ 소탕: 3성 관문(하루 10회)과 3성 악몽은 바로 보상 획득, 심마는 내 전투력 70% 이하 층을 한 번에 빠른 소탕.
 ✨ 초식: 발밑 법인이 초식 레벨에 따라 커지고, 큰 초식 이름이 머리 위에 표시, 타격 효과는 문파 색.
 🐉 진화한 펫이 일러스트 색으로 바뀌고 오라와 빛 입자 추가.

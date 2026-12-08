@@ -4,6 +4,8 @@ import 'essence.dart';
 import 'festival.dart';
 import 'gems.dart';
 import 'hero.dart';
+import 'mount_stars.dart';
+import 'mounts.dart' show maxMountLevel;
 import 'ngo_dao.dart';
 import 'pet_evolve.dart';
 import 'tang_bao.dart' show tbdDailyDrops, tbdMaxHeld;
@@ -236,6 +238,17 @@ List<BagEntry> bagEntries(HeroData h) {
         art: 'mat_linhnguyen',
         use: tr('Tiến hóa linh thú đã đạt cấp tối đa (Đồng hành → Linh thú).'),
         source: tr('Quái cấp {lv} trở lên ngoài bản đồ luyện công thỉnh thoảng rơi, boss và tinh anh luôn rơi; vượt Bí cảnh được {n} viên.', {'lv': petSoulMobLevel, 'n': petSoulRealm}),
+      ),
+    if (h.mountSouls > 0 || h.mountStars.isNotEmpty)
+      BagEntry(
+        id: 'mountsoul',
+        name: tr('Mã Hồn'),
+        kind: BagKind.mat,
+        count: h.mountSouls,
+        color: 0xFFFFB86A,
+        art: 'mat_mahon',
+        use: tr('Thăng sao thú cưỡi đã đạt cấp {lv} (Đồng hành → Thú cưỡi), tối đa {s} sao.', {'lv': maxMountLevel, 's': maxMountStar}),
+        source: tr('Boss ngoài bản đồ cấp {lv} trở lên rơi 1 viên mỗi lần hạ; vượt Bí cảnh cấp {lv}+ được {n} viên.', {'lv': mountSoulMobLevel, 'n': mountSoulRealm}),
       ),
     if (h.tienJade > 0 || h.daoOpen)
       BagEntry(

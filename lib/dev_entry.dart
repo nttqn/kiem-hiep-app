@@ -33,6 +33,7 @@ import 'core/fishing.dart';
 import 'core/gold_sets.dart';
 import 'core/manuals.dart';
 import 'core/mount_skins.dart';
+import 'core/mount_stars.dart';
 import 'core/mounts.dart';
 import 'core/nightmare.dart';
 import 'core/lore.dart';
@@ -396,6 +397,19 @@ Future<void> main() async {
       }
       h.activeMount = mount == 'all' ? 'hanhuyet' : mount;
     }
+    // mstar=<n>: every owned mount at level 10 with n stars (n<0: level 10,
+    // no stars); mhon=<n> Mã Hồn.
+    final mstar = int.tryParse(q['mstar'] ?? '');
+    if (mstar != null) {
+      var i = 0;
+      for (final id in h.mountLevels.keys.toList()) {
+        h.mountLevels[id] = maxMountLevel;
+        // Spread the stars so the row shows every count.
+        if (mstar >= 0) h.mountStars[id] = (mstar - i++ % (mstar + 1)).clamp(0, maxMountStar);
+      }
+    }
+    final mhon = int.tryParse(q['mhon'] ?? '');
+    if (mhon != null) h.mountSouls = mhon;
     // skin=<id> puts that mount look on (and rides its mount).
     final skin = skinById[q['skin']];
     if (skin != null) {
