@@ -3988,5 +3988,13 @@
  " · tuần này còn {left}/{per}": " · 이번 주 {left}/{per} 남음",
  "Chọn hành của ngọc": "보석 속성 선택",
  "1 Hung Thú Tinh Phách": "흉수정백 1개",
- "5 Tiên Ngọc": "선옥 5개"
+ "5 Tiên Ngọc": "선옥 5개",
+ "Đại Song Bội Đan": "대쌍배단",
+ "Như Song Bội Đan (kinh nghiệm từ quái x2) nhưng kéo dài 60 phút, cộng chung thời gian với Song Bội Đan.": "쌍배단과 같음(몬스터 경험치 2배)이지만 60분간 지속되며 쌍배단과 시간을 공유합니다.",
+ "Đại Hoàn Đan": "대환단",
+ "Sinh lực +15%, công lực +8%, phòng thủ +8% trong 30 phút. Cộng thêm với Cuồng Lực Đan và Kim Cang Đan.": "30분 동안 체력 +15%, 공격력 +8%, 방어력 +8%. 광력단, 금강단과 중첩됩니다.",
+ "Tách dược liệu": "약재 분해",
+ "Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.": "{from} 1개를 {to} {n}개로 분해합니다. 다시 합칠 수 없습니다.",
+ "Tất cả ({n})": "전부 ({n})",
+ "Mở ở cấp {p0}": "레벨 {p0}에 개방"
 }

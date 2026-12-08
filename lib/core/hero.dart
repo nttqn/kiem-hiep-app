@@ -2078,8 +2078,11 @@ class HeroData {
 
   void addHerb(int tier, [int n = 1]) => herbs[tier.clamp(0, herbs.length - 1)] += n;
 
+  /// Whether [p]'s recipe is open at this level.
+  bool pillOpen(PillDef p) => level >= p.minLevel || rebirths > 0;
+
   bool canCraft(PillDef p) {
-    if (gold < p.gold) return false;
+    if (!pillOpen(p) || gold < p.gold) return false;
     for (var i = 0; i < p.herbs.length; i++) {
       if (herbs[i] < p.herbs[i]) return false;
     }
@@ -2097,13 +2100,22 @@ class HeroData {
     return true;
   }
 
+  /// Splits [n] herbs of [tier] into [herbSplitYield] each of the tier
+  /// below. There is no way back up, so nothing can be looped.
+  bool splitHerb(int tier, int n) {
+    if (tier < 1 || tier >= herbs.length || n <= 0 || herbs[tier] < n) return false;
+    herbs[tier] -= n;
+    herbs[tier - 1] += n * herbSplitYield;
+    return true;
+  }
+
   /// Seconds of [id]'s buff left.
   double buffLeft(String id) => buffs[id] ?? 0;
 
   bool canUsePill(PillDef p) {
     if ((pills[p.id] ?? 0) <= 0) return false;
     return switch (p.kind) {
-      PillKind.buff => buffLeft(p.id) + p.minutes * 60 <= maxBuffMinutes * 60 + 1,
+      PillKind.buff => buffLeft(p.buff) + p.minutes * 60 <= maxBuffMinutes * 60 + 1,
       PillKind.potions => true,
       PillKind.potential => potentialPills < maxPotentialPills,
     };
@@ -2124,7 +2136,7 @@ class HeroData {
     if (pills[p.id] == 0) pills.remove(p.id);
     switch (p.kind) {
       case PillKind.buff:
-        buffs[p.id] = buffLeft(p.id) + p.minutes * 60;
+        buffs[p.buff] = buffLeft(p.buff) + p.minutes * 60;
       case PillKind.potions:
         hpPots += 10;
         mpPots += 10;

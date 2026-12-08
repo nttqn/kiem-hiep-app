@@ -58,25 +58,27 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1
-🏡 Trang viên lên cấp 15: 8 ô ruộng, nhà tằm chứa tới 22 giờ.
+🏡 Trang viên cấp 15: 8 ô ruộng, nhà tằm chứa 22 giờ.
 🏺 5 món bày biện mới (cấp 11–15).
-🧵 Tơ tằm bán giá cao hơn theo chuyển sinh, thêm nút Bán hết.
-⭐ Mỗi món ★10 thức tỉnh 1 dòng riêng; Bộ ★10 thưởng ở 3/5/7 món; vũ khí ★10 sáng đỏ.
-🏪 Tàng Kinh Các, Tiệm Uy danh bán thêm Tinh Thạch, Thần Thiết, Tinh Phách, Tiên Ngọc, ngọc bậc 7.
+🧵 Tơ tằm bán giá cao hơn, thêm nút Bán hết.
+⭐ Mỗi món ★10 thức tỉnh 1 dòng; Bộ ★10 thưởng ở 3/5/7 món; vũ khí ★10 sáng đỏ.
+🏪 Tàng Kinh Các, Tiệm Uy danh bán thêm nguyên liệu và ngọc bậc 7.
 🛡️ Áo giáp cấp 80+ hiện thành giáp sắt.
-📜 Bí kíp ưu tiên rơi cho kiểu chưa đủ; trang thừa đổi ra cống hiến.
-✨ Tiên phẩm hiện rõ dòng chỉ số gốc.
+📜 Bí kíp ưu tiên kiểu chưa đủ; trang thừa đổi ra cống hiến.
+✨ Tiên phẩm hiện rõ chỉ số gốc.
+💊 Đại Hoàn Đan, Đại Song Bội Đan (cấp 70) dùng Huyết Sâm; tách dược liệu ra bậc thấp.
 
 ## What's new (1.32.1, en-US)
 1.32.1
-🏡 Estate up to level 15: 8 fields, silk house holds 22 h.
+🏡 Estate level 15: 8 fields, 22 h silk house.
 🏺 5 new keepsakes (levels 11–15).
-🧵 Silk sells higher per rebirth; new Sell all button.
-⭐ Each ★10 piece awakens a line; ★10 Set bonuses at 3/5/7 pieces; ★10 weapons glow red.
-🏪 Scripture Pavilion and Renown Shop add Star Stones, Divine Iron, Beast Souls, Jade, tier 7 gems.
+🧵 Silk sells higher; Sell all button.
+⭐ ★10 pieces awaken a line; ★10 Set bonuses at 3/5/7; red ★10 weapons.
+🏪 Pavilion and Renown Shop sell more materials and tier 7 gems.
 🛡️ Level 80+ armour shows as iron plate.
-📜 Manual pages fill unfinished schools first; spares become contribution.
-✨ Immortal gear shows its base stat line.
+📜 Manual pages fill unfinished schools first.
+✨ Immortal gear shows its base stats.
+💊 Two lv 70 pills use Blood Ginseng; herbs split to lower tiers.
 
 ## 更新內容（1.32.1，zh-TW）
 1.32.1
@@ -88,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 ✨ 仙品裝備現在顯示「基礎屬性每品 +5%」。
 🛡️ 80 級以上的鎧甲在角色身上顯示為鐵甲。
 📜 秘笈頁優先掉落未滿的篇；多餘的頁轉為貢獻。
+💊 煉丹：新增大還丹、大雙倍丹（70 級）使用血參；藥材可分解為低階藥材。
 
 ## 업데이트 내용 (1.32.1, ko-KR)
 1.32.1
@@ -99,6 +102,7 @@ Hỗ trợ: trungsmail@gmail.com
 ✨ 선품 장비에 "선품마다 기본 능력치 +5%" 줄 표시.
 🛡️ 80레벨 이상 갑옷은 캐릭터에 철갑으로 표시.
 📜 비급 페이지는 미완성 편에 우선 드롭, 남는 페이지는 공헌으로 전환.
+💊 연단: 대환단, 대쌍배단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
 
 ## Có gì mới (bản 1.32.0, ≤ 500 ký tự)
 1.32.0

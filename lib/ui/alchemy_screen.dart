@@ -80,6 +80,15 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
                             ],
                           ),
                         ),
+                        if (i > 0 && h.herbs[i] > 0)
+                          IconButton(
+                            tooltip: tr('Tách dược liệu'),
+                            visualDensity: VisualDensity.compact,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                            icon: const Icon(Icons.call_split, size: 18, color: goldLight),
+                            onPressed: () => _split(i),
+                          ),
                       ],
                     ),
                   ),
@@ -88,6 +97,57 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  /// Tách dược liệu: one herb into [herbSplitYield] of the tier below.
+  Future<void> _split(int tier) async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        final have = h.herbs[tier];
+        Widget btn(String label, int n) => TextButton(
+              onPressed: n <= 0 || have < n
+                  ? null
+                  : () {
+                      if (!h.splitHerb(tier, n)) return;
+                      SoundService.instance.cue('magic');
+                      SaveService.instance.save();
+                      setD(() {});
+                      setState(() {});
+                    },
+              child: Text(label),
+            );
+        return AlertDialog(
+          backgroundColor: lacquer,
+          scrollable: true,
+          title: Text(tr('Tách dược liệu'), style: titleStyle(18)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  tr('Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.',
+                      {'from': herbNames[tier], 'n': herbSplitYield, 'to': herbNames[tier - 1]}),
+                  style: small),
+              const SizedBox(height: 8),
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: 4, children: [
+                _herbDot(tier),
+                Text(' ${tr(herbNames[tier])} · ${h.herbs[tier]}', style: bold.copyWith(fontSize: 13)),
+                const SizedBox(width: 14),
+                _herbDot(tier - 1),
+                Text(' ${tr(herbNames[tier - 1])} · ${h.herbs[tier - 1]}', style: bold.copyWith(fontSize: 13)),
+              ]),
+            ],
+          ),
+          actions: [
+            btn('x1', 1),
+            btn('x10', 10),
+            btn(tr('Tất cả ({n})', {'n': have}), have),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng'))),
+          ],
+        );
+      }),
     );
   }
 
@@ -116,6 +176,7 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
 
   Widget _recipe(PillDef p, bool open) {
     final can = open && h.canCraft(p);
+    final lvOk = h.pillOpen(p);
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
@@ -134,6 +195,9 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
               children: [
                 Text(tr(p.name), style: bold.copyWith(color: Color(p.color))),
                 Text(tr(p.desc), style: small.copyWith(fontSize: 11)),
+                if (!lvOk)
+                  Text(tr('Mở ở cấp {p0}', {'p0': p.minLevel}),
+                      style: small.copyWith(fontSize: 11, color: const Color(0xFFFF8A7A), fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
                 Wrap(
                   spacing: 8,
@@ -199,7 +263,7 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
 
   Widget _pills() {
     final owned = [for (final p in pills) if ((h.pills[p.id] ?? 0) > 0) p];
-    final active = [for (final p in pills) if (h.buffLeft(p.id) > 0) p];
+    final active = [for (final p in pills) if (p.buff == p.id && h.buffLeft(p.id) > 0) p];
     return Panel(
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -275,7 +339,7 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
                   final n = h.fillPill(p);
                   if (n == 0) return;
                   SoundService.instance.cue('potion');
-                  _changed(tr('{pName} x{n}: còn {p0} phút', {'pName': tr(p.name), 'n': n, 'p0': (h.buffLeft(p.id) / 60).ceil()}));
+                  _changed(tr('{pName} x{n}: còn {p0} phút', {'pName': tr(p.name), 'n': n, 'p0': (h.buffLeft(p.buff) / 60).ceil()}));
                 },
               ),
               const SizedBox(width: 6),

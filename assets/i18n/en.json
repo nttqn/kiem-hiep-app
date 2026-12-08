@@ -3988,5 +3988,13 @@
  " · tuần này còn {left}/{per}": " · {left}/{per} left this week",
  "Chọn hành của ngọc": "Choose the gem's element",
  "1 Hung Thú Tinh Phách": "1 Beast Soul",
- "5 Tiên Ngọc": "5 Immortal Jade"
+ "5 Tiên Ngọc": "5 Immortal Jade",
+ "Đại Song Bội Đan": "Great Double Pill",
+ "Như Song Bội Đan (kinh nghiệm từ quái x2) nhưng kéo dài 60 phút, cộng chung thời gian với Song Bội Đan.": "Like the Double Pill (x2 monster EXP) but lasts 60 minutes; shares its time with the Double Pill.",
+ "Đại Hoàn Đan": "Great Restoration Pill",
+ "Sinh lực +15%, công lực +8%, phòng thủ +8% trong 30 phút. Cộng thêm với Cuồng Lực Đan và Kim Cang Đan.": "+15% HP, +8% attack, +8% defense for 30 minutes. Stacks with the Fury and Vajra Pills.",
+ "Tách dược liệu": "Split herbs",
+ "Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.": "Split 1 {from} into {n} {to}. They cannot be joined back.",
+ "Tất cả ({n})": "All ({n})",
+ "Mở ở cấp {p0}": "Opens at level {p0}"
 }

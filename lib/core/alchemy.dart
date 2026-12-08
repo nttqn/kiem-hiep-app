@@ -32,6 +32,8 @@ class PillDef {
     required this.color,
     this.bonus = const {},
     this.minutes = 0,
+    this.minLevel = 0,
+    this.buffId,
   });
 
   final String id, name, desc;
@@ -45,7 +47,19 @@ class PillDef {
   /// What a buff pill adds while it lasts, and for how long (play time).
   final Map<Bonus, double> bonus;
   final int minutes;
+
+  /// Hero level that opens the recipe (any rebirth opens it too).
+  final int minLevel;
+
+  /// The buff a pill feeds when it shares one with another pill (Đại Song
+  /// Bội Đan adds to Song Bội Đan's time); its own id otherwise.
+  final String? buffId;
+  String get buff => buffId ?? id;
 }
+
+/// Herbs from splitting one herb into the tier below (Huyết Sâm piled up
+/// once the 30 Tẩy Tủy Đan were eaten; players had nothing to make).
+const int herbSplitYield = 3;
 
 /// Buff pills stack their time up to this many minutes.
 /// 1.13.3: 6 hours (was 2); then 12 (a night on auto, Mệt mỏi still applies), so
@@ -85,6 +99,16 @@ const pills = <PillDef>[
       id: 'taytuy', name: 'Tẩy Tủy Đan', kind: PillKind.potential, color: 0xFFC8A0FF,
       desc: 'Tẩy kinh phạt tủy: vĩnh viễn +3 điểm tiềm năng (tối đa 30 viên).',
       herbs: [0, 0, 0, 3, 2], gold: 8000),
+  // Huyết Sâm recipes, for heroes past the 30 Tẩy Tủy Đan.
+  PillDef(
+      id: 'daisongboi', name: 'Đại Song Bội Đan', kind: PillKind.buff, color: 0xFF7A90FF, minutes: 60,
+      buffId: 'songboi', minLevel: 70,
+      desc: 'Như Song Bội Đan (kinh nghiệm từ quái x2) nhưng kéo dài 60 phút, cộng chung thời gian với Song Bội Đan.',
+      herbs: [0, 0, 0, 0, 3], gold: 2000),
+  PillDef(
+      id: 'daihoan', name: 'Đại Hoàn Đan', kind: PillKind.buff, color: 0xFFE83A5A, minutes: 30, minLevel: 70,
+      desc: 'Sinh lực +15%, công lực +8%, phòng thủ +8% trong 30 phút. Cộng thêm với Cuồng Lực Đan và Kim Cang Đan.',
+      herbs: [0, 0, 0, 2, 4], gold: 6000, bonus: {Bonus.hpPct: 0.15, Bonus.atkPct: 0.08, Bonus.defPct: 0.08}),
 ];
 
 final Map<String, PillDef> pillById = {for (final p in pills) p.id: p};

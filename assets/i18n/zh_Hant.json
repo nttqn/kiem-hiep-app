@@ -3988,5 +3988,13 @@
  " · tuần này còn {left}/{per}": " · 本週剩 {left}/{per}",
  "Chọn hành của ngọc": "選擇寶石五行",
  "1 Hung Thú Tinh Phách": "1 凶獸精魄",
- "5 Tiên Ngọc": "5 仙玉"
+ "5 Tiên Ngọc": "5 仙玉",
+ "Đại Song Bội Đan": "大雙倍丹",
+ "Như Song Bội Đan (kinh nghiệm từ quái x2) nhưng kéo dài 60 phút, cộng chung thời gian với Song Bội Đan.": "與雙倍丹相同（怪物經驗 x2），但持續 60 分鐘，與雙倍丹共用時間。",
+ "Đại Hoàn Đan": "大還丹",
+ "Sinh lực +15%, công lực +8%, phòng thủ +8% trong 30 phút. Cộng thêm với Cuồng Lực Đan và Kim Cang Đan.": "30 分鐘內氣血 +15%、攻擊 +8%、防禦 +8%。可與狂力丹、金剛丹疊加。",
+ "Tách dược liệu": "分解藥材",
+ "Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.": "將 1 個{from}分解為 {n} 個{to}。無法合成回去。",
+ "Tất cả ({n})": "全部（{n}）",
+ "Mở ở cấp {p0}": "等級 {p0} 開放"
 }
