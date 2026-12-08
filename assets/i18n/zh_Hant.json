@@ -3996,5 +3996,7 @@
  "Tách dược liệu": "分解藥材",
  "Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.": "將 1 個{from}分解為 {n} 個{to}。無法合成回去。",
  "Tất cả ({n})": "全部（{n}）",
- "Mở ở cấp {p0}": "等級 {p0} 開放"
+ "Mở ở cấp {p0}": "等級 {p0} 開放",
+ "Báo đồ tự bán": "自動賣出通知",
+ "Dòng báo đồ đã bán, phân giải khi về thành": "回城時顯示已賣出、已分解的裝備"
 }

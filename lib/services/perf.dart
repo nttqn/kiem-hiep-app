@@ -103,6 +103,32 @@ class ShakeSetting {
   }
 }
 
+/// Báo đồ tự bán (1.32.2): the line on the way back to town saying what a
+/// full bag / Tự bán / Tự phân giải did. A review said it covered the
+/// buttons each time a dungeon was left; it now sits at the top and can be
+/// turned off.
+class LootNoteSetting {
+  LootNoteSetting._();
+  static final LootNoteSetting instance = LootNoteSetting._();
+
+  final ValueNotifier<bool> on = ValueNotifier(true);
+
+  Future<void> load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      on.value = prefs.getBool('loot_note') ?? true;
+    } catch (_) {}
+  }
+
+  Future<void> toggle() async {
+    on.value = !on.value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('loot_note', on.value);
+    } catch (_) {}
+  }
+}
+
 /// Tầm nhìn: how much of the map a battle shows. Gần was the only view
 /// before 1.2.8; players on long screens found it narrow.
 class ViewRange {

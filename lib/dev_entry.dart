@@ -9,6 +9,7 @@ import 'core/activity.dart';
 import 'core/ngo_dao.dart';
 import 'core/gold_boss.dart';
 import 'ui/settings_dialog.dart' show showSettings;
+import 'ui/top_note.dart';
 import 'ui/gold_boss_screen.dart';
 import 'core/chat.dart';
 import 'services/chat.dart';
@@ -706,6 +707,7 @@ Future<void> main() async {
     'fest' => const FestScreen(),
     'chu' => const WordScreen(),
     'settings' => const _SettingsShot(),
+    'lootnote' => const _LootNoteShot(),
     'bossbook' => const CodexScreen(tab: 4),
     'collect' => const CodexScreen(tab: 5),
     'vanthu' => const CodexScreen(tab: 1),
@@ -807,6 +809,27 @@ class _GearSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// screen=lootnote: the town with the "Đồ nhặt được" note on top (1.32.2).
+class _LootNoteShot extends StatefulWidget {
+  const _LootNoteShot();
+
+  @override
+  State<_LootNoteShot> createState() => _LootNoteShotState();
+}
+
+class _LootNoteShotState extends State<_LootNoteShot> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => showTopNote(context,
+        'Đồ nhặt được: đã bán 12 món (+48.300 lượng), phân giải 3 món (+5 Tinh Hoa). Lỡ tay? Hành trang → Mua lại.',
+        duration: const Duration(seconds: 30)));
+  }
+
+  @override
+  Widget build(BuildContext context) => const TownScreen();
 }
 
 /// screen=settings: the town with the Cài đặt dialog open.

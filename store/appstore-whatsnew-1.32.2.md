@@ -10,6 +10,7 @@ Nếu iOS nhảy thẳng từ bản cũ hơn lên 1.32.2 thì ghép thêm appsto
 • Luyện đan: Đại Song Bội Đan (kinh nghiệm x2 trong 60 phút) và Đại Hoàn Đan (sinh lực, công lực, phòng thủ) mở ở cấp 70, dùng Huyết Sâm.
 • Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
 • Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
+• Dòng báo đồ tự bán khi về thành chuyển lên trên, không che nút; tắt được trong Cài đặt.
 
 ## English (U.S.) (en-US)
 
@@ -17,6 +18,7 @@ Blood Ginseng pills, herb splitting
 • Alchemy: the Great Double Pill (x2 EXP for 60 minutes) and Great Restoration Pill (HP, attack, defense) open at level 70 and use Blood Ginseng.
 • Split herbs: turn 1 high-tier herb into 3 of the tier below.
 • The Golden Boss board now blocks more edited heroes.
+• The auto-sell note on the way back to town moved to the top, off the buttons; it can be turned off in Settings.
 
 ## 繁體中文 (zh-Hant)
 
@@ -24,6 +26,7 @@ Blood Ginseng pills, herb splitting
 • 煉丹：新增大雙倍丹（60 分鐘內經驗 x2）與大還丹（氣血、攻擊、防禦），70 級開放，使用血參。
 • 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
 • 黃金首領排行榜加強阻擋修改數值的角色。
+• 回城時的自動賣出通知移到畫面上方，不再遮住按鈕；可在設定中關閉。
 
 ## 한국어 (ko)
 
@@ -31,3 +34,4 @@ Blood Ginseng pills, herb splitting
 • 연단: 대쌍배단(60분간 경험치 2배)과 대환단(체력, 공격력, 방어력) 추가, 70레벨 개방, 혈삼 사용.
 • 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
 • 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.
+• 마을 귀환 시 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.

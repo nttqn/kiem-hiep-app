@@ -3996,5 +3996,7 @@
  "Tách dược liệu": "Split herbs",
  "Tách 1 {from} thành {n} {to}. Không ghép ngược lại được.": "Split 1 {from} into {n} {to}. They cannot be joined back.",
  "Tất cả ({n})": "All ({n})",
- "Mở ở cấp {p0}": "Opens at level {p0}"
+ "Mở ở cấp {p0}": "Opens at level {p0}",
+ "Báo đồ tự bán": "Auto-sell notice",
+ "Dòng báo đồ đã bán, phân giải khi về thành": "Shows gear sold or broken down on the way back to town"
 }

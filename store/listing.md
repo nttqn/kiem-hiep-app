@@ -62,6 +62,7 @@ Hỗ trợ: trungsmail@gmail.com
 🌿 Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
 📱 Tự đánh và Treo máy chạy tiếp khi để game cạnh app khác (chia đôi màn hình, cửa sổ nổi), kể cả khi bật tiết kiệm pin.
 🛡️ Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
+🔔 Dòng báo đồ tự bán khi về thành chuyển lên trên, không che nút; tắt được trong Cài đặt.
 
 ## What's new (1.32.2, en-US)
 1.32.2
@@ -69,6 +70,7 @@ Hỗ trợ: trungsmail@gmail.com
 🌿 Split herbs: 1 high-tier herb into 3 of the tier below.
 📱 Auto-fight and AFK keep going with the game beside another app (split screen, floating window), even on battery saver.
 🛡️ Golden Boss board blocks more edited heroes.
+🔔 The auto-sell note on the way back to town moved to the top, off the buttons; can be turned off in Settings.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
@@ -76,6 +78,7 @@ Hỗ trợ: trungsmail@gmail.com
 🌿 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
 📱 遊戲與其他 App 並排（分割畫面、浮動視窗）時，自動戰鬥與掛機會繼續，開啟省電模式也一樣。
 🛡️ 黃金首領排行榜加強阻擋修改數值的角色。
+🔔 回城時的自動賣出通知移到畫面上方，不再遮住按鈕；可在設定中關閉。
 
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
@@ -83,6 +86,7 @@ Hỗ trợ: trungsmail@gmail.com
 🌿 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
 📱 게임을 다른 앱과 함께 띄워도(화면 분할, 플로팅 창) 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
 🛡️ 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.
+🔔 마을 귀환 시 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.
 
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1

@@ -264,6 +264,16 @@ Future<void> showSettings(BuildContext context) {
                   onChanged: (_) => ShakeSetting.instance.toggle(),
                 ),
               ),
+              ValueListenableBuilder<bool>(
+                valueListenable: LootNoteSetting.instance.on,
+                builder: (_, on, _) => _Toggle(
+                  icon: Icons.sell_outlined,
+                  label: tr('Báo đồ tự bán'),
+                  hint: tr('Dòng báo đồ đã bán, phân giải khi về thành'),
+                  on: on,
+                  onChanged: (_) => LootNoteSetting.instance.toggle(),
+                ),
+              ),
               ListenableBuilder(
                 listenable: NotifyService.instance,
                 builder: (_, _) {

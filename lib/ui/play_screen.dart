@@ -32,6 +32,7 @@ import '../services/review.dart';
 import '../services/save.dart';
 import '../services/screen_awake.dart';
 import '../services/window_mode.dart';
+import 'top_note.dart';
 import '../services/sound.dart';
 import '../core/sects.dart';
 import '../render/art_figures.dart' show rivalGear;
@@ -162,6 +163,10 @@ class _PlayScreenState extends State<PlayScreen> {
     game.hudTick.addListener(_afkHintTick);
     FrameStats.instance.context = 'battle';
     _lastTouch = _now;
+    // A bar left over from town must not sit on the fight's buttons.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    });
     _questDungeon = d != null &&
         !hero.mainLocked &&
         hero.currentMain?.type == QuestType.dungeon &&
@@ -921,12 +926,11 @@ class _PlayScreenState extends State<PlayScreen> {
     SoundService.instance.setBattle(false);
     SoundService.instance.playMusic('menu');
     // 1.18.1: what the full bag / Tự bán / Tự phân giải did meanwhile.
+    // At the top and out of the way of every button (1.32.2 review: the
+    // bar at the bottom covered the town's and the next fight's buttons);
+    // Cài đặt → Báo đồ tự bán turns it off.
     final tally = SaveService.instance.hero.takeGoneTally();
-    if (tally != null) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(tally), duration: const Duration(seconds: 5)));
-    }
+    if (tally != null && LootNoteSetting.instance.on.value) showTopNote(context, tally);
     Navigator.of(context).pop();
     final h = SaveService.instance.hero;
     unawaited(_afterLeave(h.level, h.rebirths, _reviewMoment));
