@@ -631,21 +631,11 @@ class WorldRenderer {
           ..color = Color(pt.def.hanh.color).withValues(alpha: 0.4)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5);
-    // Evolved (1.30.0): bigger, in a halo of its phase.
-    if (pt.stage > 0) {
-      final pulse = 0.5 + 0.5 * math.sin(t * 3);
-      for (var i = 0; i < pt.stage; i++) {
-        c.drawCircle(
-            const Offset(0, -14),
-            20.0 + i * 5 + pulse * 2,
-            Paint()
-              ..color = Color(pt.def.hanh.color).withValues(alpha: 0.16)
-              ..style = PaintingStyle.fill);
-      }
-    }
+    // Evolved (1.30.0): bigger; 1.32.2: in the colours of its painted
+    // evolution, on a glow with sparkles (drawPetChibi), not a flat halo.
     final k = 0.7 * (1 + 0.14 * pt.stage);
     c.scale(pt.face * k, k);
-    drawPetChibi(c, pt.def.look, walk: pt.walk, moving: pt.moving, attack: pt.attackAnim, t: t);
+    drawPetChibi(c, pt.def.look, walk: pt.walk, moving: pt.moving, attack: pt.attackAnim, t: t, stage: pt.stage);
     c.restore();
   }
 

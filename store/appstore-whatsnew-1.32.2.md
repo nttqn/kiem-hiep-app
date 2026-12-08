@@ -8,6 +8,7 @@ Nếu iOS nhảy thẳng từ bản cũ hơn lên 1.32.2 thì ghép thêm appsto
 
 Quét ải và Tâm Ma, đan dược Huyết Sâm
 • Quét: ải thường đạt 3 sao (10 lần mỗi ngày) và Ác Mộng đạt 3 sao nhận thưởng ngay không cần đánh; Tâm Ma quét nhanh mọi tầng có bóng không quá 70% lực chiến của bạn.
+• Thú cưng tiến hóa đổi màu theo hình vẽ, có hào quang và đốm sáng.
 • Luyện đan: Đại Song Bội Đan (kinh nghiệm x2 trong 60 phút) và Đại Hoàn Đan (sinh lực, công lực, phòng thủ) mở ở cấp 70, dùng Huyết Sâm.
 • Tách dược liệu: 1 cây bậc cao thành 3 cây bậc thấp hơn.
 • Bảng Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
@@ -17,6 +18,7 @@ Quét ải và Tâm Ma, đan dược Huyết Sâm
 
 Dungeon and Inner Demon sweeps, Blood Ginseng pills
 • Sweep: 3-star dungeons (10 a day) and 3-star Nightmares pay at once without a fight; Inner Demon quick-sweeps every floor whose shadow is at most 70% of your power.
+• Evolved pets take the colours of their painted art, with an aura and sparkles.
 • Alchemy: the Great Double Pill (x2 EXP for 60 minutes) and Great Restoration Pill (HP, attack, defense) open at level 70 and use Blood Ginseng.
 • Split herbs: turn 1 high-tier herb into 3 of the tier below.
 • The Golden Boss board now blocks more edited heroes.
@@ -26,6 +28,7 @@ Dungeon and Inner Demon sweeps, Blood Ginseng pills
 
 關卡與心魔掃蕩、血參丹藥
 • 掃蕩：三星關卡（每日 10 次）與三星噩夢不必戰鬥即可領獎；心魔可快速掃蕩戰力不超過你 70% 的所有樓層。
+• 進化寵物換上立繪配色，附光環與光點。
 • 煉丹：新增大雙倍丹（60 分鐘內經驗 x2）與大還丹（氣血、攻擊、防禦），70 級開放，使用血參。
 • 分解藥材：1 個高階藥材分解為 3 個低一階藥材。
 • 黃金首領排行榜加強阻擋修改數值的角色。
@@ -35,6 +38,7 @@ Dungeon and Inner Demon sweeps, Blood Ginseng pills
 
 관문·심마 소탕, 혈삼 단약
 • 소탕: 3성 관문(하루 10회)과 3성 악몽은 전투 없이 바로 보상, 심마는 내 전투력 70% 이하인 모든 층을 빠른 소탕.
+• 진화한 펫이 일러스트 색으로 바뀌고 오라와 빛 입자 추가.
 • 연단: 대쌍배단(60분간 경험치 2배)과 대환단(체력, 공격력, 방어력) 추가, 70레벨 개방, 혈삼 사용.
 • 약재 분해: 상위 약재 1개를 하위 약재 3개로 분해.
 • 황금 보스 순위표에서 능력치를 조작한 캐릭터를 추가로 차단.

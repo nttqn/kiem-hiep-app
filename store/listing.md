@@ -59,22 +59,25 @@ Hỗ trợ: trungsmail@gmail.com
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
 ⏩ Quét: ải thường 3★ (10 lần/ngày) và Ác Mộng 3★ nhận thưởng ngay không cần đánh; Tâm Ma quét nhanh mọi tầng có bóng ≤ 70% lực chiến.
+🐉 Thú cưng tiến hóa đổi màu theo hình vẽ, có hào quang.
 💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu bậc cao ra bậc thấp.
 📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình/cửa sổ nổi, kể cả lúc tiết kiệm pin.
-🔔 Báo đồ tự bán chuyển lên trên, không che nút; tắt được trong Cài đặt.
+🔔 Báo đồ tự bán lên trên, không che nút; tắt được trong Cài đặt.
 🛡️ Boss Hoàng Kim chặn thêm nhân vật sửa chỉ số.
 
 ## What's new (1.32.2, en-US)
 1.32.2
 ⏩ Sweep: 3★ dungeons (10/day) and 3★ Nightmares pay at once; Inner Demon quick-sweeps every floor at ≤ 70% of your power.
+🐉 Evolved pets wear their painted colours, with an aura.
 💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs split into lower tiers.
 📱 Auto-fight and AFK keep going in split screen or a floating window, even on battery saver.
-🔔 Auto-sell note moved to the top, off the buttons; can be turned off.
+🔔 Auto-sell note moved to the top; can be turned off.
 🛡️ Golden Boss blocks more edited heroes.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
 ⏩ 掃蕩：三星關卡（每日 10 次）與三星噩夢可直接領獎；心魔可快速掃蕩戰力 ≤ 70% 的所有樓層。
+🐉 進化寵物換上立繪配色，附光環與光點。
 💊 新增大雙倍丹、大還丹（70 級），使用血參；藥材可分解為低階藥材。
 📱 分割畫面、浮動視窗時自動戰鬥與掛機會繼續，省電模式也一樣。
 🔔 自動賣出通知移到畫面上方，不再遮住按鈕，可在設定中關閉。
@@ -83,6 +86,7 @@ Hỗ trợ: trungsmail@gmail.com
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
 ⏩ 소탕: 3성 관문(하루 10회)과 3성 악몽은 바로 보상 획득, 심마는 내 전투력 70% 이하 층을 한 번에 빠른 소탕.
+🐉 진화한 펫이 일러스트 색으로 바뀌고 오라와 빛 입자 추가.
 💊 대쌍배단, 대환단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
 📱 화면 분할·플로팅 창에서도 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
 🔔 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.

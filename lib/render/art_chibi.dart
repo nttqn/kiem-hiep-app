@@ -1747,26 +1747,95 @@ const _petDragon = MobDef(
     id: 'petDragon', name: 'Tiểu Bạch Long', hanh: Hanh.kim, body: Body.serpent,
     c1: 0xFFF0F2F4, c2: 0xFFC8D8E8, c3: 0xFFFFC34A, variant: 'dragon');
 
-/// Draws a pet by its look at the local origin, facing right.
+/// Linh thú tiến hóa (1.32.2): a Play review said evolved pets were only
+/// stronger, not finer. Each evolution now wears the colours of its painted
+/// picture (`assets/art/pet_<id>_<n>.webp`): the tiger's jade-fire stripes,
+/// the fox's ice blue, the kylin and the dragon turning gold, the crane's
+/// gold wings, the turtle's dark shell inlaid with gold. [petAccent] is the
+/// glow around it.
+MobDef _evolved(MobDef d, int c1, int c2, int c3) =>
+    MobDef(id: d.id, name: d.name, hanh: d.hanh, body: d.body, c1: c1, c2: c2, c3: c3, variant: d.variant);
+
+MobDef _petStageDef(MobDef d, int stage) => switch ((d.id, stage)) {
+      ('petTiger', 1) => _evolved(d, 0xFF1E2622, 0xFFD4E6D0, 0xFF3CE070),
+      ('petTiger', _) => _evolved(d, 0xFF141C18, 0xFFF2E6C4, 0xFF7CFF5A),
+      ('petFox', 1) => _evolved(d, 0xFFF4FAFF, 0xFF8CCCF6, 0xFF5AB0F0),
+      ('petFox', _) => _evolved(d, 0xFFFFFFFF, 0xFF4AA6F4, 0xFFE8C46A),
+      ('petKylin', 1) => _evolved(d, 0xFFC8301E, 0xFFFFB82E, 0xFFFFD84A),
+      ('petKylin', _) => _evolved(d, 0xFFF2C43A, 0xFFFFF0B8, 0xFFFF6A2E),
+      ('petDragon', 1) => _evolved(d, 0xFFF6F8FC, 0xFFD6E4F6, 0xFFE8F2FF),
+      ('petDragon', _) => _evolved(d, 0xFFFFD86A, 0xFFFFF2C4, 0xFFFFB02E),
+      _ => d,
+    };
+
+/// The glow colour of [look] at [stage] (0 for none).
+int petAccent(String look, int stage) {
+  if (stage <= 0) return 0;
+  return switch (look) {
+    'tiger' => 0xFF4CFF6A,
+    'fox' => 0xFF7CCBFF,
+    'kylin' => stage > 1 ? 0xFFFFD84A : 0xFFFF7A2E,
+    'dragon' => stage > 1 ? 0xFFFFD84A : 0xFFE0ECFF,
+    'crane' || 'turtle' => 0xFFFFD84A,
+    _ => 0xFFFFFFFF,
+  };
+}
+
+/// Draws a pet by its look at the local origin, facing right; an evolved
+/// one ([stage] 1 or 2) in its new colours, on a glow, sparkles rising.
 void drawPetChibi(Canvas c, String look,
-    {double walk = 0, bool moving = false, double attack = 0, double t = 0}) {
+    {double walk = 0, bool moving = false, double attack = 0, double t = 0, int stage = 0}) {
+  final accent = petAccent(look, stage);
+  final tall = look == 'crane' ? 52.0 : 30.0;
+  if (accent != 0) {
+    final glow = 0.6 + 0.4 * math.sin(t * 2.6);
+    c.drawOval(
+        Rect.fromCenter(center: const Offset(0, -1), width: 44 + stage * 8, height: 12 + stage * 2),
+        Paint()
+          ..color = col(accent).withValues(alpha: (liteGraphics ? 0.18 : 0.32) * glow * (0.7 + 0.3 * stage))
+          ..maskFilter = softBlur(5));
+    if (stage > 1 && !liteGraphics) {
+      // The second evolution shines from behind as well.
+      c.drawCircle(
+          Offset(0, -tall * 0.55),
+          tall * 0.62,
+          Paint()
+            ..color = col(accent).withValues(alpha: 0.13 * glow)
+            ..maskFilter = softBlur(9));
+    }
+  }
   switch (look) {
     case 'tiger':
-      drawQuadChibi(c, _petTiger, walk: walk, moving: moving, attack: attack, t: t);
+      drawQuadChibi(c, _petStageDef(_petTiger, stage), walk: walk, moving: moving, attack: attack, t: t);
     case 'fox':
-      drawQuadChibi(c, _petFox, walk: walk, moving: moving, attack: attack, t: t);
+      drawQuadChibi(c, _petStageDef(_petFox, stage), walk: walk, moving: moving, attack: attack, t: t);
     case 'kylin':
-      drawQuadChibi(c, _petKylin, walk: walk, moving: moving, attack: attack, t: t);
+      drawQuadChibi(c, _petStageDef(_petKylin, stage), walk: walk, moving: moving, attack: attack, t: t);
     case 'dragon':
-      drawSerpentChibi(c, _petDragon, walk: walk, moving: moving, attack: attack, t: t);
+      drawSerpentChibi(c, _petStageDef(_petDragon, stage), walk: walk, moving: moving, attack: attack, t: t);
     case 'crane':
-      _crane(c, walk, moving, attack, t);
+      _crane(c, walk, moving, attack, t, stage: stage);
     case 'turtle':
-      _turtle(c, walk, moving, attack, t);
+      _turtle(c, walk, moving, attack, t, stage: stage);
+  }
+  if (accent == 0) return;
+  // Sparkles rising around it: more, and larger, at the second evolution.
+  final n = stage > 1 ? 9 : 5;
+  final p = Paint();
+  for (var i = 0; i < n; i++) {
+    final ph = (t * 0.6 + i / n) % 1.0;
+    final x = -20 + ((i * 29) % 40).toDouble() + math.sin(t * 2 + i) * 3 - (moving ? ph * 12 : 0);
+    final y = -2 - ph * (tall + 14);
+    p.color = col(accent).withValues(alpha: math.sin(ph * math.pi) * 0.9);
+    c.drawCircle(Offset(x, y), 1.1 + (i % 3) * 0.45 + (stage - 1) * 0.3, p);
   }
 }
 
-void _crane(Canvas c, double walk, bool moving, double attack, double t) {
+void _crane(Canvas c, double walk, bool moving, double attack, double t, {int stage = 0}) {
+  // Evolved (1.32.2): gold wing tips and tail, then gold-washed wings.
+  final tip = stage > 0 ? 0xFFE0A82A : 0xFF1A1A1A;
+  final wingFill = stage > 1 ? 0xFFFFF0C4 : 0xFFE8ECF0;
+  final legCol = stage > 0 ? 0xFFB08A2A : 0xFF3A3A3A;
   final step = moving ? math.sin(walk * 2) * 3 : 0.0;
   final flap = moving ? math.sin(t * 9) * 0.5 + 0.5 : 0.15 + math.sin(t * 2) * 0.05;
   // Thin legs.
@@ -1774,7 +1843,7 @@ void _crane(Canvas c, double walk, bool moving, double attack, double t) {
     c.drawLine(Offset(-2 + s * 2, -16), Offset(-2 + s * 2 + s * step, 0), _outline(2.6));
     c.drawLine(Offset(-2 + s * 2, -16), Offset(-2 + s * 2 + s * step, 0),
         _o
-          ..color = col(0xFF3A3A3A)
+          ..color = col(legCol)
           ..strokeWidth = 1.2);
   }
   // Back wing, raised when flapping.
@@ -1783,13 +1852,13 @@ void _crane(Canvas c, double walk, bool moving, double attack, double t) {
     ..quadraticBezierTo(-20, -30 - flap * 14, -30, -22 - flap * 18)
     ..quadraticBezierTo(-20, -18, -6, -18)
     ..close();
-  _shape(c, wing, _flat(0xFFE8ECF0), ow: 1.6);
+  _shape(c, wing, _flat(wingFill), ow: 1.6);
   c.drawPath(
       Path()
         ..moveTo(-30, -22 - flap * 18)
         ..quadraticBezierTo(-25, -21 - flap * 10, -20, -19),
       _o
-        ..color = col(0xFF1A1A1A)
+        ..color = col(tip)
         ..strokeWidth = 3);
   // Body.
   const body = Rect.fromLTRB(-14, -28, 8, -14);
@@ -1802,7 +1871,7 @@ void _crane(Canvas c, double walk, bool moving, double attack, double t) {
         ..lineTo(-20, -18)
         ..lineTo(-11, -17)
         ..close(),
-      _flat(0xFF1A1A1A),
+      _flat(tip),
       ow: 1.2);
   // S-shaped neck up to the head; it lunges on attack.
   final lunge = attack > 0 ? math.sin(attack * math.pi) * 6 : 0.0;
@@ -1833,18 +1902,23 @@ void _crane(Canvas c, double walk, bool moving, double attack, double t) {
       ow: 1.1);
 }
 
-void _turtle(Canvas c, double walk, bool moving, double attack, double t) {
+void _turtle(Canvas c, double walk, bool moving, double attack, double t, {int stage = 0}) {
+  // Evolved (1.32.2): a dark shell inlaid with gold, brighter gold after.
+  final skin = stage > 0 ? 0xFF5E7E3E : 0xFF6A8A4A;
+  final headCol = stage > 0 ? 0xFF6E8E4A : 0xFF7A9A5A;
+  final shellCol = switch (stage) { 0 => 0xFF3A5A3A, 1 => 0xFF3A4046, _ => 0xFF2C3036 };
+  final hexCol = switch (stage) { 0 => 0xFF8AB06A, 1 => 0xFFD8B040, _ => 0xFFFFD84A };
   final step = moving ? math.sin(walk * 2.4) * 2.5 : 0.0;
   // Stubby legs.
   for (final lx in const [-9.0, 7.0]) {
     final dx = lx < 0 ? step : -step;
     final leg = Path()..addOval(Rect.fromCenter(center: Offset(lx + dx, -3), width: 7, height: 6));
-    _shape(c, leg, _flat(0xFF6A8A4A), ow: 1.4);
+    _shape(c, leg, _flat(skin), ow: 1.4);
   }
   // Head pokes out further on attack.
   final out = attack > 0 ? math.sin(attack * math.pi) * 5 : math.sin(t * 1.5) * 0.8;
   final head = Path()..addOval(Rect.fromCenter(center: Offset(15 + out, -10), width: 11, height: 9));
-  _shape(c, head, _lit(0xFF7A9A5A, Rect.fromCenter(center: Offset(15 + out, -10), width: 11, height: 9)), ow: 1.6);
+  _shape(c, head, _lit(headCol, Rect.fromCenter(center: Offset(15 + out, -10), width: 11, height: 9)), ow: 1.6);
   c.drawCircle(Offset(18 + out, -11.5), 1.2, _flat(_ink));
   c.drawCircle(Offset(17.6 + out, -12), 0.45, _flat(0xFFFFFFFF));
   // Domed shell with a hex pattern and a gold rim.
@@ -1854,10 +1928,10 @@ void _turtle(Canvas c, double walk, bool moving, double attack, double t) {
     ..quadraticBezierTo(-16, -23, -2, -23)
     ..quadraticBezierTo(12, -23, 12, -5)
     ..close();
-  _shape(c, dome, _lit(0xFF3A5A3A, shell, light: 0.25, dark: 0.3));
+  _shape(c, dome, _lit(shellCol, shell, light: 0.25, dark: 0.3));
   final hexP = _o
-    ..color = col(0xFF8AB06A)
-    ..strokeWidth = 1.1;
+    ..color = col(hexCol)
+    ..strokeWidth = stage > 0 ? 1.4 : 1.1;
   for (final cx in const [-9.0, -2.0, 5.0]) {
     final hex = Path();
     for (var k = 0; k < 6; k++) {
