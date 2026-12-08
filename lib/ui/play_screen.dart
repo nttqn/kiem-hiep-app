@@ -31,6 +31,7 @@ import '../services/perf.dart';
 import '../services/review.dart';
 import '../services/save.dart';
 import '../services/screen_awake.dart';
+import '../services/window_mode.dart';
 import '../services/sound.dart';
 import '../core/sects.dart';
 import '../render/art_figures.dart' show rivalGear;
@@ -155,6 +156,7 @@ class _PlayScreenState extends State<PlayScreen> {
         : _tune(widget.map!.theme));
     HardwareKeyboard.instance.addHandler(_onKey);
     _autosave = Timer.periodic(const Duration(seconds: 20), (_) => SaveService.instance.save());
+    _stallTimer = Timer.periodic(const Duration(milliseconds: 200), (_) => _stallRun());
     game.hudTick.addListener(_pruneToasts);
     game.hudTick.addListener(_questTick);
     game.hudTick.addListener(_afkHintTick);
@@ -312,9 +314,9 @@ class _PlayScreenState extends State<PlayScreen> {
     if (!mounted || !_afk) return;
     final dt = _afkStep.elapsedMicroseconds / 1e6;
     _afkStep.reset();
-    // Like the drawn game, nothing moves while the app is in the
-    // background or behind the lock screen.
-    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) return;
+    // Nothing moves on the home screen or behind the lock screen; beside
+    // another app (split screen, floating window) the farming goes on.
+    if (!WindowMode.onScreen) return;
     if (_dead || _cleared != null || _paused) {
       _setAfk(false);
       return;
@@ -331,6 +333,29 @@ class _PlayScreenState extends State<PlayScreen> {
     if (_afkSinceTick >= 1) {
       _afkSinceTick = 0;
       _afkTick.value++;
+    }
+  }
+
+  /// Beside another app, a phone on battery saver may stop drawing
+  /// the game (no frames, or Android calls it stopped) and the auto-fight
+  /// froze. While the window is still on screen and no frame has come for
+  /// a while, this timer steps the world instead; the next drawn frame
+  /// takes over again.
+  Timer? _stallTimer;
+  final Stopwatch _stallStep = Stopwatch()..start();
+
+  void _stallRun() {
+    final dt = _stallStep.elapsedMicroseconds / 1e6;
+    _stallStep.reset();
+    // A page over the fight (bag, shop) stops it on purpose: not a stall.
+    if (!mounted || _afk || !game.framesStalled || ModalRoute.of(context)?.isCurrent == false) return;
+    if (!WindowMode.onScreen) return;
+    var left = math.min(dt, 0.5);
+    while (left > 0) {
+      final step = math.min(left, 0.1);
+      game.update(step);
+      left -= step;
+      if (!mounted || _afk) return;
     }
   }
 
@@ -424,6 +449,7 @@ class _PlayScreenState extends State<PlayScreen> {
     ScreenAwake.release();
     HardwareKeyboard.instance.removeHandler(_onKey);
     _autosave?.cancel();
+    _stallTimer?.cancel();
     _bannerTimer?.cancel();
     _introTimer?.cancel();
     game.hudTick.removeListener(_pruneToasts);

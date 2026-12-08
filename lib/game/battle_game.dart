@@ -161,8 +161,18 @@ class BattleGame extends Game {
     }
   }
 
+  /// When the engine last drew a frame. Beside another app (split screen,
+  /// a floating window) a phone on battery saver may stop sending this
+  /// window frames; [PlayScreen] then steps the world itself.
+  final Stopwatch _wall = Stopwatch()..start();
+  int _paintedMs = -1;
+
+  /// No frame for a while after the first one: the frames stopped.
+  bool get framesStalled => _paintedMs >= 0 && _wall.elapsedMilliseconds - _paintedMs > 400;
+
   @override
   void render(Canvas canvas) {
+    _paintedMs = _wall.elapsedMilliseconds;
     renderer.render(canvas, size.toSize(), world, _clock, _paused ? 0 : (_intro > 0 ? _lastDt : _visDt));
   }
 

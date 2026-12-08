@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.view.Display
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
@@ -60,6 +61,14 @@ class MainActivity : FlutterActivity() {
                         window.attributes = attrs
                     }
                     result.success(null)
+                } else if (call.method == "sharedScreen") {
+                    // Beside another app (split screen, floating
+                    // window, PiP) with the screen on, the game is still
+                    // seen even when Android calls it stopped.
+                    val shared = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
+                        (isInMultiWindowMode || isInPictureInPictureMode)
+                    val pm = getSystemService(POWER_SERVICE) as? PowerManager
+                    result.success(shared && (pm?.isInteractive ?: true))
                 } else if (call.method == "openStore") {
                     // Bắt buộc cập nhật (1.16.2): the game's Play page, or
                     // the web one when the Play Store app is missing.
