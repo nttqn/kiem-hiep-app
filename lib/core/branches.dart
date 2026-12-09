@@ -71,7 +71,8 @@ const branchesBySect = <Hanh, List<BranchDef>>{
     ], {Bonus.atkPct: 0.04, Bonus.crit: 0.02}),
     BranchDef('kimB', 'Hộ Pháp Đường', 'Thủ',
         'Kim Chung Tráo bền lâu, thân như đồng tượng giữ cửa chùa.', [
-      BranchMod('kim2', power: 1.15, duration: 1.3, note: '+15% giảm sát thương, +30% thời gian'),
+      // 1.32.2: was +15% power, dead past skill lv 12 under the 70% guard cap.
+      BranchMod('kim2', cooldown: 0.85, duration: 1.3, note: '−15% hồi chiêu, +30% thời gian'),
       BranchMod('kim5', power: 1.1, note: '+10% uy lực'),
     ], {Bonus.hpPct: 0.06, Bonus.defPct: 0.05}),
   ],
