@@ -173,5 +173,17 @@ void dedupeTests() {
       row('d_0', 400003, 5700000, null),
     ];
     expect([for (final e in Leaderboard.dedupe(rows)) e.id], ['ngVHVq_4', 'a_0', 'b_0', 'c_0', 'd_0']);
+    // Unmarked first, marked copy after: still one hero.
+    expect([for (final e in Leaderboard.dedupe([rows[1], rows[0]])) e.id], ['WM4Gs5_1']);
+    expect(Leaderboard.heroGroups([rows[1], rows[0]])['ngVHVq_4'], 'WM4Gs5_1');
+
+    // Two marked heroes in the same maxed gear (PoPo and CôTấm,
+    // 2026-12-09) are two heroes.
+    final twins = [
+      row('rHUm_0', 2385164, 20179228, look(), hs: 636848415),
+      row('2tB7_0', 1812874, 18661503, look(reorder: true), hs: 1107358013),
+    ];
+    expect([for (final e in Leaderboard.dedupe(twins)) e.id], ['rHUm_0', '2tB7_0']);
+    expect(Leaderboard.heroGroups(twins)['2tB7_0'], '2tB7_0');
   });
 }

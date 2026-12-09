@@ -970,12 +970,26 @@ class Leaderboard extends ChangeNotifier {
   /// can only be one save.
   static const int dupePlaySeconds = 3600;
 
-  /// What gives away one save on several rows ([dedupe]): any key shared
-  /// makes two rows one hero.
+  /// What gives away one save on several rows ([dedupe]): a row registers
+  /// these, and is one hero with an earlier row holding any of its
+  /// [dupeLookups].
+  ///
+  /// The worn gear ([LbEntry.gearMark]) is only a clue when one of the two
+  /// rows has no hero mark (an older app): two marked rows with different
+  /// marks are two heroes, since a copied save keeps its mark. Maxed
+  /// endgame heroes of one hệ can wear the very same pieces (CôTấm and
+  /// PoPo, 2026-12-09: CôTấm vanished from every board under PoPo).
   static List<String> dupeKeys(LbEntry e) => [
         if (e.hs != 0) 'h${e.hs}',
         if (e.play >= dupePlaySeconds) 'p${e.hanh}|${e.play}',
-        ?e.gearMark,
+        if (e.gearMark case final g?) '${e.hs != 0 ? 'Gh' : 'G0'}|$g',
+      ];
+
+  /// The keys of earlier rows that make [e] one hero with them.
+  static List<String> dupeLookups(LbEntry e) => [
+        if (e.hs != 0) 'h${e.hs}',
+        if (e.play >= dupePlaySeconds) 'p${e.hanh}|${e.play}',
+        if (e.gearMark case final g?) ...['G0|$g', if (e.hs == 0) 'Gh|$g'],
       ];
 
   /// Row → the first row of its save among [rows]: rows that are one hero
@@ -985,7 +999,7 @@ class Leaderboard extends ChangeNotifier {
     final out = <String, String>{};
     for (final e in rows) {
       final keys = dupeKeys(e);
-      final g = [for (final k in keys) ?byKey[k]].firstOrNull ?? e.id;
+      final g = [for (final k in dupeLookups(e)) ?byKey[k]].firstOrNull ?? e.id;
       out[e.id] = g;
       for (final k in keys) {
         byKey.putIfAbsent(k, () => g);
@@ -1005,9 +1019,8 @@ class Leaderboard extends ChangeNotifier {
     final seen = <String>{};
     final out = <LbEntry>[];
     for (final e in rows) {
-      final keys = dupeKeys(e);
-      if (keys.any(seen.contains)) continue;
-      seen.addAll(keys);
+      if (dupeLookups(e).any(seen.contains)) continue;
+      seen.addAll(dupeKeys(e));
       out.add(e);
     }
     return out;
