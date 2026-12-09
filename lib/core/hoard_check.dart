@@ -45,6 +45,14 @@ int divineGoldTotal(int lv) {
   return s;
 }
 
+/// Lượng that Thần binh took beyond everything the ledger (sổ vàng) shows
+/// spent: at least this much went in before the ledger opened (1.24.1), so
+/// only this must fit the play-time cap. What came after is paid from
+/// ledgered gold, which [hoardReason] checks first ('gold'), so a top
+/// spender who earned it since is no longer caught (PoPo, 2026-12-09:
+/// Tiên binh 152, 2.64 billion after 661 h, 2.24 billion of it ledgered).
+int divineGoldBeforeLedger(HeroData h) => divineGoldTotal(h.divine) - h.goldOut;
+
 /// Thần Thiết spent to take Thần binh from 0 to [lv].
 int divineIronTotal(int lv) {
   var s = 0;
@@ -61,6 +69,6 @@ String? hoardReason(HeroData h) {
   if (iron > hoardIronBase + hoardIronPerHour * hours) return 'iron';
   if (h.goldShards > hoardShardsBase + hoardShardsPerHour * hours) return 'shards';
   if (h.goldUnaccounted > hoardGoldSlack) return 'gold';
-  if (divineGoldTotal(h.divine) > hoardDivGoldBase + hoardDivGoldPerHour * hours + h.goldBought) return 'divgold';
+  if (divineGoldBeforeLedger(h) > hoardDivGoldBase + hoardDivGoldPerHour * hours + h.goldBought) return 'divgold';
   return null;
 }
