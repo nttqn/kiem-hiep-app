@@ -58,23 +58,25 @@ Hỗ trợ: trungsmail@gmail.com
 
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
-🐎 Thú cưỡi Thăng sao ★1-5 bằng Mã Hồn; Chuồng thú: mọi thú đã có đều cộng chỉ số.
-⏩ Quét: ải 3★ (10 lần/ngày), Ác Mộng 3★ nhận thưởng ngay; Tâm Ma quét tầng có bóng ≤ 70% lực chiến.
-✨ Chiêu thức: ấn pháp lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu môn phái.
+🐎 Thú cưỡi Thăng sao ★1-5 bằng Mã Hồn; Chuồng thú cộng chỉ số mọi thú đã có.
+⏩ Quét ải 3★ (10 lần/ngày), Ác Mộng 3★; Tâm Ma quét tầng có bóng ≤ 70% lực chiến.
+✨ Ấn pháp chiêu lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu phái.
 🐉 Thú cưng tiến hóa đổi màu theo hình vẽ.
 💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu.
 📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình.
 🔔 Báo đồ tự bán lên trên, không che nút.
+🛕 Hộ Pháp Đường: Kim Chung Tráo −15% hồi chiêu.
 
 ## What's new (1.32.2, en-US)
 1.32.2
-🐎 Mounts rise to ★5 with Mount Souls; the Stable: every mount you own adds stats.
-⏩ Sweep: 3★ dungeons (10/day) and Nightmares pay at once; Inner Demon sweeps floors at ≤ 70% of your power.
-✨ Skills: a seal underfoot that grows with level, names overhead, sect-coloured hits.
+🐎 Mounts rise to ★5 with Mount Souls; every mount you own adds stats.
+⏩ Sweep 3★ dungeons (10/day) and Nightmares; Inner Demon sweeps floors ≤ 70% of your power.
+✨ Skill seals grow with level, names overhead, sect-coloured hits.
 🐉 Evolved pets wear their painted colours.
-💊 Great Double and Great Restoration Pills (lv 70) use Blood Ginseng; herbs can be split.
+💊 Great Double and Great Restoration Pills (lv 70); herbs can be split.
 📱 Auto-fight and AFK keep going in split screen.
 🔔 Auto-sell note moved to the top.
+🛕 Dharma Guard Hall: Golden Bell Shield −15% cooldown.
 
 ## 更新內容（1.32.2，zh-TW）
 1.32.2
@@ -86,6 +88,7 @@ Hỗ trợ: trungsmail@gmail.com
 📱 分割畫面、浮動視窗時自動戰鬥與掛機會繼續，省電模式也一樣。
 🔔 自動賣出通知移到畫面上方，不再遮住按鈕，可在設定中關閉。
 🛡️ 黃金首領加強阻擋修改數值的角色。
+🛕 護法堂：金鐘罩冷卻 −15%。
 
 ## 업데이트 내용 (1.32.2, ko-KR)
 1.32.2
@@ -97,6 +100,7 @@ Hỗ trợ: trungsmail@gmail.com
 📱 화면 분할·플로팅 창에서도 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
 🔔 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.
 🛡️ 황금 보스에서 능력치 조작 캐릭터 추가 차단.
+🛕 호법당: 금종조 쿨타임 −15%.
 
 ## Có gì mới (bản 1.32.1, ≤ 500 ký tự)
 1.32.1
