@@ -973,7 +973,8 @@ class _PlayScreenState extends State<PlayScreen> {
       builder: (_, ready, _) => LButton(
         label: ready ? label : tr('Quảng cáo đang tải…'),
         icon: Icons.ondemand_video,
-        width: 280,
+        width: 320,
+        fit: true,
         color: const Color(0xFF8A5A10),
         enabled: ready && !_adBusy,
         onTap: () {
