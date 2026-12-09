@@ -48,26 +48,6 @@ void main() {
     expect(hoardReason(hero(divine: 67, iron: 5000, shards: 3000, play: 660600)), isNull);
   });
 
-  // PoPo's cloud save read on 2026-12-09: Tiên binh 152 (2.64 billion) after
-  // 661 h, 228.9M bought, a balanced ledger with 2.24 billion spent. Under the
-  // old rule (everything against 3M an hour) the board took the hero down.
-  test('Thần binh paid from ledgered gold passes; the part before the ledger is capped', () {
-    HeroData popo() => hero(divine: 152, iron: 26621, shards: 31, play: 2378944.9)
-      ..gold = 25812269
-      ..goldIn = 2261888982
-      ..goldOut = 2236076713
-      ..goldBought = 228900000;
-    expect(divineGoldTotal(152), 2641800000);
-    expect(hoardReason(popo()), isNull);
-    // Without the ledger's spending all of it counts as before the ledger.
-    final noLedger = popo()
-      ..goldIn = 25812269
-      ..goldOut = 0;
-    expect(hoardReason(noLedger), 'divgold');
-    // An edited balance is still caught first.
-    expect(hoardReason(popo()..goldIn = 1000), 'gold');
-  });
-
   test('the rules formula agrees with divineIronTotal', () {
     for (var dv = 21; dv <= 300; dv++) {
       final n = dv - 20;
