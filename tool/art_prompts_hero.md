@@ -373,6 +373,55 @@ Transparent background, no text, no letters, no numbers, no frame borders, no
 grid lines.
 ```
 
+## Huyền Thổ Quán – nam — lưu thành `hero_tho_m.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_hoa_m.png` (sheet nam đã đạt, để giữ nét vẽ và
+cỡ) và `art_in/sect_tho_m.png` (chân dung, để lấy trang phục).
+
+Phái này đánh xa bằng phi kiếm (đạo sĩ điều khiển kiếm bay): game tự vẽ phần
+bay ra, nên sprite **chỉ vẽ động tác bắt kiếm quyết phóng kiếm**, không vẽ kiếm
+bay, vòng sáng hay bùa. Đòn đánh khác phái Thủy: chủ yếu là **tay bắt quyết chỉ
+tới**, kiếm cầm ở tay kia.
+
+```
+Create a 2D game sprite sheet of ONE character. Match the art style, outline,
+chibi proportions, figure size and layout of the attached sprite sheet
+EXACTLY, but the character is the one from the attached portrait: a young
+male Taoist swordsman of an earth sect — long dark brown hair, the top tied
+in a bun with a gold yin-yang hair crown and a gold hairpin, a golden-yellow
+ribbon fluttering behind, calm confident face; flowing golden-yellow Taoist
+robe with wide sleeves, navy-blue borders, cream cloud patterns, a yin-yang
+symbol and trigram marks on the shoulder, white under-robe panels, navy and
+gold sash with a gold star buckle, a gold gourd and a yin-yang medallion on a
+bead string with a yellow tassel; loose dark navy trousers, navy boots with
+gold wraps and yin-yang discs. He holds a straight double-edged jian sword
+with a pale gold-white blade and an ornate gold crossguard with a blue gem.
+
+STYLE: polished painted mobile-RPG chibi, about 3 heads tall (big head, small
+body), same as the attached sheet; thick dark brown outline, glossy rich
+colours, soft shading, lit from the top left.
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no flying swords, no talismans, no
+golden rings, no glow, haze or aura, no effects that join two figures.
+- Row 1 – idle: calm upright Taoist stance, sword held low pointing down and
+  forward, the other hand raised in a two-finger sword mudra in front of the
+  chest; 4 frames of a gentle breathing loop (chest rises, ribbon, hair and
+  sleeves sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, sword held back low behind him,
+  sleeves and ribbon flowing behind.
+- Row 3 – attack: a 4-frame flying-sword cast: sword hand pulled back to the
+  hip, two-finger mudra raised up beside the forehead, then the mudra arm
+  sweeps forward and points straight ahead at the target, fully extended,
+  sleeve flaring, then recovery back to stance.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Các phái khác (khi bản Hỏa nam đạt)
 
 Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
@@ -380,7 +429,6 @@ Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm châ
 
 | Lưu thành | Mô tả nhân vật |
 |---|---|
-| `hero_tho_m.png` | young Taoist swordsman of an earth sect, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
 | `hero_tho_f.png` | young Taoist swordswoman, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
 
 Lưu ý (thử nghiệm): bản sprite **chưa hiện trang bị, ngoại trang, mũ giáp**
