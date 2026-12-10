@@ -145,6 +145,49 @@ Transparent background, no text, no letters, no numbers, no frame borders, no
 grid lines.
 ```
 
+## Kim Cang Tự – nữ — lưu thành `hero_kim_f.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_kim_m.png` (sheet nhà sư nam đã đạt, để giữ nét
+vẽ, cỡ, cách cầm gậy) và `art_in/sect_kim_f.png` (chân dung, để lấy trang phục).
+
+```
+Create a 2D game sprite sheet of ONE character. Match the art style, outline,
+chibi proportions, figure size, layout and staff poses of the attached male
+monk sprite sheet EXACTLY, but the character is the female version from the
+attached portrait: a young Buddhist warrior nun — a soft grey cloth nun's cap
+covering her hair, its two long grey ties fluttering behind, short dark hair
+showing at the temples, calm serene face; saffron-orange robe with gold cloud
+patterns and a dark red sash over one shoulder, white under-robe, red and
+black belt with a gold lotus buckle and a gold bead with cream tassels, loose
+white trousers, legs wrapped in white and dark-brown cloth bands, dark cloth
+shoes, a string of dark brown prayer beads around the neck; she fights with
+the same long dark wooden monk's staff topped with a gold ringed khakkhara
+head and a gold cap on the bottom end.
+
+STYLE: polished painted mobile-RPG chibi, about 3 heads tall (big head, small
+body), same as the attached sheet; thick dark brown outline, glossy rich
+colours, soft shading, lit from the top left.
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; the staff of one
+figure must never reach or overlap the next figure; nothing touches; no
+shadows on the ground, no glow or aura, no effects that join two figures.
+- Row 1 – idle: standing ready in a low stance, staff held diagonally across
+  the body pointing forward and down, the staff top NOT higher than her head;
+  4 frames of a gentle breathing loop (chest rises, cap ties and robe sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, staff held level at hip height,
+  cap ties and robe flowing behind.
+- Row 3 – attack: a 4-frame forward staff strike: wind-up with the staff
+  raised high behind her in both hands, swinging over, full forward strike
+  with the staff head down in front at waist height and the gold rings
+  flying, recovery back to stance.
+
+Transparent background, no text, no letters, no numbers, no frame borders, no
+grid lines.
+```
+
 ## Các phái khác (khi bản Hỏa nam đạt)
 
 Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
@@ -152,7 +195,6 @@ Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm châ
 
 | Lưu thành | Mô tả nhân vật |
 |---|---|
-| `hero_kim_f.png` | young Buddhist nun warrior, grey nun cap, saffron-orange robe with dark red trim, long staff |
 | `hero_moc_m.png` | young poison-sect assassin, dark green short robe with purple trim, black cloth mask over the lower face, topknot, throws green poison darts (row 3: throwing motion, no projectile drawn) |
 | `hero_moc_f.png` | young poison-sect girl, dark green short robe with purple trim, long black hair, throws green darts |
 | `hero_thuy_m.png` | young elegant swordsman of a water sect, white robe with sky-blue trim, white trousers, topknot, straight jian sword with an icy-blue glow |
