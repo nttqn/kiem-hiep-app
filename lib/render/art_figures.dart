@@ -179,6 +179,9 @@ Color col(int argb) {
   return c;
 }
 
+double get tintFlash => _flash;
+double get tintAlpha => _alpha;
+
 void setTint({double flash = 0, double alpha = 1}) {
   _flash = flash.clamp(0, 1);
   _alpha = alpha.clamp(0, 1);

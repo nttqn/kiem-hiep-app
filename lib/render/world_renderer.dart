@@ -22,6 +22,7 @@ import 'art_fx.dart';
 import 'art_realm.dart';
 import 'art_weather.dart';
 import 'art_scenery.dart';
+import 'hero_sprites.dart';
 import 'mob_sprites.dart';
 import 'prop_sprites.dart';
 import 'quality.dart';
@@ -482,14 +483,21 @@ class WorldRenderer {
     }
     final stars = fullMaxStars(h.equip.values);
     if (stars) drawStarAura(c, t, front: false);
-    drawChibi(c, lookOfHero(h),
-        walk: p.walk,
-        // A rider sits still while the mount runs.
-        moving: p.moving && mount == null,
-        attack: p.attackAnim,
-        cast: h.sect.basic.name == 'ranged',
-        t: t,
-        hurt: p.hurt > 0.05 || !p.alive);
+    // Trial: a painted sprite sheet when this sect has one (not mounted:
+    // there is no sitting pose).
+    final sheet = mount == null ? HeroSprites.of(h.hanh, h.female) : null;
+    if (sheet != null) {
+      sheet.draw(c, walk: p.walk, moving: p.moving, attack: p.attackAnim, t: t);
+    } else {
+      drawChibi(c, lookOfHero(h),
+          walk: p.walk,
+          // A rider sits still while the mount runs.
+          moving: p.moving && mount == null,
+          attack: p.attackAnim,
+          cast: h.sect.basic.name == 'ranged',
+          t: t,
+          hurt: p.hurt > 0.05 || !p.alive);
+    }
     if (stars) drawStarAura(c, t, front: true);
     setTint();
     c.restore();

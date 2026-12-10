@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../core/world.dart';
 import '../render/ground_tex.dart';
 import '../render/quality.dart';
+import '../render/hero_sprites.dart';
 import '../render/vfx.dart';
 import '../render/world_renderer.dart';
 
@@ -68,7 +69,10 @@ class BattleGame extends Game {
 
   /// The painted ground is read before the first frame.
   @override
-  Future<void> onLoad() => GroundTex.load(world.scenery.theme);
+  Future<void> onLoad() => Future.wait([
+        GroundTex.load(world.scenery.theme),
+        HeroSprites.load(world.hero.hanh, world.hero.female),
+      ]);
 
   double _clock = 0;
   double _sinceHud = 0;

@@ -1,0 +1,169 @@
+// Cuts a ChatGPT hero sprite sheet into an even game sheet.
+//
+// In:  art_in/hero_<hanh>_<m|f>.png  — 3 rows (idle, run, attack) of
+//      4 poses each, facing right, on a transparent or plain/checkered
+//      background. The grid does not need to be exact: figures are found
+//      by the empty bands between them.
+// Out: assets/art/hero/hero_<hanh>_<m|f>.webp + .json — every frame in an
+//      equal cell, feet on one baseline, body centred on the anchor.
+//
+// node tool/hero_sheet.js <project root> [preview dir] [only names]
+// (sharp must be resolvable, e.g. NODE_PATH=<dir with node_modules>)
+const sharp = require('sharp');
+const path = require('path');
+const fs = require('fs');
+
+const root = process.argv[2];
+const preview = process.argv[3];
+const only = process.argv[4];
+const inDir = path.join(root, 'art_in');
+const outDir = path.join(root, 'assets', 'art', 'hero');
+fs.mkdirSync(outDir, { recursive: true });
+
+const ROWS = ['idle', 'run', 'attack'];
+const COLS = 4;
+/// Height of a standing (idle) body in the output, pixels.
+const BODY_H = 180;
+
+/// Makes the background transparent when ChatGPT painted one in: pixels
+/// joined to the border that look like the border colour or a light
+/// grey checkerboard are cleared.
+function keyBackground(data, w, h) {
+  let opaqueEdge = 0, edge = 0;
+  for (let x = 0; x < w; x++) for (const y of [0, h - 1]) { edge++; if (data[(y * w + x) * 4 + 3] > 200) opaqueEdge++; }
+  if (opaqueEdge < edge * 0.5) return; // already transparent
+  const px = (i) => [data[i], data[i + 1], data[i + 2]];
+  const corners = [0, (w - 1), (h - 1) * w, h * w - 1].map((p) => px(p * 4));
+  const near = (c, d) => Math.abs(c[0] - d[0]) + Math.abs(c[1] - d[1]) + Math.abs(c[2] - d[2]) < 40;
+  const checker = (c) => Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) < 12 && c[0] > 185;
+  const isBg = (i) => { const c = px(i * 4); return checker(c) || corners.some((k) => near(c, k)); };
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+  while (stack.length) {
+    const p = stack.pop();
+    if (seen[p] || !isBg(p)) continue;
+    seen[p] = 1;
+    data[p * 4 + 3] = 0;
+    const x = p % w, y = (p / w) | 0;
+    if (x > 0) stack.push(p - 1);
+    if (x < w - 1) stack.push(p + 1);
+    if (y > 0) stack.push(p - w);
+    if (y < h - 1) stack.push(p + w);
+  }
+}
+
+/// Runs of indices whose count is above 0, merged across gaps < [gap],
+/// then joined smallest-first until at most [want] are left.
+function bands(counts, gap, want) {
+  const runs = [];
+  let s = -1;
+  for (let i = 0; i <= counts.length; i++) {
+    const on = i < counts.length && counts[i] > 0;
+    if (on && s < 0) s = i;
+    if (!on && s >= 0) { runs.push([s, i]); s = -1; }
+  }
+  const merged = [];
+  for (const r of runs) {
+    const last = merged[merged.length - 1];
+    if (last && r[0] - last[1] < gap) last[1] = r[1]; else merged.push([...r]);
+  }
+  // Drop specks (stray sparkles), then join the thinnest into a neighbour.
+  let out = merged.filter((r) => r[1] - r[0] > 6);
+  while (out.length > want) {
+    let k = 0;
+    for (let i = 1; i < out.length; i++) if (out[i][1] - out[i][0] < out[k][1] - out[k][0]) k = i;
+    const left = k > 0 ? out[k][0] - out[k - 1][1] : Infinity;
+    const right = k < out.length - 1 ? out[k + 1][0] - out[k][1] : Infinity;
+    const j = left <= right ? k - 1 : k + 1;
+    const a = Math.min(j, k);
+    out.splice(a, 2, [out[a][0], out[a + 1][1]]);
+  }
+  return out;
+}
+
+async function cut(name) {
+  const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width, h = info.height;
+  keyBackground(data, w, h);
+  // Hard-ish alpha edge, as tool/art.js does for portraits.
+  for (let i = 3; i < data.length; i += 4) {
+    const a = data[i];
+    data[i] = a <= 60 ? 0 : a >= 220 ? 255 : Math.round((a - 60) * 255 / 160);
+  }
+  const ink = (x, y) => data[(y * w + x) * 4 + 3] > 0;
+
+  const rowCount = new Array(h).fill(0);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (ink(x, y)) rowCount[y]++;
+  const rows = bands(rowCount, h * 0.02, ROWS.length);
+  if (rows.length !== ROWS.length) throw new Error(`${name}: found ${rows.length} rows, need ${ROWS.length}`);
+
+  const frames = []; // {row, x0, x1, y0, y1, ax}
+  rows.forEach(([ry0, ry1], ri) => {
+    const colCount = new Array(w).fill(0);
+    for (let y = ry0; y < ry1; y++) for (let x = 0; x < w; x++) if (ink(x, y)) colCount[x]++;
+    const cols = bands(colCount, w * 0.012, COLS);
+    if (cols.length !== COLS) throw new Error(`${name}: row ${ROWS[ri]} has ${cols.length} figures, need ${COLS}`);
+    for (const [x0, x1] of cols) {
+      let y0 = ry1, y1 = ry0;
+      for (let y = ry0; y < ry1; y++) for (let x = x0; x < x1; x++) if (ink(x, y)) { y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
+      // Anchor = centre of the legs/feet: ink in the bottom 30 % of the figure.
+      let sx = 0, n = 0;
+      for (let y = Math.round(y1 - (y1 - y0) * 0.3); y < y1; y++) for (let x = x0; x < x1; x++) if (ink(x, y)) { sx += x; n++; }
+      frames.push({ row: ri, x0, x1, y0, y1, ax: n ? sx / n : (x0 + x1) / 2 });
+    }
+  });
+
+  const idle = frames.filter((f) => f.row === 0).map((f) => f.y1 - f.y0).sort((a, b) => a - b);
+  const scale = BODY_H / idle[idle.length >> 1];
+  // Cell size from the widest reach either side of the anchor and the tallest frame.
+  let left = 0, right = 0, up = 0;
+  for (const f of frames) {
+    left = Math.max(left, (f.ax - f.x0) * scale);
+    right = Math.max(right, (f.x1 - f.ax) * scale);
+    up = Math.max(up, (f.y1 - f.y0) * scale);
+  }
+  const anchorX = Math.ceil(Math.max(left, right)) + 4;
+  const cellW = anchorX * 2, cellH = Math.ceil(up) + 8, baseY = cellH - 4;
+
+  const src = sharp(data, { raw: info });
+  const layers = [];
+  for (const [i, f] of frames.entries()) {
+    const fw = Math.max(1, Math.round((f.x1 - f.x0) * scale)), fh = Math.max(1, Math.round((f.y1 - f.y0) * scale));
+    const buf = await src.clone().extract({ left: f.x0, top: f.y0, width: f.x1 - f.x0, height: f.y1 - f.y0 })
+      .resize(fw, fh).png().toBuffer();
+    const col = i % COLS;
+    layers.push({ input: buf, left: col * cellW + Math.round(anchorX - (f.ax - f.x0) * scale), top: f.row * cellH + baseY - fh });
+  }
+  const sheet = sharp({ create: { width: cellW * COLS, height: cellH * ROWS.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite(layers);
+  const png = await sheet.png().toBuffer();
+  await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
+  const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS };
+  fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));
+  if (preview) {
+    // Cell borders and baseline/anchor guides on a dark ground.
+    const lines = [];
+    for (let r = 0; r < ROWS.length; r++) for (let c = 0; c < COLS; c++) {
+      lines.push(`<rect x="${c * cellW + 0.5}" y="${r * cellH + 0.5}" width="${cellW - 1}" height="${cellH - 1}" fill="none" stroke="#555"/>`);
+      lines.push(`<line x1="${c * cellW}" x2="${(c + 1) * cellW}" y1="${r * cellH + baseY}" y2="${r * cellH + baseY}" stroke="#e44"/>`);
+      lines.push(`<line x1="${c * cellW + anchorX}" x2="${c * cellW + anchorX}" y1="${r * cellH}" y2="${(r + 1) * cellH}" stroke="#4a4"/>`);
+    }
+    const W = cellW * COLS, H = cellH * ROWS.length;
+    const guide = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${lines.join('')}</svg>`);
+    await sharp({ create: { width: W, height: H, channels: 4, background: '#2a2622' } })
+      .composite([{ input: guide }, { input: png }]).png().toFile(path.join(preview, 'pv_' + name + '.png'));
+  }
+  console.log(name, `${cellW}x${cellH} cells, scale ${scale.toFixed(3)}`);
+}
+
+(async () => {
+  let n = 0;
+  for (const f of fs.readdirSync(inDir)) {
+    const m = /^(hero_[a-z]+_[mf])\.png$/.exec(f);
+    if (!m || (only && !only.split(',').includes(m[1]))) continue;
+    try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
+  }
+  if (!n && !process.exitCode) console.log('no art_in/hero_<hanh>_<m|f>.png found');
+})();

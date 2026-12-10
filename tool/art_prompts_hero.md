@@ -1,0 +1,84 @@
+# Thử nghiệm: sprite sheet nhân vật chính (nhánh `sprite-hero`)
+
+Mỗi phái/giới tính là **một ảnh**: 3 hàng × 4 tư thế, nhìn ngang, quay mặt
+sang **phải** (game tự lật khi đi sang trái).
+
+| Hàng | Động tác | Game dùng khi |
+|---|---|---|
+| 1 | Đứng thở (idle) | đứng yên, 4 hình/giây |
+| 2 | Chạy (run) | đang di chuyển, 4 hình = 1 sải chân |
+| 3 | Đánh (attack) | mỗi đòn đánh, 4 hình trong ~0,33 s |
+
+Cách làm:
+
+1. Mở một cuộc chat ChatGPT mới, **gửi kèm** `art_in/sect_hoa_m.png` (chân dung
+   phái) để ChatGPT giữ đúng trang phục, rồi dán prompt bên dưới.
+2. Tải PNG, đặt tên `hero_hoa_m.png`, bỏ vào `art_in/`.
+3. Chạy `node tool/hero_sheet.js . <thư mục xem trước>` → ra
+   `assets/art/hero/hero_hoa_m.webp` + `.json`, và ảnh xem trước có vạch đỏ
+   (chân) và vạch xanh (tâm thân) để kiểm tra các hình có thẳng hàng không.
+4. Vào trận với nhân vật phái Hỏa nam: nhân vật vẽ bằng sprite. Phái chưa có
+   sheet vẫn dùng hình vẽ code như cũ.
+
+Công cụ tự tìm 12 hình theo khoảng trống giữa chúng, nên lưới không cần đều;
+chỉ cần **các hình không chạm nhau** và mỗi hàng đúng 4 hình. Nền trong suốt
+là tốt nhất; nền trắng/nền ô ca-rô giả cũng được (công cụ tự xóa).
+
+Ảnh hỏng thường gặp và câu sửa:
+- Nhân vật khác nhau giữa các hình → "keep the exact same character, outfit and
+  colours in all 12 poses".
+- Quay mặt sang trái/nhìn thẳng → "all poses in strict side view facing right".
+- Hình dính nhau → "leave wide empty space between every pose".
+- Thiếu/thừa hình → "exactly 4 poses per row, 3 rows".
+
+---
+
+## Liệt Hỏa Bang – nam — lưu thành `hero_hoa_m.png`
+
+```
+Create a 2D game sprite sheet of ONE character, matching the outfit of the
+attached portrait: a young male wuxia swordsman of a fire sect — red robe with
+dark brown/black trim, dark brown trousers, black hair in a topknot, an
+orange-gold headband whose two tails flutter behind, a broad curved saber
+(dao) with a pale steel blade.
+
+STYLE: polished painted mobile-RPG chibi, about 3 heads tall (big head, small
+body) so it reads clearly at small size in a top-down action game; thick dark
+brown outline, glossy rich colours, soft shading, lit from the top left.
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches or
+overlaps; no shadows on the ground, no effects that join two figures.
+- Row 1 – idle: standing ready, saber held low; 4 frames of a gentle breathing
+  loop (chest rises, headband tails sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, saber trailing behind.
+- Row 3 – attack: a 4-frame forward saber slash: wind-up with the saber raised
+  behind the head, mid-swing, full horizontal slash forward with arm extended,
+  recovery.
+
+Transparent background, no text, no letters, no numbers, no frame borders, no
+grid lines.
+```
+
+## Các phái khác (khi bản Hỏa nam đạt)
+
+Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
+`art_in/sect_<phái>_<m|f>.png`):
+
+| Lưu thành | Mô tả nhân vật |
+|---|---|
+| `hero_hoa_f.png` | young female fire-sect swordswoman, red robe with dark trim, hair in a bun, orange-gold headband with fluttering tails, curved saber |
+| `hero_kim_m.png` | young bald Buddhist warrior monk, saffron-orange robe with dark red trim, brown trousers, long wooden staff with gold caps (row 3: staff thrust/sweep) |
+| `hero_kim_f.png` | young Buddhist nun warrior, grey nun cap, saffron-orange robe with dark red trim, long staff |
+| `hero_moc_m.png` | young poison-sect assassin, dark green short robe with purple trim, black cloth mask over the lower face, topknot, throws green poison darts (row 3: throwing motion, no projectile drawn) |
+| `hero_moc_f.png` | young poison-sect girl, dark green short robe with purple trim, long black hair, throws green darts |
+| `hero_thuy_m.png` | young elegant swordsman of a water sect, white robe with sky-blue trim, white trousers, topknot, straight jian sword with an icy-blue glow |
+| `hero_thuy_f.png` | young elegant swordswoman, white robe with sky-blue trim, long black hair, straight jian sword with an icy-blue glow |
+| `hero_tho_m.png` | young Taoist swordsman of an earth sect, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
+| `hero_tho_f.png` | young Taoist swordswoman, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
+
+Lưu ý (thử nghiệm): bản sprite **chưa hiện trang bị, ngoại trang, mũ giáp**
+trên người như hình vẽ code; lúc cưỡi thú vẫn dùng hình vẽ code (chưa có tư
+thế ngồi).
