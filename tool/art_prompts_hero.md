@@ -566,9 +566,35 @@ Fully transparent background with NO white haze, mist or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
-Bản cưỡi: gửi kèm `hero_hoa_m_gold.png` (vừa đạt) + `hero_hoa_m_ride.png` và dùng
-prompt cưỡi thú, thêm "wearing the golden armour of the first sheet, copying
-the seated poses of the second sheet".
+### Liệt Hỏa Bang – nam – Hoàng Kim cưỡi — lưu thành `hero_hoa_m_gold_ride.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_hoa_m_gold.png` (bộ giáp) rồi
+`art_in/hero_hoa_m_ride.png` (tư thế ngồi).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same face, hair, headband, golden "Blazing Heaven" armour with phoenix
+shoulder guards, crimson cape with gold flame trim, golden flame-edged dao,
+art style, outline and chibi proportions, same figure scale), copying the
+seated poses and the layout of the SECOND sheet exactly: he is RIDING,
+seated astride an INVISIBLE mount. Do NOT draw any horse, animal, saddle or
+seat — only the rider, posed as if sitting on a horse's back: thighs
+horizontal and apart, the near leg bent down with the foot hanging below the
+hips as if in a stirrup, the far leg mostly hidden, back upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure; nothing touches
+or overlaps; no shadows, no ground, no fire effects, no glow or aura.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  headband tails and cape sway), the golden dao held low at his side.
+- Row 2 – riding attack: a 4-frame dao slash from the saddle, upper body
+  only (legs stay seated): wind-up with the dao raised behind the head,
+  mid-swing, full forward horizontal slash with the arm extended, recovery.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
 
 ## Ghi chú
 
