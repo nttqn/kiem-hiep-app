@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:flutter/painting.dart' show RadialGradient;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/hanh.dart';
@@ -25,8 +26,12 @@ class HeroSprites {
   /// The seated sheet (`hero_<k>_ride`), used on a mount.
   static HeroSheet? ride(Hanh h, bool female) => _cache['${key(h, female)}_ride'];
 
-  static Future<void> load(Hanh h, bool female) =>
-      Future.wait([_load(key(h, female)), _load('${key(h, female)}_ride')]);
+  static Future<void> load(Hanh h, bool female) {
+    final k = key(h, female);
+    // Called every frame for companions: nothing to do once asked.
+    if (_cache.containsKey(k) && _cache.containsKey('${k}_ride')) return Future.value();
+    return Future.wait([_load(k), _load('${k}_ride')]);
+  }
 
   static Future<void> _load(String k) async {
     if (_cache.containsKey(k)) return;
@@ -142,12 +147,18 @@ class HeroSheet {
   /// A soft glow behind the body in the weapon's glow colour.
   void _back(Canvas c, HumanLook k, double t, double mid) {
     if (k.glow != 0) {
+      // A radial fade, not a blur: the same soft edge in Chế độ máy yếu
+      // (no blurs there) and cheap on every phone.
       final pulse = 0.8 + 0.2 * math.sin(t * 3);
-      _fx
-        ..maskFilter = softBlur(10)
-        ..color = col(k.glow).withValues(alpha: (k.brightGlow ? 0.45 : 0.28) * pulse * tintAlpha);
-      c.drawOval(Rect.fromCenter(center: Offset(4, mid), width: 46, height: height * 0.9), _fx);
-      _fx.maskFilter = null;
+      final g = col(k.glow);
+      final r = Rect.fromCenter(center: Offset(4, mid), width: 56, height: height * 0.95);
+      c.drawOval(
+          r,
+          Paint()
+            ..shader = RadialGradient(colors: [
+              g.withValues(alpha: (k.brightGlow ? 0.5 : 0.32) * pulse * tintAlpha),
+              g.withValues(alpha: 0),
+            ]).createShader(r));
     }
     if (k.aura != 0) _motes(c, k.aura, t, mid, behind: true);
   }

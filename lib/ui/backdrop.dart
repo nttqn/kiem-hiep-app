@@ -336,11 +336,16 @@ class _FigurePreviewState extends State<FigurePreview> with SingleTickerProvider
   Widget build(BuildContext context) {
     // Its own layer (1.31.1 perf): the figure moves every frame and used
     // to drag the whole screen around it (hero card, gear grid) along.
+    // Scaled down where its box is shorter than the figure (a slot card),
+    // which used to cut the painted hero's head off.
     return RepaintBoundary(
-      child: CustomPaint(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: CustomPaint(
         size: Size((widget.mount == null ? 76 : 96) * widget.scale, (widget.mount == null ? 92 : 120) * widget.scale),
         painter: _FigurePainter(
             _t, widget.hanh, widget.female, widget.scale, widget.gear, widget.costume, widget.rebirths, widget.mount),
+        ),
       ),
     );
   }
