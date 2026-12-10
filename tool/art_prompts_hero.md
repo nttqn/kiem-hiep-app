@@ -865,6 +865,39 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bách Độc Môn – nam – Hoàng Kim cưỡi — lưu thành `hero_moc_m_gold_ride.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_moc_m_gold.png` (bộ giáp) rồi
+`art_in/hero_moc_m_ride.png` (tư thế ngồi).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young poison-sect assassin, same eyes, hair in a high topknot with the
+purple ribbon, gold half-mask, golden "Myriad Venom Spider" armour with
+spider shoulder guards over the mauve robe, slim gold darts with green tips,
+art style, outline and chibi proportions, same figure scale), copying the
+seated poses and the layout of the SECOND sheet exactly: he is RIDING,
+seated astride an INVISIBLE mount. Do NOT draw any horse, animal, saddle or
+seat — only the rider, posed as if sitting on a horse's back: thighs
+horizontal and apart, the near leg bent down with the foot hanging below the
+hips as if in a stirrup, the far leg mostly hidden, back upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure; nothing touches
+or overlaps; no shadows, no ground, no poison smoke, no glow or aura, no
+flying darts.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  ribbon and robe sway), a fan of darts held low in the front hand.
+- Row 2 – riding attack: a 4-frame dart throw from the saddle, upper body
+  only (legs stay seated): wind-up with the throwing arm drawn back past the
+  ear, arm whipping forward, arm fully extended with the hand open just after
+  release (darts already gone), recovery with fresh darts in the hand.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.

@@ -75,6 +75,10 @@ const ROBE = {
 /// so an outfit recolours that and leaves the armour and weapon gold.
 const ROBE_GOLD = {
   default: { h: [345, 12], s: [0.55, 1], v: [0.25, 0.85] },
+  // Bách Độc gold: the mauve robe under the gold. Its colour is the brown
+  // hair's too, so only below the head ([low]: share of the body height
+  // above the feet).
+  moc: { h: [325, 22], s: [0.15, 0.65], v: [0.15, 0.8], low: 0.56 },
 };
 
 function hsv(r, g, b) {
@@ -90,7 +94,7 @@ const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 /// The robe mask of a finished sheet: grey = the pixel's luminance, alpha =
 /// robe or not; and the median robe luminance, which the game maps to the
 /// outfit's colour.
-async function robeMask(png, name) {
+async function robeMask(png, name, cellH, baseY, bodyH) {
   const hanh = name.split('_')[1];
   const rule = name.includes('_gold') ? ROBE_GOLD[hanh] || ROBE_GOLD.default : ROBE[hanh];
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
@@ -98,6 +102,7 @@ async function robeMask(png, name) {
   const lums = [];
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3] < 128) continue;
+    if (rule.low && baseY - (Math.floor(i / 4 / info.width) % cellH) > rule.low * bodyH) continue;
     const [h, sat, v] = hsv(data[i], data[i + 1], data[i + 2]);
     if (!inRange(h, rule.h) || !inRange(sat, rule.s) || !inRange(v, rule.v)) continue;
     const n = rule.not;
@@ -214,7 +219,7 @@ async function cut(name) {
     .composite(layers);
   const png = await sheet.png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
-  const { mask, robeL, share } = await robeMask(png, name);
+  const { mask, robeL, share } = await robeMask(png, name, cellH, baseY, BODY_H * (TALL_EXTRA[name] || 1));
   await sharp(mask).webp({ quality: 80, alphaQuality: 80 }).toFile(path.join(outDir, name + '_robe.webp'));
   const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS, robeL };
   fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));
