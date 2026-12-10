@@ -19,39 +19,45 @@ void main() {
           await HeroSprites.load(h, f);
           final s = HeroSprites.of(h, f);
           if (s == null) continue;
-          const sc = 2.5, cw = 90.0;
-          final rec = ui.PictureRecorder();
-          final c = Canvas(rec);
-          c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 3 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
-          for (var r = 0; r < 3; r++) {
-            for (var i = 0; i < 5; i++) {
-              c.save();
-              c.translate((i + 0.5) * cw * sc, (r + 1) * 90 * sc - 10);
-              c.scale(sc);
-              drawShadow(c, 16);
-              if (i == 0) {
-                drawChibi(c, heroLook(h, female: f), moving: r == 1, walk: 1, attack: r == 2 ? 0.5 : 0);
-              } else {
-                final k = i - 1;
-                s.draw(c,
-                    t: k / 4 + 0.01,
-                    moving: r == 1,
-                    walk: (k + 0.5) / 4 * 2 * 3.14159 / 1.7,
-                    attack: r == 2 ? 1 - (k + 0.5) / 4 : 0);
-              }
-              c.restore();
-            }
-          }
-          final img = await rec.endRecording().toImage((cw * 5 * sc).round(), (3 * 90 * sc).round());
-          final png = await img.toByteData(format: ui.ImageByteFormat.png);
-          Directory('build/shots').createSync(recursive: true);
-          File('build/shots/${HeroSprites.key(h, f)}.png').writeAsBytesSync(png!.buffer.asUint8List());
+          await _standShot(HeroSprites.key(h, f), s, h, f);
+          final g = HeroSprites.pick(h, f, gold: true);
+          if (g != null && g != s) await _standShot('${HeroSprites.key(h, f)}_gold', g, h, f);
           final ride = HeroSprites.ride(h, f);
           if (ride != null) await _rideShot(HeroSprites.key(h, f), ride, f, h);
         }
       }
     });
   });
+}
+
+Future<void> _standShot(String name, HeroSheet s, Hanh h, bool f) async {
+  const sc = 2.5, cw = 90.0;
+  final rec = ui.PictureRecorder();
+  final c = Canvas(rec);
+  c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 3 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
+  for (var r = 0; r < 3; r++) {
+    for (var i = 0; i < 5; i++) {
+      c.save();
+      c.translate((i + 0.5) * cw * sc, (r + 1) * 90 * sc - 10);
+      c.scale(sc);
+      drawShadow(c, 16);
+      if (i == 0) {
+        drawChibi(c, heroLook(h, female: f), moving: r == 1, walk: 1, attack: r == 2 ? 0.5 : 0);
+      } else {
+        final k = i - 1;
+        s.draw(c,
+            t: k / 4 + 0.01,
+            moving: r == 1,
+            walk: (k + 0.5) / 4 * 2 * 3.14159 / 1.7,
+            attack: r == 2 ? 1 - (k + 0.5) / 4 : 0);
+      }
+      c.restore();
+    }
+  }
+  final img = await rec.endRecording().toImage((cw * 5 * sc).round(), (3 * 90 * sc).round());
+  final png = await img.toByteData(format: ui.ImageByteFormat.png);
+  Directory('build/shots').createSync(recursive: true);
+  File('build/shots/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
 }
 
 /// The seated sheet on five kinds of mount: chibi on a horse first, then
