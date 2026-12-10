@@ -898,6 +898,49 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bách Độc Môn – nữ – Hoàng Kim — lưu thành `hero_moc_f_gold.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_moc_f.png` (nhân vật) rồi
+`art_in/hero_moc_m_gold.png` (bộ Hoàng Kim nam đã đạt, để lấy kiểu giáp).
+Bản nữ vẫn không che mặt.
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young female poison-sect assassin, same sly smile and NO face mask,
+long dark brown hair in a high bun with the purple flower and the purple
+ribbon, art style, outline and chibi proportions, same figure scale) and the
+SAME 12 poses in the SAME layout, now wearing the female version of the
+legendary golden set "Myriad Venom Spider" shown on the SECOND sheet: fine
+gold mesh-and-plate armour with a faint green sheen over a mauve robe with
+gold patterns, shaped slimmer and more graceful; gold shoulder guards shaped
+like small crouching spiders with emerald eyes; a delicate gold spider
+hairpin in her bun; gold bracers and gold greaves with emerald studs; a
+dark purple and gold sash with a gold spider buckle, a small gold-capped
+green poison flask at the hip; her darts are now slim gold darts with
+emerald-green tips, held as a fan of 3 in her throwing hand. It must read
+clearly as rich, high-level gold gear at small size, but she stays light and
+agile (no bulky full plate, face fully visible, no mask, no helmet).
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no poison smoke, no glow or aura, no
+flying darts, no effects that join two figures.
+- Row 1 – idle: light crouched ready stance, darts held at chest height in
+  the front hand, other hand low; 4 frames of a gentle breathing loop (chest
+  rises, hair, ribbon and robe sway).
+- Row 2 – run: a 4-frame light, sneaky running cycle (contact, passing,
+  contact with the other leg, passing), body leaning low and forward, darts
+  held back by the hip, hair, robe and ribbon flowing behind.
+- Row 3 – attack: a 4-frame dart throw: wind-up with the throwing arm drawn
+  back past the ear, step forward, arm whipping forward fully extended with
+  the hand open just after release (darts already gone from the hand),
+  recovery with a fresh fan of darts back in the hand.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
