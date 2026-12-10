@@ -681,7 +681,7 @@ Guardian", as rich and ornate as the golden armour on the SECOND sheet (use
 the second sheet only for the level of gold detail, not for the character
 or poses): a radiant gold and saffron kasaya robe with embossed gold lotus
 and cloud patterns over a red under-robe; gold shoulder guards shaped like
-fierce arhat guardian faces; a gold chest plate with a swastika-free lotus
+fierce arhat guardian faces; a gold chest plate with a lotus
 emblem and ruby studs; gold bracers and gold shin guards over the leg wraps;
 a red and gold sash with a gold lotus buckle; a small solid gold halo ring
 behind his head (a flat gold ring drawn as an object, NOT a glow); his staff
