@@ -71,6 +71,12 @@ const ROBE = {
   tho: { h: [36, 62], s: [0.35, 1], v: [0.45, 1] },
 };
 
+/// Hoàng Kim sheets: only the cloth under the gold (red robe, cape, sash),
+/// so an outfit recolours that and leaves the armour and weapon gold.
+const ROBE_GOLD = {
+  default: { h: [345, 12], s: [0.55, 1], v: [0.25, 0.85] },
+};
+
 function hsv(r, g, b) {
   r /= 255; g /= 255; b /= 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
@@ -84,8 +90,9 @@ const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 /// The robe mask of a finished sheet: grey = the pixel's luminance, alpha =
 /// robe or not; and the median robe luminance, which the game maps to the
 /// outfit's colour.
-async function robeMask(png, hanh) {
-  const rule = ROBE[hanh];
+async function robeMask(png, name) {
+  const hanh = name.split('_')[1];
+  const rule = name.includes('_gold') ? ROBE_GOLD[hanh] || ROBE_GOLD.default : ROBE[hanh];
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
   const out = Buffer.alloc(data.length);
   const lums = [];
@@ -207,7 +214,7 @@ async function cut(name) {
     .composite(layers);
   const png = await sheet.png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
-  const { mask, robeL, share } = await robeMask(png, name.split('_')[1]);
+  const { mask, robeL, share } = await robeMask(png, name);
   await sharp(mask).webp({ quality: 80, alphaQuality: 80 }).toFile(path.join(outDir, name + '_robe.webp'));
   const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS, robeL };
   fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));

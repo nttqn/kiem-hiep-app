@@ -16,17 +16,24 @@ void main() {
     await t.runAsync(() async {
       const outfits = ['', 'thanhsam', 'bachy', 'hacklong', 'tuvan', 'phuong', 'tuyetanh'];
       const sc = 2.0, cw = 80.0, ch = 90.0;
-      final rows = <(Hanh, bool)>[for (final h in Hanh.values) for (final f in [false, true]) (h, f)];
+      // Then the Hoàng Kim sheets that exist, with a ★10 weapon.
+      final rows = <(Hanh, bool, bool)>[
+        for (final h in Hanh.values) for (final f in [false, true]) (h, f, false),
+        for (final h in Hanh.values) for (final f in [false, true]) (h, f, true),
+      ];
       final rec = ui.PictureRecorder();
       final c = Canvas(rec);
-      final w = cw * outfits.length * sc, hgt = ch * rows.length * sc;
+      final w = cw * outfits.length * sc, hgt = ch * 14 * sc;
       c.drawRect(Rect.fromLTWH(0, 0, w, hgt), Paint()..color = const Color(0xFF6A8A4A));
-      for (final (ri, (h, f)) in rows.indexed) {
+      var ri = -1;
+      for (final (h, f, gold) in rows) {
         await HeroSprites.load(h, f);
-        final s = HeroSprites.of(h, f);
-        if (s == null) continue;
+        final s = HeroSprites.pick(h, f, gold: gold);
+        if (s == null || (gold && s == HeroSprites.of(h, f))) continue;
+        ri++;
         for (final (i, id) in outfits.indexed) {
-          final look = heroLook(h, female: f, costume: costumeById[id]);
+          final look = heroLook(h,
+              female: f, costume: costumeById[id], gear: HeroGear(goldSet: gold, starBlade: gold));
           c.save();
           c.translate((i + 0.5) * cw * sc, (ri + 1) * ch * sc - 10);
           c.scale(sc);

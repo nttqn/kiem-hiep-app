@@ -8,7 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/hanh.dart';
 import 'art_figures.dart' show HumanLook, col, tintAlpha, tintFlash;
-import 'quality.dart' show softBlur;
+import 'quality.dart' show liteGraphics, softBlur;
 
 /// Trial (branch sprite-hero): the hero drawn from a painted sprite sheet
 /// (`assets/art/hero/hero_<hanh>_<m|f>.webp` + `.json`, made by
@@ -136,6 +136,7 @@ class HeroSheet {
     final k = look;
     final mid = -height * (isRide ? 0.42 : 0.5) + dy;
     if (k != null) _back(c, k, t, mid);
+    if (k != null && k.starBlade) _starGlow(c, src, dst, t, alpha);
     c.drawImageRect(image, src, dst, _paint);
     final rb = robe;
     if (k != null && recolor && rb != null && flash == 0) {
@@ -173,17 +174,53 @@ class HeroSheet {
     if (k.aura != 0) _motes(c, k.aura, t, mid, behind: true);
   }
 
+  /// ★10 weapon: the painted weapon moves frame to frame and sect to sect,
+  /// so the chibi's glow along the blade becomes a pulsing red rim round
+  /// the whole figure (its silhouette, blurred) plus sparkles in [_front].
+  void _starGlow(Canvas c, Rect src, Rect dst, double t, double alpha) {
+    final pulse = 0.5 + 0.5 * math.sin(t * 4);
+    final red = const Color(0xFFFF2A1A).withValues(alpha: (0.55 + 0.35 * pulse) * alpha);
+    _glowPaint.colorFilter = ColorFilter.mode(red, BlendMode.srcIn);
+    if (liteGraphics) {
+      // No blur in Chế độ máy yếu: the silhouette a little larger.
+      c.drawImageRect(image, src, dst.inflate(1.6), _glowPaint);
+      return;
+    }
+    c.saveLayer(dst.inflate(12), _blurLayer);
+    c.drawImageRect(image, src, dst.inflate(1.2), _glowPaint);
+    c.restore();
+  }
+
+  final Paint _glowPaint = Paint()..filterQuality = FilterQuality.low;
+  final Paint _blurLayer = Paint()..imageFilter = ImageFilter.blur(sigmaX: 3.2, sigmaY: 3.2);
+
   void _front(Canvas c, HumanLook k, double t, double mid) {
     if (k.aura != 0) _motes(c, k.aura, t, mid, behind: false);
     if (k.starBlade) {
-      // ★10 weapon: red embers rising from the hands' height.
-      _fx.maskFilter = softBlur(1);
-      for (var i = 0; i < 5; i++) {
-        final ph = (t * 0.8 + i / 5) % 1;
-        _fx.color = const Color(0xFFFF3A2A).withValues(alpha: math.sin(ph * math.pi) * 0.9 * tintAlpha);
-        c.drawCircle(Offset(14 + math.sin(i * 1.9 + t * 2) * 8, mid + 10 - ph * 30), 1.3 + (i % 2) * 0.6, _fx);
+      // ★10 weapon: red-white star sparkles twinkling round the body, as
+      // the chibi's run along its blade.
+      final glow = Paint()..maskFilter = softBlur(1.6);
+      for (var i = 0; i < 4; i++) {
+        final ph = (t * 0.9 + i / 4) % 1;
+        final al = math.sin(ph * math.pi) * tintAlpha;
+        final s = math.sin(ph * math.pi) * 2.8 + 0.6;
+        final x = math.sin(i * 2.4 + 1) * 20 + (ph - 0.5) * 10;
+        final y = mid + math.cos(i * 1.7) * height * 0.3 - ph * 10;
+        glow.color = const Color(0xFFFF3A2A).withValues(alpha: 0.9 * al);
+        c.drawCircle(Offset(x, y), s * 1.3, glow);
+        final star = Path()
+          ..moveTo(x, y - s)
+          ..lineTo(x + s * 0.3, y - s * 0.3)
+          ..lineTo(x + s, y)
+          ..lineTo(x + s * 0.3, y + s * 0.3)
+          ..lineTo(x, y + s)
+          ..lineTo(x - s * 0.3, y + s * 0.3)
+          ..lineTo(x - s, y)
+          ..lineTo(x - s * 0.3, y - s * 0.3)
+          ..close();
+        _fx.color = const Color(0xFFFFE8E0).withValues(alpha: al);
+        c.drawPath(star, _fx);
       }
-      _fx.maskFilter = null;
     }
   }
 

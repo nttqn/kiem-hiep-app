@@ -1039,7 +1039,8 @@ HumanLook heroLook(Hanh h,
     // Over an outfit too: its colours stay on the skirt and trim.
     plate: gear.plate,
     // An outfit shows over the set, as it does over any gear.
-    goldSet: gear.goldSet && o == null,
+    // An outfit over a Hoàng Kim set recolours only its cloth.
+    goldSet: gear.goldSet,
   );
 }
 

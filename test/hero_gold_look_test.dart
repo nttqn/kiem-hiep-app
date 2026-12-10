@@ -21,8 +21,8 @@ void main() {
     expect(heroLook(Hanh.hoa, gear: HeroGear.of(_gold(7))).goldSet, isTrue);
   });
 
-  test('an outfit shows over the Hoàng Kim set', () {
+  test('an outfit keeps the Hoàng Kim sheet (only its cloth is recoloured)', () {
     final look = heroLook(Hanh.hoa, gear: HeroGear.of(_gold(7)), costume: costumes.first);
-    expect(look.goldSet, isFalse);
+    expect(look.goldSet, isTrue);
   });
 }
