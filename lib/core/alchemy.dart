@@ -61,6 +61,12 @@ class PillDef {
 /// once the 30 Tẩy Tủy Đan were eaten; players had nothing to make).
 const int herbSplitYield = 3;
 
+/// Gold one herb of [tier] sells for at hero [heroLevel] (1.32.2: players
+/// split Huyết Sâm into millions of Cam Thảo that had no use, and the
+/// manor fields went idle). Each tier is worth four of the one below, so
+/// splitting before selling always loses; rebirths add on in HeroData.
+int herbPrice(int tier, int heroLevel) => (2 + heroLevel ~/ 10) * const [1, 4, 16, 64, 256][tier.clamp(0, 4)];
+
 /// Buff pills stack their time up to this many minutes.
 /// 1.13.3: 6 hours (was 2); then 12 (a night on auto, Mệt mỏi still applies), so
 /// players left on auto do not run dry (players' requests).

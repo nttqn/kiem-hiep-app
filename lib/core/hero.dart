@@ -2116,6 +2116,18 @@ class HeroData {
     return true;
   }
 
+  /// Gold for one herb of [tier] at this hero's level and rebirths.
+  int herbGold(int tier) => (herbPrice(tier, level) * (1 + rebirthGold * rebirths)).round();
+
+  /// Sells [n] herbs of [tier]; the gold made (0 when there are too few).
+  int sellHerb(int tier, int n) {
+    if (tier < 0 || tier >= herbs.length || n <= 0 || herbs[tier] < n) return 0;
+    herbs[tier] -= n;
+    final g = n * herbGold(tier);
+    gold += g;
+    return g;
+  }
+
   /// Seconds of [id]'s buff left.
   double buffLeft(String id) => buffs[id] ?? 0;
 

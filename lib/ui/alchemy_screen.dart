@@ -89,6 +89,15 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
                             icon: const Icon(Icons.call_split, size: 18, color: goldLight),
                             onPressed: () => _split(i),
                           ),
+                        if (h.herbs[i] > 0)
+                          IconButton(
+                            tooltip: tr('Bán dược liệu'),
+                            visualDensity: VisualDensity.compact,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                            icon: const Icon(Icons.sell, size: 17, color: goldLight),
+                            onPressed: () => _sell(i),
+                          ),
                       ],
                     ),
                   ),
@@ -138,6 +147,59 @@ class _AlchemyScreenState extends State<AlchemyScreen> {
                 _herbDot(tier - 1),
                 Text(' ${tr(herbNames[tier - 1])} · ${h.herbs[tier - 1]}', style: bold.copyWith(fontSize: 13)),
               ]),
+            ],
+          ),
+          actions: [
+            btn('x1', 1),
+            btn('x10', 10),
+            btn(tr('Tất cả ({n})', {'n': have}), have),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Đóng'))),
+          ],
+        );
+      }),
+    );
+  }
+
+  /// Bán dược liệu (1.32.2): herbs left over after the furnace sell for gold.
+  Future<void> _sell(int tier) async {
+    var made = 0;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        final have = h.herbs[tier];
+        Widget btn(String label, int n) => TextButton(
+              onPressed: n <= 0 || have < n
+                  ? null
+                  : () {
+                      final g = h.sellHerb(tier, n);
+                      if (g <= 0) return;
+                      made += g;
+                      SoundService.instance.cue('coin');
+                      SaveService.instance.save();
+                      setD(() {});
+                      setState(() {});
+                    },
+              child: Text(label),
+            );
+        return AlertDialog(
+          backgroundColor: lacquer,
+          scrollable: true,
+          title: Text(tr('Bán dược liệu'), style: titleStyle(18)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tr('Dược liệu dư đổi ra vàng: {g} vàng mỗi {herb}.', {'g': fmt(h.herbGold(tier)), 'herb': tr(herbNames[tier])}),
+                  style: small),
+              const SizedBox(height: 8),
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: 4, children: [
+                _herbDot(tier),
+                Text(' ${tr(herbNames[tier])} · ${fmt(have)}', style: bold.copyWith(fontSize: 13)),
+              ]),
+              if (made > 0) ...[
+                const SizedBox(height: 6),
+                Text(tr('Đã nhận {g} vàng.', {'g': fmt(made)}), style: bold.copyWith(fontSize: 13, color: goldLight)),
+              ],
             ],
           ),
           actions: [

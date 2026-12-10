@@ -80,6 +80,10 @@ void main() {
             ..arenaCoins = 25000000
             ..pills['songboi'] = 3
             ..gemBag['2:4'] = 2;
+          // Luyện đan: split and sell buttons beside millions of herbs.
+          for (var t = 0; t < h.herbs.length; t++) {
+            h.herbs[t] = 1234567;
+          }
           if (e.key == 'Bộ đồ') {
             // Two saved sets of long-named legend pieces, one piece gone.
             final rng = math.Random(5);
