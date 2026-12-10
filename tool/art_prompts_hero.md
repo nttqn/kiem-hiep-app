@@ -744,6 +744,48 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Kim Cang Tự – nữ – Hoàng Kim — lưu thành `hero_kim_f_gold.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_kim_f.png` (nhân vật) rồi
+`art_in/hero_kim_m_gold.png` (bộ Hoàng Kim nam đã đạt, để lấy kiểu giáp).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young warrior nun, same calm face, soft grey nun's cap with its two
+long ties fluttering behind, prayer beads, art style, outline and chibi
+proportions, same figure scale) and the SAME 12 poses in the SAME layout,
+now wearing the female version of the legendary golden set "Vajra Guardian"
+shown on the SECOND sheet: a radiant gold and saffron kasaya robe with
+embossed gold lotus and cloud patterns over a red under-robe, shaped slimmer
+and more graceful; gold shoulder guards shaped like small serene guardian
+faces; a gold chest plate with a lotus emblem and ruby studs; gold bracers
+and gold shin guards over the leg wraps; a red and gold sash with a gold
+lotus buckle; a small solid gold halo ring behind her head (a flat gold ring
+drawn as an object, NOT a glow); her staff is now an all-gold khakkhara staff
+with an ornate ringed head (gold rings hanging from it) and a gold cap on the
+bottom end. It must read clearly as rich, high-level gold gear at small size,
+but she stays agile (no bulky full plate, face fully visible, no helmet).
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; the staff of one
+figure must never reach or overlap the next figure; nothing touches; no
+shadows on the ground, no glow or aura, no effects that join two figures.
+- Row 1 – idle: standing ready in a low stance, staff held diagonally across
+  the body pointing forward and down, the staff top NOT higher than her head;
+  4 frames of a gentle breathing loop (chest rises, cap ties and robe sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, staff held level at hip height,
+  cap ties and robe flowing behind.
+- Row 3 – attack: a 4-frame forward staff strike: wind-up with the staff
+  raised high behind her in both hands, swinging over, full forward strike
+  with the staff head down in front at waist height and the gold rings
+  flying, recovery back to stance.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
