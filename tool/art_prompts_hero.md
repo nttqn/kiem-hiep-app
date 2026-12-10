@@ -596,6 +596,44 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Liệt Hỏa Bang – nữ – Hoàng Kim — lưu thành `hero_hoa_f_gold.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_hoa_f.png` (nhân vật) rồi
+`art_in/hero_hoa_m_gold.png` (bộ giáp nam đã đạt, để lấy kiểu giáp).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same face, long black hair in a high bun with the red flower ornament,
+orange-red headband with fluttering tails, art style, outline and chibi
+proportions, same figure scale) and the SAME 12 poses in the SAME layout, but
+now wearing the female version of the legendary golden armour set "Blazing
+Heaven" shown on the SECOND sheet: ornate polished gold lamellar armour over
+her red robe, engraved with red flame patterns, shaped slimmer and more
+graceful; gold shoulder guards shaped like small phoenix heads; gold bracers
+and gold greaves with ruby studs; a red and gold sash with a gold phoenix
+buckle; a short flowing crimson cape with gold flame trim; her saber is now a
+golden dao with a flame-shaped blade edge and a ruby in the guard. It must
+read clearly as rich, high-level gold armour at small size, but she stays
+agile (no bulky full plate, face fully visible, no helmet).
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no fire effects, no glow or aura, no
+effects that join two figures.
+- Row 1 – idle: standing ready, saber held low; 4 frames of a gentle
+  breathing loop (chest rises, hair, headband tails and cape sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, saber trailing behind, cape
+  flowing.
+- Row 3 – attack: a 4-frame forward saber slash: wind-up with the saber
+  raised behind the head, mid-swing, full horizontal slash forward with arm
+  extended, recovery.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
