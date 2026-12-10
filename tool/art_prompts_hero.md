@@ -469,6 +469,52 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+## Tư thế cưỡi thú
+
+Mỗi phái/giới tính thêm **một ảnh** `hero_<phái>_<m|f>_ride.png`: 2 hàng × 4 hình,
+nhân vật **ngồi trên một con thú vô hình** (không vẽ thú, không vẽ yên). Game vẽ
+thú cưỡi bằng code rồi đặt người ngồi lên, nên một sheet dùng cho mọi loại thú
+(ngựa, hổ, hươu, lạc đà, hạc). Riêng Phi Kiếm vẫn dùng tư thế đứng.
+
+| Hàng | Động tác | Game dùng khi |
+|---|---|---|
+| 1 | Ngồi (ride) | cưỡi thú, đứng yên hoặc đang chạy |
+| 2 | Đánh khi ngồi (rideAttack) | mỗi đòn đánh khi đang cưỡi |
+
+### Liệt Hỏa Bang – nam — lưu thành `hero_hoa_m_ride.png`
+
+Gửi kèm `art_in/hero_hoa_m.png` (sheet đứng đã đạt của chính nhân vật này).
+
+```
+Using the attached sprite sheet, draw the SAME character (same face, outfit,
+colours, headband, saber, art style, outline and chibi proportions, same
+figure scale) in a new 2D sprite sheet where he is RIDING: seated astride an
+INVISIBLE mount. Do NOT draw any horse, animal, saddle or seat — only the
+rider, posed as if sitting on a horse's back: thighs horizontal and apart,
+the near leg bent down with the foot hanging below the hips as if in a
+stirrup, the far leg mostly hidden, back upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure; nothing touches
+or overlaps; no shadows, no ground, no glow or effects.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  headband tails and robe sway), saber held low at his side.
+- Row 2 – riding attack: a 4-frame saber slash from the saddle, upper body
+  only (legs stay seated): wind-up with the saber raised behind the head,
+  mid-swing, full forward horizontal slash with the arm extended, recovery.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+Phái khác: gửi kèm sheet đứng tương ứng, đổi "he/his" thành "she/her" cho bản
+nữ, và đổi đòn ở hàng 2 theo vũ khí: Kim "a staff strike swung down from the
+saddle", Mộc "a dart throw from the saddle, no flying darts drawn", Thủy "a
+straight forward sword thrust from the saddle, the other hand in a two-finger
+sword mudra", Thổ "the two-finger sword mudra raised by the forehead then
+pointed straight ahead, sword held low".
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.

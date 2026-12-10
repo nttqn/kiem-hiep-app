@@ -21,8 +21,13 @@ class HeroSprites {
 
   static HeroSheet? of(Hanh h, bool female) => _cache[key(h, female)];
 
-  static Future<void> load(Hanh h, bool female) async {
-    final k = key(h, female);
+  /// The seated sheet (`hero_<k>_ride`), used on a mount.
+  static HeroSheet? ride(Hanh h, bool female) => _cache['${key(h, female)}_ride'];
+
+  static Future<void> load(Hanh h, bool female) =>
+      Future.wait([_load(key(h, female)), _load('${key(h, female)}_ride')]);
+
+  static Future<void> _load(String k) async {
     if (_cache.containsKey(k)) return;
     _cache[k] = null;
     try {
@@ -53,6 +58,14 @@ class HeroSheet {
   /// World units a standing hero is tall (the chibi is about this).
   static const double height = 66;
 
+  /// World units a seated rider is tall, foot to hair.
+  static const double rideHeight = 52;
+
+  /// How far a seated rider's lowest foot hangs below the saddle.
+  static const double legDrop = 13;
+
+  bool get isRide => rows.contains('ride');
+
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
 
   /// Draws the frame for this moment with the feet at the origin, facing
@@ -61,7 +74,11 @@ class HeroSheet {
   void draw(Canvas c, {double walk = 0, bool moving = false, double attack = 0, double t = 0}) {
     final String row;
     final int frame;
-    if (attack > 0) {
+    if (isRide) {
+      // Seated: the saddle is at the origin, the feet hang below it.
+      row = attack > 0 ? 'rideAttack' : 'ride';
+      frame = attack > 0 ? ((1 - attack) * cols).floor().clamp(0, cols - 1) : (t * 4).floor() % cols;
+    } else if (attack > 0) {
       row = 'attack';
       frame = ((1 - attack) * cols).floor().clamp(0, cols - 1);
     } else if (moving) {
@@ -74,8 +91,9 @@ class HeroSheet {
     }
     final r = math.max(0, rows.indexOf(row));
     final src = Rect.fromLTWH(frame * cellW, r * cellH, cellW, cellH);
-    final s = height / bodyH;
-    final dst = Rect.fromLTWH(-anchorX * s, -baseY * s, cellW * s, cellH * s);
+    final s = (isRide ? rideHeight : height) / bodyH;
+    final dy = isRide ? legDrop : 0.0;
+    final dst = Rect.fromLTWH(-anchorX * s, -baseY * s + dy, cellW * s, cellH * s);
     final flash = tintFlash, alpha = tintAlpha;
     _paint
       ..color = Color.fromRGBO(255, 255, 255, alpha)

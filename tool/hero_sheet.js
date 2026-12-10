@@ -4,6 +4,7 @@
 //      4 poses each, facing right, on a transparent or plain/checkered
 //      background. The grid does not need to be exact: figures are found
 //      by the empty bands between them.
+//      art_in/hero_<hanh>_<m|f>_ride.png — 2 rows (seated, seated attack).
 // Out: assets/art/hero/hero_<hanh>_<m|f>.webp + .json — every frame in an
 //      equal cell, feet on one baseline, body centred on the anchor.
 //
@@ -20,7 +21,9 @@ const inDir = path.join(root, 'art_in');
 const outDir = path.join(root, 'assets', 'art', 'hero');
 fs.mkdirSync(outDir, { recursive: true });
 
-const ROWS = ['idle', 'run', 'attack'];
+/// Rows by sheet: the standing sheet, or a riding sheet (`hero_<k>_ride`:
+/// seated on an unseen mount, then a seated attack).
+const rowsFor = (name) => name.endsWith('_ride') ? ['ride', 'rideAttack'] : ['idle', 'run', 'attack'];
 const COLS = 4;
 /// Height of a standing (idle) body in the output, pixels.
 const BODY_H = 180;
@@ -93,6 +96,7 @@ function bandsAt(counts, gap, want) {
 }
 
 async function cut(name) {
+  const ROWS = rowsFor(name);
   const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
   keyBackground(data, w, h);
@@ -177,7 +181,7 @@ async function cut(name) {
 (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
-    const m = /^(hero_[a-z]+_[mf])\.png$/.exec(f);
+    const m = /^(hero_[a-z]+_[mf](?:_ride)?)\.png$/.exec(f);
     if (!m || (only && !only.split(',').includes(m[1]))) continue;
     try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
   }

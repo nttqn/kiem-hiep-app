@@ -483,11 +483,12 @@ class WorldRenderer {
     }
     final stars = fullMaxStars(h.equip.values);
     if (stars) drawStarAura(c, t, front: false);
-    // Trial: a painted sprite sheet when this sect has one (not mounted:
-    // there is no sitting pose).
-    final sheet = mount == null ? HeroSprites.of(h.hanh, h.female) : null;
+    // Trial: a painted sprite sheet when this sect has one. On a mount the
+    // seated sheet, except a flying sword, which the rider stands on.
+    final standing = mount == null || mount.look == 'sword';
+    final sheet = standing ? HeroSprites.of(h.hanh, h.female) : HeroSprites.ride(h.hanh, h.female);
     if (sheet != null) {
-      sheet.draw(c, walk: p.walk, moving: p.moving, attack: p.attackAnim, t: t);
+      sheet.draw(c, walk: p.walk, moving: p.moving && mount == null, attack: p.attackAnim, t: t);
     } else {
       drawChibi(c, lookOfHero(h),
           walk: p.walk,
