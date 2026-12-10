@@ -24,6 +24,8 @@ void main() {
           if (g != null && g != s) await _standShot('${HeroSprites.key(h, f)}_gold', g, h, f);
           final ride = HeroSprites.ride(h, f);
           if (ride != null) await _rideShot(HeroSprites.key(h, f), ride, f, h);
+          final gr = HeroSprites.pick(h, f, ride: true, gold: true);
+          if (gr != null && gr != ride) await _rideShot('${HeroSprites.key(h, f)}_gold', gr, f, h);
         }
       }
     });
