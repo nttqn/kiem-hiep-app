@@ -515,6 +515,61 @@ straight forward sword thrust from the saddle, the other hand in a two-finger
 sword mudra", Thổ "the two-finger sword mudra raised by the forehead then
 pointed straight ahead, sword held low".
 
+## Bộ Hoàng Kim (mặc đủ 7/7 món)
+
+Mỗi phái/giới tính thêm 2 ảnh: `hero_<phái>_<m|f>_gold.png` (đứng, 3 hàng như sheet
+thường) và `hero_<phái>_<m|f>_gold_ride.png` (cưỡi, 2 hàng). Game đổi sang sheet
+này khi nhân vật mặc đủ 7 món của một bộ Hoàng Kim và không mặc ngoại trang.
+Thiếu sheet nào thì dùng sheet thường thay.
+
+| Phái | Bộ | Gợi ý tạo hình |
+|---|---|---|
+| Hỏa | Liệt Diệm Phần Thiên | giáp vàng khắc lửa đỏ, giáp vai đầu phượng, đao vàng lưỡi lửa |
+| Kim | Kim Cang Hộ Pháp | cà sa vàng kim, giáp vai la hán, vòng hào quang nhỏ sau đầu, gậy vàng |
+| Mộc | Vạn Độc Thiên Thù | giáp lưới vàng ánh lục, giáp vai hình nhện, mặt nạ vàng, phi tiêu vàng |
+| Thủy | Bích Hải Triều Âm | giáp vảy vàng viền ngọc lam, giáp vai hình sóng, kiếm vàng ngọc |
+| Thổ | Hậu Thổ Trấn Nhạc | đạo bào vàng kim, giáp vai núi, mão vàng âm dương lớn, kiếm vàng |
+
+### Liệt Hỏa Bang – nam – Hoàng Kim — lưu thành `hero_hoa_m_gold.png`
+
+Gửi kèm `art_in/hero_hoa_m.png` (sheet đứng đã đạt).
+
+```
+Using the attached sprite sheet, draw the SAME character (same face, hair
+in a topknot, orange-gold headband with fluttering tails, art style, outline
+and chibi proportions, same figure scale) and the SAME 12 poses in the SAME
+layout, but now wearing his legendary golden armour set "Blazing Heaven":
+ornate polished gold lamellar armour over his red robe, engraved with red
+flame patterns; big gold shoulder guards shaped like phoenix heads; gold
+bracers and gold greaves with ruby studs; a red and gold sash with a gold
+phoenix buckle; a short flowing crimson cape with gold flame trim; his
+curved saber is now a golden dao with a flame-shaped blade edge and a ruby
+in the guard. It must read clearly as rich, high-level gold armour at small
+size, but he stays agile (no bulky full plate, face fully visible, no
+helmet covering the face).
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no fire effects, no glow or aura, no
+effects that join two figures.
+- Row 1 – idle: standing ready, saber held low; 4 frames of a gentle
+  breathing loop (chest rises, headband tails and cape sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, saber trailing behind, cape
+  flowing.
+- Row 3 – attack: a 4-frame forward saber slash: wind-up with the saber
+  raised behind the head, mid-swing, full horizontal slash forward with arm
+  extended, recovery.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+Bản cưỡi: gửi kèm `hero_hoa_m_gold.png` (vừa đạt) + `hero_hoa_m_ride.png` và dùng
+prompt cưỡi thú, thêm "wearing the golden armour of the first sheet, copying
+the seated poses of the second sheet".
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.

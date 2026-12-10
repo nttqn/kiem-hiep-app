@@ -228,7 +228,7 @@ async function cut(name) {
 (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
-    const m = /^(hero_[a-z]+_[mf](?:_ride)?)\.png$/.exec(f);
+    const m = /^(hero_[a-z]+_[mf](?:_gold)?(?:_ride)?)\.png$/.exec(f);
     if (!m || (only && !only.split(',').includes(m[1]))) continue;
     try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
   }

@@ -26,11 +26,21 @@ class HeroSprites {
   /// The seated sheet (`hero_<k>_ride`), used on a mount.
   static HeroSheet? ride(Hanh h, bool female) => _cache['${key(h, female)}_ride'];
 
+  /// The sheet to draw: seated on a mount ([ride]), in the Hoàng Kim set
+  /// ([gold], `_gold` sheets) when there is one, else the plain one.
+  static HeroSheet? pick(Hanh h, bool female, {bool ride = false, bool gold = false}) {
+    final k = key(h, female) + (ride ? '_ride' : '');
+    final g = gold ? _cache[ride ? '${key(h, female)}_gold_ride' : '${key(h, female)}_gold'] : null;
+    return g ?? _cache[k];
+  }
+
+  static const _variants = ['', '_ride', '_gold', '_gold_ride'];
+
   static Future<void> load(Hanh h, bool female) {
     final k = key(h, female);
     // Called every frame for companions: nothing to do once asked.
-    if (_cache.containsKey(k) && _cache.containsKey('${k}_ride')) return Future.value();
-    return Future.wait([_load(k), _load('${k}_ride')]);
+    if (_variants.every((v) => _cache.containsKey('$k$v'))) return Future.value();
+    return Future.wait([for (final v in _variants) _load('$k$v')]);
   }
 
   static Future<void> _load(String k) async {

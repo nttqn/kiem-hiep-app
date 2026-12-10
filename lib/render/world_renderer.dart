@@ -496,15 +496,16 @@ class WorldRenderer {
     if (stars) drawStarAura(c, t, front: false);
     // Trial: a painted sprite sheet when this sect has one. On a mount the
     // seated sheet, except a flying sword, which the rider stands on.
+    final heroLk = lookOfHero(h);
     final standing = mount == null || mount.look == 'sword';
-    final sheet = standing ? HeroSprites.of(h.hanh, h.female) : HeroSprites.ride(h.hanh, h.female);
+    final sheet = HeroSprites.pick(h.hanh, h.female, ride: !standing, gold: heroLk.goldSet);
     if (sheet != null) {
       sheet.draw(c,
           walk: p.walk,
           moving: p.moving && mount == null,
           attack: p.attackAnim,
           t: t,
-          look: lookOfHero(h),
+          look: heroLk,
           recolor: h.costume.isNotEmpty);
     } else {
       drawChibi(c, lookOfHero(h),
@@ -672,7 +673,7 @@ class WorldRenderer {
   bool _spriteFigure(Canvas c, Hanh h, bool female, HumanLook look,
       {required bool recolor, MountDef? mount, double walk = 0, bool moving = false, double attack = 0, double t = 0}) {
     HeroSprites.load(h, female);
-    final sheet = mount == null || mount.look == 'sword' ? HeroSprites.of(h, female) : HeroSprites.ride(h, female);
+    final sheet = HeroSprites.pick(h, female, ride: mount != null && mount.look != 'sword', gold: look.goldSet);
     if (sheet == null) return false;
     sheet.draw(c, walk: walk, moving: moving && mount == null, attack: attack, t: t, look: look, recolor: recolor);
     return true;

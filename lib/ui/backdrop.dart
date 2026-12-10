@@ -382,7 +382,7 @@ class _FigurePainter extends CustomPainter {
       c.translate(0, -mountSeatOf(m));
     }
     final look = heroLook(hanh, female: female, gear: gear, costume: costume);
-    final sheet = m == null || m.look == 'sword' ? HeroSprites.of(hanh, female) : HeroSprites.ride(hanh, female);
+    final sheet = HeroSprites.pick(hanh, female, ride: m != null && m.look != 'sword', gold: look.goldSet);
     if (sheet != null) {
       sheet.draw(c, attack: attack, t: time, look: look, recolor: costume != null);
     } else {

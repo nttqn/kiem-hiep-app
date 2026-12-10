@@ -6,6 +6,7 @@ import '../core/companions.dart';
 import '../core/content.dart';
 import '../core/costumes.dart';
 import '../core/divine.dart';
+import '../core/gold_sets.dart' show fullGoldSet, goldPieces;
 import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/hero_look.dart';
@@ -47,6 +48,7 @@ class HumanLook {
     this.brightGlow = false,
     this.starBlade = false,
     this.plate = false,
+    this.goldSet = false,
   });
 
   final int skin, robe, trim, pants, hairColor;
@@ -76,6 +78,9 @@ class HumanLook {
   /// Giáp vảy (1.32.1): a level-80+ armour turns the cloth chest into
   /// lamellar plates, the skirt keeping the sect's colour.
   final bool plate;
+
+  /// A full Hoàng Kim set and no outfit: painted sprites switch sheet.
+  final bool goldSet;
 
   /// Worn gear look tiers, 0..[maxGearTier]; 0 draws the plain sect outfit.
   final int hat, armor, belt, boots, weaponTier;
@@ -113,6 +118,7 @@ class HeroGear {
     this.divine = 0,
     this.starBlade = false,
     this.plate = false,
+    this.goldSet = false,
   });
 
   factory HeroGear.of(Map<Slot, Item> equip, {bool hideHat = false, int divine = 0}) {
@@ -131,6 +137,7 @@ class HeroGear {
       divine: divine,
       starBlade: w != null && w.star >= maxStar,
       plate: gearTier(a) >= maxGearTier,
+      goldSet: fullGoldSet(goldPieces(equip.values)) != null,
     );
   }
 
@@ -162,10 +169,16 @@ class HeroGear {
       other.cape == cape &&
       other.divine == divine &&
       other.starBlade == starBlade &&
-      other.plate == plate;
+      other.plate == plate &&
+      other.goldSet == goldSet;
 
   @override
-  int get hashCode => Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine, starBlade, plate);
+  int get hashCode =>
+      Object.hash(weapon, hat, armor, belt, boots, pendant, glow, cape, divine, starBlade, plate, goldSet);
+
+  /// All 7 pieces of one Hoàng Kim set: the painted sprite wears its
+  /// Hoàng Kim sheet (`hero_<k>_gold`).
+  final bool goldSet;
 }
 
 /// Current flash (0..1) toward white applied to every colour, for hits.
@@ -1025,6 +1038,8 @@ HumanLook heroLook(Hanh h,
     starBlade: gear.starBlade,
     // Over an outfit too: its colours stay on the skirt and trim.
     plate: gear.plate,
+    // An outfit shows over the set, as it does over any gear.
+    goldSet: gear.goldSet && o == null,
   );
 }
 
