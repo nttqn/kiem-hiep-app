@@ -234,6 +234,52 @@ Transparent background, no text, no letters, no numbers, no frame borders, no
 grid lines.
 ```
 
+## Bách Độc Môn – nữ — lưu thành `hero_moc_f.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_moc_m.png` (sheet nam cùng phái đã đạt, để giữ
+nét vẽ, cỡ và động tác ném) và `art_in/sect_moc_f.png` (chân dung, để lấy trang
+phục). Bản nữ **không đeo khăn che mặt**, giống chân dung.
+
+```
+Create a 2D game sprite sheet of ONE character. Match the art style, outline,
+chibi proportions, figure size, layout and dart-throwing poses of the
+attached male sprite sheet EXACTLY, but the character is the female version
+from the attached portrait: a young female poison-sect assassin with NO face
+mask, a sly confident smile; long dark brown hair tied up in a high bun with
+a silver hairpin, a purple flower with green leaves and a purple ribbon whose
+tails flutter behind, loose long locks flowing down her back, small silver
+earrings; dark green robe with purple trim, pale purple cloud patterns and
+yellow-green leaf embroidery on the sleeves, wide flowing sleeves, black
+leather bracers with silver bands, purple and dark sash with a silver buckle
+and brown leather straps holding a round green glowing poison flask, two
+small purple vials and a purple pouch; loose black trousers, black boots with
+silver plates and purple wraps. She fights by throwing slim steel darts with
+purple-wrapped handles, holding a fan of 3 darts in her throwing hand.
+
+STYLE: polished painted mobile-RPG chibi, about 3 heads tall (big head, small
+body), same as the attached sheet; thick dark brown outline, glossy rich
+colours, soft shading, lit from the top left.
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no poison smoke, no glow or aura, no
+flying darts, no effects that join two figures.
+- Row 1 – idle: light crouched ready stance, darts held at chest height in
+  the front hand, other hand low; 4 frames of a gentle breathing loop (chest
+  rises, hair, ribbon and sleeves sway).
+- Row 2 – run: a 4-frame light, sneaky running cycle (contact, passing,
+  contact with the other leg, passing), body leaning low and forward, darts
+  held back by the hip, hair, sleeves and ribbon flowing behind.
+- Row 3 – attack: a 4-frame dart throw: wind-up with the throwing arm drawn
+  back past the ear, step forward, arm whipping forward fully extended with
+  the hand open just after release (darts already gone from the hand),
+  recovery with a fresh fan of darts back in the hand.
+
+Transparent background, no text, no letters, no numbers, no frame borders, no
+grid lines.
+```
+
 ## Các phái khác (khi bản Hỏa nam đạt)
 
 Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
@@ -241,7 +287,6 @@ Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm châ
 
 | Lưu thành | Mô tả nhân vật |
 |---|---|
-| `hero_moc_f.png` | young poison-sect girl, dark green short robe with purple trim, long black hair, throws green darts |
 | `hero_thuy_m.png` | young elegant swordsman of a water sect, white robe with sky-blue trim, white trousers, topknot, straight jian sword with an icy-blue glow |
 | `hero_thuy_f.png` | young elegant swordswoman, white robe with sky-blue trim, long black hair, straight jian sword with an icy-blue glow |
 | `hero_tho_m.png` | young Taoist swordsman of an earth sect, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
