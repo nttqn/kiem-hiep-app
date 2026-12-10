@@ -786,6 +786,41 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Kim Cang Tự – nữ – Hoàng Kim cưỡi — lưu thành `hero_kim_f_gold_ride.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_kim_f_gold.png` (bộ giáp) rồi
+`art_in/hero_kim_f_ride.png` (tư thế ngồi).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young warrior nun, same face, soft grey nun's cap with its two long
+ties, prayer beads, golden "Vajra Guardian" kasaya with guardian-face
+shoulder guards, small solid gold halo ring behind her head, all-gold ringed
+khakkhara staff, art style, outline and chibi proportions, same figure
+scale), copying the seated poses and the layout of the SECOND sheet exactly:
+she is RIDING, seated astride an INVISIBLE mount. Do NOT draw any horse,
+animal, saddle or seat — only the rider, posed as if sitting on a horse's
+back: thighs horizontal and apart, the near leg bent down with the foot
+hanging below the hips as if in a stirrup, the far leg mostly hidden, back
+upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure; the staff of one
+figure must never reach the next; nothing touches or overlaps; no shadows,
+no ground, no glow or aura.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  cap ties, sash and robe sway), the staff held low and diagonal, its top NOT
+  higher than her head.
+- Row 2 – riding attack: a 4-frame staff strike swung down from the saddle,
+  upper body only (legs stay seated): wind-up with the staff raised behind
+  her, swinging over, full forward strike with the staff head down in front,
+  recovery.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
