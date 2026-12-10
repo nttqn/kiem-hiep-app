@@ -469,13 +469,9 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
-## Các phái khác (khi bản Hỏa nam đạt)
+## Ghi chú
 
-Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
-`art_in/sect_<phái>_<m|f>.png`):
-
-| Lưu thành | Mô tả nhân vật |
-|---|---|
+Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
 
 Lưu ý (thử nghiệm): bản sprite **chưa hiện trang bị, ngoại trang, mũ giáp**
 trên người như hình vẽ code; lúc cưỡi thú vẫn dùng hình vẽ code (chưa có tư
