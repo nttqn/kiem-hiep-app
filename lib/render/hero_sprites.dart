@@ -67,14 +67,15 @@ class HeroSheet {
   final int cols;
   final List<String> rows;
 
-  /// World units a standing hero is tall (the chibi is about this).
-  static const double height = 66;
+  /// World units a standing hero is tall: a little over the chibi's head
+  /// top, as the painted figure is slimmer and read smaller at 66.
+  static const double height = 76;
 
   /// World units a seated rider is tall, foot to hair.
-  static const double rideHeight = 58;
+  static const double rideHeight = 67;
 
   /// How far a seated rider's lowest foot hangs below the saddle.
-  static const double legDrop = 17;
+  static const double legDrop = 20;
 
   bool get isRide => rows.contains('ride');
 

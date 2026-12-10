@@ -12,6 +12,7 @@ import '../core/world.dart' show World;
 import '../render/art_chibi.dart';
 import '../render/art_figures.dart';
 import '../render/art_fx.dart';
+import '../render/hero_sprites.dart';
 import '../render/quality.dart' show liteGraphics;
 
 /// Ink-wash mountains at dusk (or under the moon after 18:00 Vietnam time),
@@ -314,6 +315,15 @@ class _FigurePreviewState extends State<FigurePreview> with SingleTickerProvider
   void initState() {
     super.initState();
     _ticker = createTicker((d) => _t.value = d.inMicroseconds / 1e6)..start();
+    // The painted sheets; the chibi stands in until they are read (the
+    // ticker repaints every frame, so they show as soon as they are).
+    HeroSprites.load(widget.hanh, widget.female);
+  }
+
+  @override
+  void didUpdateWidget(FigurePreview old) {
+    super.didUpdateWidget(old);
+    if (old.hanh != widget.hanh || old.female != widget.female) HeroSprites.load(widget.hanh, widget.female);
   }
 
   @override
@@ -366,8 +376,13 @@ class _FigurePainter extends CustomPainter {
       drawMount(c, m, t: time);
       c.translate(0, -mountSeatOf(m));
     }
-    drawChibi(c, heroLook(hanh, female: female, gear: gear, costume: costume),
-        attack: attack, cast: hanh == Hanh.moc || hanh == Hanh.thuy || hanh == Hanh.tho, t: time);
+    final look = heroLook(hanh, female: female, gear: gear, costume: costume);
+    final sheet = m == null || m.look == 'sword' ? HeroSprites.of(hanh, female) : HeroSprites.ride(hanh, female);
+    if (sheet != null) {
+      sheet.draw(c, attack: attack, t: time, look: look, recolor: costume != null);
+    } else {
+      drawChibi(c, look, attack: attack, cast: hanh == Hanh.moc || hanh == Hanh.thuy || hanh == Hanh.tho, t: time);
+    }
     c.restore();
   }
 
