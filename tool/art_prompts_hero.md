@@ -280,6 +280,53 @@ Transparent background, no text, no letters, no numbers, no frame borders, no
 grid lines.
 ```
 
+## Bích Thủy Am – nam — lưu thành `hero_thuy_m.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_hoa_m.png` (sheet nam đã đạt, để giữ nét vẽ và
+cỡ) và `art_in/sect_thuy_m.png` (chân dung, để lấy trang phục).
+
+Phái này đánh xa bằng kiếm khí: game tự vẽ luồng kiếm khí bay ra, nên sprite
+**chỉ vẽ động tác đâm kiếm phóng khí**, không vẽ nước, băng hay luồng sáng.
+
+```
+Create a 2D game sprite sheet of ONE character. Match the art style, outline,
+chibi proportions, figure size and layout of the attached sprite sheet
+EXACTLY, but the character is the one from the attached portrait: a young
+elegant male swordsman of a water sect — long black hair in a high topknot
+with a silver crown pin set with a blue gem, a light-blue ribbon fluttering
+behind, long loose locks down his back, calm noble face; flowing white robe
+with wide sleeves and wave-shaped light-blue cloud patterns, a deep blue
+inner robe panel, silver shoulder ornament with a blue gem, navy and silver
+sash with a silver gem buckle, a jade ring pendant with light-blue tassels;
+dark navy trousers, navy boots with silver plates and small blue gems,
+dark bracers with silver bands. He fights with a straight double-edged jian
+sword with a pale icy-blue blade, silver crossguard with a blue gem and a
+light-blue tassel on the pommel.
+
+STYLE: polished painted mobile-RPG chibi, about 3 heads tall (big head, small
+body), same as the attached sheet; thick dark brown outline, glossy rich
+colours, soft shading, lit from the top left.
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure; nothing touches
+or overlaps; no shadows on the ground, no water splashes, no ice crystals, no
+glow or aura, no sword-energy trails, no effects that join two figures.
+- Row 1 – idle: graceful ready stance, sword held low pointing forward and
+  down, the other hand in a two-finger sword mudra at the chest; 4 frames of
+  a gentle breathing loop (chest rises, ribbon, hair and sleeves sway).
+- Row 2 – run: a 4-frame light, graceful running cycle (contact, passing,
+  contact with the other leg, passing), body leaning forward, sword held back
+  low behind him, sleeves and ribbon flowing behind.
+- Row 3 – attack: a 4-frame ranged sword strike: draw the sword back beside
+  the head with the two-finger mudra pointing forward, step in, full straight
+  forward thrust with the arm and sword level and fully extended toward the
+  target, recovery back to stance.
+
+Transparent background, no text, no letters, no numbers, no frame borders, no
+grid lines.
+```
+
 ## Các phái khác (khi bản Hỏa nam đạt)
 
 Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm chân dung tương ứng
@@ -287,7 +334,6 @@ Dùng cùng prompt, chỉ thay đoạn mô tả nhân vật (và gửi kèm châ
 
 | Lưu thành | Mô tả nhân vật |
 |---|---|
-| `hero_thuy_m.png` | young elegant swordsman of a water sect, white robe with sky-blue trim, white trousers, topknot, straight jian sword with an icy-blue glow |
 | `hero_thuy_f.png` | young elegant swordswoman, white robe with sky-blue trim, long black hair, straight jian sword with an icy-blue glow |
 | `hero_tho_m.png` | young Taoist swordsman of an earth sect, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
 | `hero_tho_f.png` | young Taoist swordswoman, sand-gold robe with navy trim, hair in a bun, straight sword with a pale gold blade |
