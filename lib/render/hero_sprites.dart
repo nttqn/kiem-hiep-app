@@ -71,10 +71,10 @@ class HeroSheet {
   static const double height = 66;
 
   /// World units a seated rider is tall, foot to hair.
-  static const double rideHeight = 52;
+  static const double rideHeight = 58;
 
   /// How far a seated rider's lowest foot hangs below the saddle.
-  static const double legDrop = 13;
+  static const double legDrop = 17;
 
   bool get isRide => rows.contains('ride');
 
