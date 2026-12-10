@@ -488,7 +488,13 @@ class WorldRenderer {
     final standing = mount == null || mount.look == 'sword';
     final sheet = standing ? HeroSprites.of(h.hanh, h.female) : HeroSprites.ride(h.hanh, h.female);
     if (sheet != null) {
-      sheet.draw(c, walk: p.walk, moving: p.moving && mount == null, attack: p.attackAnim, t: t);
+      sheet.draw(c,
+          walk: p.walk,
+          moving: p.moving && mount == null,
+          attack: p.attackAnim,
+          t: t,
+          look: lookOfHero(h),
+          recolor: h.costume.isNotEmpty);
     } else {
       drawChibi(c, lookOfHero(h),
           walk: p.walk,

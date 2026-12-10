@@ -57,6 +57,50 @@ function keyBackground(data, w, h) {
   }
 }
 
+/// Which pixels are the sect's robe, by hue (degrees), saturation and value
+/// (0..1): an outfit (ngoại trang) recolours them in the game.
+const ROBE = {
+  hoa: { h: [345, 14], s: [0.55, 1], v: [0.4, 1] },
+  kim: { h: [27, 42], s: [0.6, 1], v: [0.5, 1] },
+  moc: { h: [42, 125], s: [0.12, 0.85], v: [0.1, 0.72] },
+  // White robe; pale skin is a warm near-white, kept out by [not].
+  thuy: { h: [0, 360], s: [0, 0.14], v: [0.72, 1], not: { h: [0, 70], s: [0.04, 1], v: [0, 1] } },
+  tho: { h: [36, 62], s: [0.35, 1], v: [0.45, 1] },
+};
+
+function hsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx];
+}
+
+const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
+
+/// The robe mask of a finished sheet: grey = the pixel's luminance, alpha =
+/// robe or not; and the median robe luminance, which the game maps to the
+/// outfit's colour.
+async function robeMask(png, hanh) {
+  const rule = ROBE[hanh];
+  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  const out = Buffer.alloc(data.length);
+  const lums = [];
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 128) continue;
+    const [h, sat, v] = hsv(data[i], data[i + 1], data[i + 2]);
+    if (!inRange(h, rule.h) || !inRange(sat, rule.s) || !inRange(v, rule.v)) continue;
+    const n = rule.not;
+    if (n && inRange(h, n.h) && inRange(sat, n.s) && inRange(v, n.v)) continue;
+    const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+    out[i] = out[i + 1] = out[i + 2] = l;
+    out[i + 3] = data[i + 3];
+    lums.push(l);
+  }
+  lums.sort((a, b) => a - b);
+  return { mask: await sharp(out, { raw: info }).png().toBuffer(), robeL: lums.length ? lums[lums.length >> 1] : 128, share: lums.length };
+}
+
 /// Runs of indices whose count is above 0, merged across gaps < [gap],
 /// then joined smallest-first until at most [want] are left.
 function bands(counts, gap, want) {
@@ -160,7 +204,9 @@ async function cut(name) {
     .composite(layers);
   const png = await sheet.png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
-  const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS };
+  const { mask, robeL, share } = await robeMask(png, name.split('_')[1]);
+  await sharp(mask).webp({ quality: 80, alphaQuality: 80 }).toFile(path.join(outDir, name + '_robe.webp'));
+  const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS, robeL };
   fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));
   if (preview) {
     // Cell borders and baseline/anchor guides on a dark ground.
@@ -175,7 +221,8 @@ async function cut(name) {
     await sharp({ create: { width: W, height: H, channels: 4, background: '#2a2622' } })
       .composite([{ input: guide }, { input: png }]).png().toFile(path.join(preview, 'pv_' + name + '.png'));
   }
-  console.log(name, `${cellW}x${cellH} cells, scale ${scale.toFixed(3)}`);
+  console.log(name, `${cellW}x${cellH} cells, scale ${scale.toFixed(3)}, robe ${share} px L${robeL}`);
+  if (preview) await sharp(mask).png().toFile(path.join(preview, 'robe_' + name + '.png'));
 }
 
 (async () => {

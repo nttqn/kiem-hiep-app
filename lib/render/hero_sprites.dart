@@ -6,7 +6,8 @@ import 'dart:ui';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/hanh.dart';
-import 'art_figures.dart' show tintAlpha, tintFlash;
+import 'art_figures.dart' show HumanLook, col, tintAlpha, tintFlash;
+import 'quality.dart' show softBlur;
 
 /// Trial (branch sprite-hero): the hero drawn from a painted sprite sheet
 /// (`assets/art/hero/hero_<hanh>_<m|f>.webp` + `.json`, made by
@@ -35,14 +36,20 @@ class HeroSprites {
       final data = await rootBundle.load('assets/art/hero/$k.webp');
       final codec = await instantiateImageCodec(Uint8List.sublistView(data));
       final img = (await codec.getNextFrame()).image;
-      _cache[k] = HeroSheet(img, meta);
+      Image? robe;
+      try {
+        final rd = await rootBundle.load('assets/art/hero/${k}_robe.webp');
+        robe = (await (await instantiateImageCodec(Uint8List.sublistView(rd))).getNextFrame()).image;
+      } catch (_) {}
+      _cache[k] = HeroSheet(img, meta, robe: robe);
     } catch (_) {}
   }
 }
 
 class HeroSheet {
-  HeroSheet(this.image, Map<String, dynamic> m)
-      : cellW = (m['cellW'] as num).toDouble(),
+  HeroSheet(this.image, Map<String, dynamic> m, {this.robe})
+      : robeL = (m['robeL'] as num?)?.toDouble() ?? 128,
+        cellW = (m['cellW'] as num).toDouble(),
         cellH = (m['cellH'] as num).toDouble(),
         anchorX = (m['anchorX'] as num).toDouble(),
         baseY = (m['baseY'] as num).toDouble(),
@@ -51,6 +58,11 @@ class HeroSheet {
         rows = [for (final r in m['rows'] as List) r as String];
 
   final Image image;
+
+  /// The robe pixels (grey = luminance), recoloured for an outfit; and
+  /// their median luminance, which maps to the outfit's robe colour.
+  final Image? robe;
+  final double robeL;
   final double cellW, cellH, anchorX, baseY, bodyH;
   final int cols;
   final List<String> rows;
@@ -67,11 +79,16 @@ class HeroSheet {
   bool get isRide => rows.contains('ride');
 
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
+  final Paint _robePaint = Paint()..filterQuality = FilterQuality.medium;
+  final Paint _fx = Paint()..isAntiAlias = true;
 
   /// Draws the frame for this moment with the feet at the origin, facing
   /// right (the caller mirrors for left), honouring the hit flash and
-  /// fade set by setTint.
-  void draw(Canvas c, {double walk = 0, bool moving = false, double attack = 0, double t = 0}) {
+  /// fade set by setTint. With [look], what the code-drawn hero would wear
+  /// on top: an outfit's robe colour ([recolor]), weapon glow, drifting
+  /// motes and the ★10 embers.
+  void draw(Canvas c,
+      {double walk = 0, bool moving = false, double attack = 0, double t = 0, HumanLook? look, bool recolor = false}) {
     final String row;
     final int frame;
     if (isRide) {
@@ -100,6 +117,63 @@ class HeroSheet {
       ..colorFilter = flash > 0
           ? ColorFilter.mode(Color.fromRGBO(255, 255, 255, flash), BlendMode.srcATop)
           : null;
+    final k = look;
+    final mid = -height * (isRide ? 0.42 : 0.5) + dy;
+    if (k != null) _back(c, k, t, mid);
     c.drawImageRect(image, src, dst, _paint);
+    final rb = robe;
+    if (k != null && recolor && rb != null && flash == 0) {
+      final o = col(k.robe);
+      final kr = o.r * 255 / robeL, kg = o.g * 255 / robeL, kb = o.b * 255 / robeL;
+      _robePaint
+        ..color = Color.fromRGBO(255, 255, 255, alpha)
+        ..colorFilter = ColorFilter.matrix(<double>[
+          kr, 0, 0, 0, 0, //
+          0, kg, 0, 0, 0,
+          0, 0, kb, 0, 0,
+          0, 0, 0, 1, 0,
+        ]);
+      c.drawImageRect(rb, src, dst, _robePaint);
+    }
+    if (k != null) _front(c, k, t, mid);
+  }
+
+  /// A soft glow behind the body in the weapon's glow colour.
+  void _back(Canvas c, HumanLook k, double t, double mid) {
+    if (k.glow != 0) {
+      final pulse = 0.8 + 0.2 * math.sin(t * 3);
+      _fx
+        ..maskFilter = softBlur(10)
+        ..color = col(k.glow).withValues(alpha: (k.brightGlow ? 0.45 : 0.28) * pulse * tintAlpha);
+      c.drawOval(Rect.fromCenter(center: Offset(4, mid), width: 46, height: height * 0.9), _fx);
+      _fx.maskFilter = null;
+    }
+    if (k.aura != 0) _motes(c, k.aura, t, mid, behind: true);
+  }
+
+  void _front(Canvas c, HumanLook k, double t, double mid) {
+    if (k.aura != 0) _motes(c, k.aura, t, mid, behind: false);
+    if (k.starBlade) {
+      // ★10 weapon: red embers rising from the hands' height.
+      _fx.maskFilter = softBlur(1);
+      for (var i = 0; i < 5; i++) {
+        final ph = (t * 0.8 + i / 5) % 1;
+        _fx.color = const Color(0xFFFF3A2A).withValues(alpha: math.sin(ph * math.pi) * 0.9 * tintAlpha);
+        c.drawCircle(Offset(14 + math.sin(i * 1.9 + t * 2) * 8, mid + 10 - ph * 30), 1.3 + (i % 2) * 0.6, _fx);
+      }
+      _fx.maskFilter = null;
+    }
+  }
+
+  void _motes(Canvas c, int argb, double t, double mid, {required bool behind}) {
+    _fx.maskFilter = softBlur(1.2);
+    for (var i = behind ? 0 : 1; i < 8; i += 2) {
+      final ph = (t * 0.45 + i / 8) % 1;
+      final x = math.sin(i * 2.3 + t * 1.3) * (10 + i);
+      final y = mid + height * 0.45 - ph * height * 0.95;
+      _fx.color = col(argb).withValues(alpha: math.sin(ph * math.pi) * 0.9 * col(argb).a);
+      c.drawCircle(Offset(x, y), 1.4 + (i % 3) * 0.4, _fx);
+    }
+    _fx.maskFilter = null;
   }
 }
