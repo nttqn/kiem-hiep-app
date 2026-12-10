@@ -57,6 +57,15 @@ function keyBackground(data, w, h) {
 /// Runs of indices whose count is above 0, merged across gaps < [gap],
 /// then joined smallest-first until at most [want] are left.
 function bands(counts, gap, want) {
+  // Figures packed tight leave gaps of a pixel or two: when merging across
+  // [gap] leaves too few bands, try again with narrower gaps.
+  for (let g = gap; ; g = Math.floor(g / 2)) {
+    const out = bandsAt(counts, g, want);
+    if (out.length >= want || g <= 1) return out;
+  }
+}
+
+function bandsAt(counts, gap, want) {
   const runs = [];
   let s = -1;
   for (let i = 0; i <= counts.length; i++) {
@@ -87,11 +96,18 @@ async function cut(name) {
   const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
   keyBackground(data, w, h);
-  // Hard-ish alpha edge, as tool/art.js does for portraits.
+  // Hard-ish alpha edge, as tool/art.js does for portraits. Some sheets
+  // come with a half-transparent white haze around the figures (a quarter
+  // of the pixels or so in between): cut those much harder.
+  let mid = 0;
+  for (let i = 3; i < data.length; i += 4) if (data[i] > 50 && data[i] < 200) mid++;
+  const haze = mid / (w * h) > 0.1;
+  const lo = haze ? 170 : 60, hi = haze ? 240 : 220;
   for (let i = 3; i < data.length; i += 4) {
     const a = data[i];
-    data[i] = a <= 60 ? 0 : a >= 220 ? 255 : Math.round((a - 60) * 255 / 160);
+    data[i] = a <= lo ? 0 : a >= hi ? 255 : Math.round((a - lo) * 255 / (hi - lo));
   }
+  if (haze) console.log(name, 'haze background: hard alpha cut');
   const ink = (x, y) => data[(y * w + x) * 4 + 3] > 0;
 
   const rowCount = new Array(h).fill(0);
