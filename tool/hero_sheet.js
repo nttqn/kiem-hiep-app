@@ -27,6 +27,9 @@ const rowsFor = (name) => name.endsWith('_ride') ? ['ride', 'rideAttack'] : ['id
 const COLS = 4;
 /// Height of a standing (idle) body in the output, pixels.
 const BODY_H = 180;
+// Sheets whose idle height counts something above the head (Kim's gold
+// halo): the body is this much smaller than the height says, so scale up.
+const TALL_EXTRA = { hero_kim_m_gold: 1.1, hero_kim_m_gold_ride: 1.1, hero_kim_f_gold: 1.1, hero_kim_f_gold_ride: 1.1 };
 
 /// Makes the background transparent when ChatGPT painted one in: pixels
 /// joined to the border that look like the border colour or a light
@@ -180,7 +183,7 @@ async function cut(name) {
   });
 
   const idle = frames.filter((f) => f.row === 0).map((f) => f.y1 - f.y0).sort((a, b) => a - b);
-  const scale = BODY_H / idle[idle.length >> 1];
+  const scale = (BODY_H * (TALL_EXTRA[name] || 1)) / idle[idle.length >> 1];
   // Cell size from the widest reach either side of the anchor and the tallest frame.
   let left = 0, right = 0, up = 0;
   for (const f of frames) {
