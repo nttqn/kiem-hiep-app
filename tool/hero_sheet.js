@@ -130,8 +130,24 @@ function bands(counts, gap, want) {
   // [gap] leaves too few bands, try again with narrower gaps.
   for (let g = gap; ; g = Math.floor(g / 2)) {
     const out = bandsAt(counts, g, want);
-    if (out.length >= want || g <= 1) return out;
+    if (out.length >= want) return out;
+    if (g <= 1) return splitWidest(counts, out, want);
   }
+}
+
+/// Two figures that touch (a sword tip on the next one's hair): split the
+/// widest band at its thinnest column in the middle half, until [want].
+function splitWidest(counts, out, want) {
+  out = out.map((r) => [...r]);
+  while (out.length < want && out.length) {
+    let k = 0;
+    for (let i = 1; i < out.length; i++) if (out[i][1] - out[i][0] > out[k][1] - out[k][0]) k = i;
+    const [a, b] = out[k];
+    let cut = -1;
+    for (let i = a + Math.round((b - a) * 0.25); i < a + Math.round((b - a) * 0.75); i++) if (cut < 0 || counts[i] < counts[cut]) cut = i;
+    out.splice(k, 1, [a, cut], [cut + 1, b]);
+  }
+  return out;
 }
 
 function bandsAt(counts, gap, want) {
