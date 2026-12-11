@@ -27,10 +27,13 @@ const ROWS = ['idle', 'run'];
 const COLS = 4;
 /// Saddle height above the hooves of a standing mount in the output, pixels.
 const SEAT_PX = 120;
+/// Share of a run frame's rise kept (see cut).
+const BOB = 0.35;
 
-/// Per sheet: where the saddle is when the legs' centre misses it, as a
-/// shift of the seat column in fractions of the figure's width (+ = toward
-/// the head), and of the seat height in output pixels (+ = higher).
+/// Per sheet, when the saddle is found wrong: where along the back to look
+/// ([from]..[to], fractions of the figure's width from the tail end), a
+/// shift of the seat column ([dx], fraction, + = toward the head) and of
+/// the seat height ([dy], output pixels, + = higher).
 const SEAT_FIX = {};
 
 async function cut(name) {
@@ -63,34 +66,90 @@ async function cut(name) {
     for (const [x0, x1] of cols) {
       let y0 = ry1, y1 = ry0;
       for (let y = ry0; y < ry1; y++) for (let x = x0; x < x1; x++) if (ink(x, y)) { y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
-      // Saddle column = centre of the legs (ink in the bottom 30 %), between
-      // the front and the hind legs.
-      let sx = 0, n = 0;
-      for (let y = Math.round(y1 - (y1 - y0) * 0.3); y < y1; y++) for (let x = x0; x < x1; x++) if (ink(x, y)) { sx += x; n++; }
-      const ax = (n ? sx / n : (x0 + x1) / 2) + (fix.dx || 0) * (x1 - x0);
-      // Saddle top = the median top of the ink round that column.
-      const tops = [];
-      const half = Math.max(2, Math.round((x1 - x0) * 0.04));
-      for (let x = Math.round(ax) - half; x <= Math.round(ax) + half; x++) {
-        if (x < x0 || x >= x1) continue;
-        for (let y = y0; y < y1; y++) if (ink(x, y)) { tops.push(y); break; }
+      // Saddle = the dip in the top outline along the back, between a
+      // bedroll or cantle behind and the neck and mane in front.
+      const fw = x1 - x0;
+      const topAt = (x) => { for (let y = y0; y < y1; y++) if (ink(x, y)) return y; return y1; };
+      const raw = [];
+      for (let x = x0; x < x1; x++) raw.push(topAt(x));
+      const prof = raw.map((_, i) => { const win = raw.slice(Math.max(0, i - 2), i + 3).sort((p, q) => p - q); return win[win.length >> 1]; });
+      // Looked for in [from]..[to] of the figure's width (a tail hanging low
+      // pulls the legs' centre back, so not from there).
+      const lo = Math.round(fw * (fix.from ?? 0.25)), hi = Math.round(fw * (fix.to ?? 0.65));
+      // The deepest valley: both sides within an eighth of the width rise
+      // above it (a rump has only the tail, falling, behind it).
+      const span = Math.round(fw * 0.13);
+      let best = -1, bestDepth = -Infinity;
+      for (let i = lo; i < hi; i++) {
+        let l = Infinity, r = Infinity;
+        for (let j = Math.max(0, i - span); j < i; j++) l = Math.min(l, prof[j]);
+        for (let j = i + 1; j <= Math.min(fw - 1, i + span); j++) r = Math.min(r, prof[j]);
+        const depth = prof[i] - Math.max(l, r);
+        if (depth > bestDepth + 1) { bestDepth = depth; best = i; }
       }
-      tops.sort((a, b) => a - b);
-      frames.push({ row: ri, x0, x1, y0, y1, ax, top: tops.length ? tops[tops.length >> 1] : y0 });
+      let a0 = best, a1 = best;
+      while (a0 > lo && prof[a0 - 1] >= prof[best] - 3) a0--;
+      while (a1 < hi - 1 && prof[a1 + 1] >= prof[best] - 3) a1++;
+      const ax = x0 + (a0 + a1) / 2 + (fix.dx || 0) * fw;
+      const top = prof[best];
+      frames.push({ row: ri, x0, x1, y0, y1, ax, top });
     }
   });
 
+  // In a run frame a flying mane or bedroll can hide the dip: find the
+  // saddle there by matching the saddle and blanket of the first standing
+  // frame (a patch round its seat) instead.
+  const ref = frames[0];
+  const rw = ref.x1 - ref.x0, rh = ref.y1 - ref.y0;
+  const px0 = Math.round(ref.ax - rw * 0.12), px1 = Math.round(ref.ax + rw * 0.12);
+  const py0 = Math.round(ref.top - rh * 0.03), py1 = Math.round(ref.top + rh * 0.22);
+  const patch = [];
+  for (let y = py0; y < py1; y += 2) for (let x = px0; x < px1; x += 2) {
+    const i = (y * w + x) * 4;
+    if (data[i + 3] > 200) patch.push([x - px0, y - py0, data[i], data[i + 1], data[i + 2]]);
+  }
+  const score = (ox, oy, cap) => {
+    let sum = 0;
+    for (const [dx, dy, r, g, b] of patch) {
+      const x = ox + dx, y = oy + dy;
+      const i = (y * w + x) * 4;
+      sum += x < 0 || y < 0 || x >= w || y >= h || data[i + 3] < 128 ? 400 : Math.abs(data[i] - r) + Math.abs(data[i + 1] - g) + Math.abs(data[i + 2] - b);
+      if (sum > cap) return sum;
+    }
+    return sum;
+  };
+  for (const f of frames) {
+    if (f.row === 0) continue;
+    let best = Infinity, bx = 0, by = 0;
+    const search = (xa, xb, ya, yb, step) => {
+      for (let oy = ya; oy <= yb; oy += step) for (let ox = xa; ox <= xb; ox += step) {
+        const sc = score(ox, oy, best);
+        if (sc < best) { best = sc; bx = ox; by = oy; }
+      }
+    };
+    search(f.x0, f.x1 - (px1 - px0), f.y0, Math.round(f.y0 + (f.y1 - f.y0) * 0.6), 4);
+    search(bx - 4, bx + 4, by - 4, by + 4, 1);
+    f.ax = bx + (ref.ax - px0) + (fix.dx || 0) * (f.x1 - f.x0);
+    f.top = by + (ref.top - py0);
+  }
+
   // Scale from the standing frames' median saddle height.
   const idleSeat = frames.filter((f) => f.row === 0).map((f) => f.y1 - f.top).sort((a, b) => a - b);
-  const scale = SEAT_PX / idleSeat[idleSeat.length >> 1];
-  let left = 0, right = 0, up = 0;
+  const seat0 = idleSeat[idleSeat.length >> 1];
+  const scale = SEAT_PX / seat0;
+  // A gallop frame with every hoof off the ground would throw the whole
+  // body (and the rider) up by a fifth of its height: keep [BOB] of that,
+  // the frame drawn lower, its hooves under the baseline.
+  for (const f of frames) f.sink = f.row === 1 ? Math.max(0, (f.y1 - f.top) - seat0) * (1 - BOB) : 0;
+  let left = 0, right = 0, up = 0, down = 0;
   for (const f of frames) {
     left = Math.max(left, (f.ax - f.x0) * scale);
     right = Math.max(right, (f.x1 - f.ax) * scale);
-    up = Math.max(up, (f.y1 - f.y0) * scale);
+    up = Math.max(up, (f.y1 - f.y0 - f.sink) * scale);
+    down = Math.max(down, f.sink * scale);
   }
   const anchorX = Math.ceil(left) + 4;
-  const cellW = anchorX + Math.ceil(right) + 4, cellH = Math.ceil(up) + 8, baseY = cellH - 4;
+  const cellW = anchorX + Math.ceil(right) + 4, cellH = Math.ceil(up + down) + 8, baseY = cellH - 4 - Math.ceil(down);
 
   const src = sharp(data, { raw: info });
   const layers = [];
@@ -100,8 +159,8 @@ async function cut(name) {
     const buf = await src.clone().extract({ left: f.x0, top: f.y0, width: f.x1 - f.x0, height: f.y1 - f.y0 })
       .resize(fw, fh).png().toBuffer();
     const col = i % COLS;
-    layers.push({ input: buf, left: col * cellW + Math.round(anchorX - (f.ax - f.x0) * scale), top: f.row * cellH + baseY - fh });
-    seat.push(Math.round((f.y1 - f.top) * scale + (fix.dy || 0)));
+    layers.push({ input: buf, left: col * cellW + Math.round(anchorX - (f.ax - f.x0) * scale), top: f.row * cellH + baseY - fh + Math.round(f.sink * scale) });
+    seat.push(Math.round((f.y1 - f.top - f.sink) * scale + (fix.dy || 0)));
   }
   const sheet = sharp({ create: { width: cellW * COLS, height: cellH * ROWS.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(layers);
