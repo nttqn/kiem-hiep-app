@@ -34,7 +34,9 @@ const BOB = 0.35;
 /// ([from]..[to], fractions of the figure's width from the tail end), a
 /// shift of the seat column ([dx], fraction, + = toward the head) and of
 /// the seat height ([dy], output pixels, + = higher).
-const SEAT_FIX = {};
+const SEAT_FIX = {
+  ride_bachma: { from: 0.4 }, // a long tail, then the cantle: the dip behind it is no seat
+};
 
 async function cut(name) {
   const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -96,10 +98,12 @@ async function cut(name) {
     }
   });
 
-  // In a run frame a flying mane or bedroll can hide the dip: find the
-  // saddle there by matching the saddle and blanket of the first standing
-  // frame (a patch round its seat) instead.
-  const ref = frames[0];
+  // A mane flowing back or a flying bedroll can hide the dip: the
+  // standing frame whose dip is lowest (for its height) shows the saddle
+  // best; every other frame finds its saddle by matching that frame's
+  // saddle and blanket (a patch round its seat).
+  const ref = frames.filter((f) => f.row === 0)
+    .reduce((a, b) => ((b.y1 - b.top) / (b.y1 - b.y0) < (a.y1 - a.top) / (a.y1 - a.y0) ? b : a));
   const rw = ref.x1 - ref.x0, rh = ref.y1 - ref.y0;
   const px0 = Math.round(ref.ax - rw * 0.12), px1 = Math.round(ref.ax + rw * 0.12);
   const py0 = Math.round(ref.top - rh * 0.03), py1 = Math.round(ref.top + rh * 0.22);
@@ -119,7 +123,7 @@ async function cut(name) {
     return sum;
   };
   for (const f of frames) {
-    if (f.row === 0) continue;
+    if (f === ref) continue;
     let best = Infinity, bx = 0, by = 0;
     const search = (xa, xb, ya, yb, step) => {
       for (let oy = ya; oy <= yb; oy += step) for (let ox = xa; ox <= xb; ox += step) {
