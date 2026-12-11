@@ -41,6 +41,8 @@ const SEAT_FIX = {
   // seat high for the body, so the camel is drawn a size up.
   ride_bachda: { from: 0.25, to: 0.5, size: 1.4 },
   ride_bachma: { from: 0.4 }, // a long tail, then the cantle: the dip behind it is no seat
+  ride_nau_o: { from: 0.4 },
+  ride_thanloc_tuyet: { at: [0.5, 0.41] },
   // Mane, flames or antlers over the saddle: marked by hand.
   ride_cuusac: { at: [0.52, 0.45] },
   ride_longma: { at: [0.52, 0.47] },
@@ -68,7 +70,8 @@ async function cut(name) {
   const rows = bands(rowCount, h * 0.02, ROWS.length);
   if (rows.length !== ROWS.length) throw new Error(`${name}: found ${rows.length} rows, need ${ROWS.length}`);
 
-  const fix = SEAT_FIX[name] || {};
+  // A ngoại hình (ride_<mount>_<skin>) is its mount redrawn: the same fix.
+  const fix = SEAT_FIX[name] || SEAT_FIX[name.replace(/_[a-z]+$/, '')] || {};
   const frames = []; // {row, x0, x1, y0, y1, ax, top}
   rows.forEach(([ry0, ry1], ri) => {
     const colCount = new Array(w).fill(0);
