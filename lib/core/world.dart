@@ -349,7 +349,7 @@ class Fx {
 
 class FloatText {
   FloatText(this.x, this.y, this.text, this.color,
-      {this.big = false, this.small = false});
+      {this.big = false, this.small = false, this.dot = false});
   final double x, y;
   final String text;
   final int color;
@@ -357,6 +357,11 @@ class FloatText {
 
   /// Damage-over-time ticks and EXP: printed small to cut clutter.
   final bool small;
+
+  /// A poison or burn tick (1.32.2: players could not see them among the
+  /// hits, crit ticks were yellow like any crit): printed a bit larger
+  /// than EXP, always in the poison or fire colour.
+  final bool dot;
   double t = 0;
 }
 
@@ -3416,7 +3421,7 @@ class World {
   }
 
   void _damageMob(Mob m, double dmg, int color,
-      {bool big = false, bool small = false}) {
+      {bool big = false, bool small = false, bool dot = false, bool dotCrit = false}) {
     if (time < m.guardUntil) dmg *= 1 - m.guardPct;
     if (time < m.tranUntil) dmg *= 1 + tranDiaAmp;
     if (m.rival != null && _tm(TmAffix.iron)) dmg *= 0.75;
@@ -3447,7 +3452,7 @@ class World {
     m.hurt = 0.15;
     _text(m.x + (rng.nextDouble() - 0.5) * 20, m.y - 40 * m.def.size - 10,
         dmg.round().toString(), color,
-        big: big, small: small);
+        big: big || dotCrit, small: small, dot: dot);
     if (m.hp <= 0) _kill(m);
   }
 
@@ -3788,8 +3793,10 @@ class World {
           final before = dmgDealt;
           _hitKind = 2;
           _damageMob(m, d.perTick * mul * (1 - mitigation(m.defense, hero.level)),
-              crit ? 0xFFFFE08A : (d.kind == Status.poison ? 0xFF9CF06A : 0xFFFF9A4A),
-              small: true);
+              d.kind == Status.poison
+                  ? (crit ? 0xFFD4FF5A : 0xFF8CF05A)
+                  : (crit ? 0xFFFFC85A : 0xFFFF8A3A),
+              small: true, dot: true, dotCrit: crit);
           dotDealt += dmgDealt - before;
         }
       }
@@ -4268,12 +4275,12 @@ class World {
   void _shake(double v) => events.add(GameEvent(EvKind.shake, value: v));
 
   void _text(double x, double y, String s, int color,
-      {bool big = false, bool small = false}) {
+      {bool big = false, bool small = false, bool dot = false}) {
     if (texts.length > 60) texts.removeAt(0);
     // Stagger so bursts of numbers do not print on top of each other.
     texts.add(FloatText(x + (rng.nextDouble() - 0.5) * 30,
         y - rng.nextDouble() * 18, s, color,
-        big: big, small: small));
+        big: big, small: small, dot: dot));
   }
 
   int get aliveMobs => mobs.where((m) => m.alive).length + _pending;

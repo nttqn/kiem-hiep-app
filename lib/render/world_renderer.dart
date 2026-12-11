@@ -285,7 +285,7 @@ class WorldRenderer {
       final pop = ft.big ? 1 + math.max(0.0, 0.3 - ft.t) * 2 : 1.0;
       // Fade in four steps so the text cache stays small.
       final q = ((a.clamp(0.0, 1.0) * 4).ceil() * 63).clamp(0, 255);
-      final tp = _label(ft.text, q << 24 | (ft.color & 0xFFFFFF), ft.big ? 19 : (ft.small ? 10.5 : 14));
+      final tp = _label(ft.text, q << 24 | (ft.color & 0xFFFFFF), ft.dot ? (ft.big ? 15 : 13) : ft.big ? 19 : (ft.small ? 10.5 : 14));
       c.save();
       c.translate(ft.x, ft.y - rise);
       c.scale(pop);
