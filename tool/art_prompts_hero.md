@@ -1650,6 +1650,52 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Huyền Thổ Quán – nam — lưu thành `hero_tho_m_act.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_tho_m.png` (sheet đứng của chính nhân vật
+này) và `art_in/hero_hoa_m_act.png` (sheet tư thế đã đạt, để giữ bố cục và
+hàng 2). Không vẽ kiếm bay, bùa, vòng sáng: game tự vẽ.
+
+```
+The first attached image is the sprite sheet of a character; the second is an
+approved sheet of extra poses for another character. Draw the SAME character
+as the first sheet (same Taoist swordsman, face, bun with the gold yin-yang
+crown and golden-yellow ribbon, long hair, golden-yellow robe with navy
+borders, sash, gourd and medallion, the straight jian sword, art style,
+outline, chibi proportions and figure scale) in a new 2D sprite sheet with
+the SAME layout as the second sheet: 2 rows of 4 poses, the second row the
+same hit-and-fall sequence. Keep every colour of his outfit EXACTLY as in the
+first sheet.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no flying swords, no talismans,
+no golden rings, no glow, haze or aura, no magic effects.
+- Row 1 – casting an earth skill:
+  1) standing upright in his idle stance, exactly as tall as his idle pose,
+     sword held low pointing down and forward, the other hand in a
+     two-finger sword mudra in front of the chest;
+  2) feet set wide, the two-finger mudra raised up beside the forehead, the
+     sword hand pulled back to the hip, eyes closed in focus;
+  3) sinking into a deep horse stance: both palms (sword still in one hand)
+     pushed firmly down toward the ground in front of him, sleeves and robe
+     flaring out, ribbon and hair whipping;
+  4) holding the low stance, palms still pressing down, robe settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted, sword held low;
+  2) staggering one step back, leaning back, sword arm flung out;
+  3) knees buckling, falling backward (toward the left), the sword slipping
+     from his hand;
+  4) lying flat on his back on the ground (head on the left, feet on the
+     right), eyes closed, hair spread on the ground, the sword lying on the
+     ground a little apart from his body.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
