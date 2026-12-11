@@ -1788,6 +1788,304 @@ Fully transparent background with NO white haze, mist or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+#### Liệt Hỏa Bang – nữ – Hoàng Kim — lưu thành `hero_hoa_f_gold_act.png`
+
+Gửi kèm `art_in/hero_hoa_f_gold.png` và `art_in/hero_hoa_f_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in her golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in her plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the female "Blazing Heaven" gold lamellar armour with red flame engravings, small phoenix-head shoulder guards, gold bracers and greaves with ruby studs, red and gold sash, short crimson cape and the golden flame-edged dao; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a martial skill, as in the second sheet: 1) standing
+  upright, exactly as tall as her idle pose, saber held low, free hand drawn
+  back to the hip; 2) knees bent, saber swept back, palm pulled to the
+  chest; 3) a powerful lunge, free palm thrust straight ahead; 4) holding the
+  lunge, cape, hair and headband settling.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the saber slipping from her hand; 4) lying flat on her back (head on
+  the left), eyes closed, the saber on the ground a little apart from her body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Kim Cang Tự – nam – Hoàng Kim — lưu thành `hero_kim_m_gold_act.png`
+
+Gửi kèm `art_in/hero_kim_m_gold.png` và `art_in/hero_kim_m_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in his golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in his plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the "Vajra Guardian" gold and saffron kasaya with gold lotus patterns over a red under-robe, arhat-face gold shoulder guards, gold chest plate, gold bracers and shin guards, the small solid gold halo ring behind the head and the all-gold ringed khakkhara staff; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a martial skill, as in the second sheet: 1) standing
+  upright in his idle stance, exactly as tall as his idle pose, staff held
+  low and diagonal (its top NOT higher than his head), free hand in a
+  one-hand prayer gesture; 2) knees bent, the staff swept back low, eyes
+  closed; 3) the staff swung round and slammed down in front, its gold head
+  striking the ground, rings flying; 4) holding the strike, both hands on
+  the planted staff.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the staff slipping from his hand; 4) lying flat on his back (head on
+  the left), eyes closed, the staff on the ground a little apart from his body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Kim Cang Tự – nữ – Hoàng Kim — lưu thành `hero_kim_f_gold_act.png`
+
+Gửi kèm `art_in/hero_kim_f_gold.png` và `art_in/hero_kim_f_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in her golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in her plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the female "Vajra Guardian" gold and saffron kasaya with gold lotus patterns over a red under-robe, the grey nun's cap, small guardian-face gold shoulder guards, gold chest plate, gold bracers and shin guards, the small solid gold halo ring behind the head and the all-gold ringed khakkhara staff; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a martial skill, as in the second sheet: 1) standing
+  upright in her idle stance, exactly as tall as her idle pose, staff held
+  low and diagonal (its top NOT higher than her head), free hand in a
+  one-hand prayer gesture; 2) knees bent, the staff swept back low, eyes
+  closed; 3) the staff swung round and slammed down in front, its gold head
+  striking the ground, rings flying; 4) holding the strike, both hands on
+  the planted staff.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the staff slipping from her hand; 4) lying flat on her back (head on
+  the left), eyes closed, the staff on the ground a little apart from her body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Bách Độc Môn – nam – Hoàng Kim — lưu thành `hero_moc_m_gold_act.png`
+
+Gửi kèm `art_in/hero_moc_m_gold.png` và `art_in/hero_moc_m_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in his golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in his plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the "Myriad Venom Spider" gold mesh-and-plate armour over the dark green robe with purple trim, spider-shaped gold shoulder guards, the gold half-mask, gold bracers and greaves with emerald studs, the purple and gold sash with the poison flask, and the gold darts with emerald tips; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a poison skill, as in the second sheet: 1) standing
+  upright in his idle stance, exactly as tall as his idle pose, darts at
+  chest height, the other hand on the poison flask; 2) knees bent, hands
+  crossed at the chest, darts in one hand, the open flask in the other;
+  3) a sharp step forward, both arms flung wide open as if scattering
+  poison; 4) holding the wide open pose. No poison smoke, no flying darts.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the darts slipping from his hand; 4) lying flat on his back (head on
+  the left), eyes closed, the darts on the ground a little apart from his body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Bách Độc Môn – nữ – Hoàng Kim — lưu thành `hero_moc_f_gold_act.png`
+
+Gửi kèm `art_in/hero_moc_f_gold.png` và `art_in/hero_moc_f_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in her golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in her plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the female "Myriad Venom Spider" gold mesh-and-plate armour over the mauve robe, small spider-shaped gold shoulder guards, the gold spider hairpin (no face mask), gold bracers and greaves with emerald studs, the purple and gold sash with the poison flask, and the gold darts with emerald tips; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a poison skill, as in the second sheet: 1) standing
+  upright in her idle stance, exactly as tall as her idle pose, darts at
+  chest height, the other hand on the poison flask; 2) knees bent, hands
+  crossed at the chest, darts in one hand, the open flask in the other;
+  3) a sharp step forward, both arms flung wide open as if scattering
+  poison; 4) holding the wide open pose. No poison smoke, no flying darts.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the darts slipping from her hand; 4) lying flat on her back (head on
+  the left), eyes closed, the darts on the ground a little apart from her body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Bích Thủy Am – nam – Hoàng Kim — lưu thành `hero_thuy_m_gold_act.png`
+
+Gửi kèm `art_in/hero_thuy_m_gold.png` và `art_in/hero_thuy_m_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in his golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in his plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the "Azure Tide" gold fish-scale armour trimmed with turquoise jade over the WHITE robe (the robe stays white), wave-shaped gold shoulder guards, the gold crown pin, gold bracers and greaves, the navy and gold sash with the jade pendant, and the gold-bladed jian; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a sword skill, as in the second sheet: 1) standing
+  upright in his idle stance, exactly as tall as his idle pose, sword held
+  low, free hand in a two-finger sword mudra; 2) the sword raised vertical
+  before the face (tip no higher than the top of the hair), the mudra on the
+  blade, eyes closed; 3) a long lunge, the sword thrust straight ahead at
+  chest height; 4) holding the thrust. No water, ice or sword-light.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the sword slipping from his hand; 4) lying flat on his back (head on
+  the left), eyes closed, the sword on the ground a little apart from his body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Bích Thủy Am – nữ – Hoàng Kim — lưu thành `hero_thuy_f_gold_act.png`
+
+Gửi kèm `art_in/hero_thuy_f_gold.png` và `art_in/hero_thuy_f_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in her golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in her plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the female "Azure Tide" gold fish-scale armour trimmed with turquoise jade over the WHITE robe (the robe stays white), small wave-shaped gold shoulder guards, the gold hairpin, gold bracers and greaves, the navy and gold sash with the jade pendant, and the gold-bladed jian; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting a sword skill, as in the second sheet: 1) standing
+  upright in her idle stance, exactly as tall as her idle pose, sword held
+  low, free hand in a two-finger sword mudra; 2) the sword raised vertical
+  before the face (tip no higher than the top of the hair), the mudra on the
+  blade, eyes closed; 3) a long lunge, the sword thrust straight ahead at
+  chest height; 4) holding the thrust. No water, ice or sword-light.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the sword slipping from her hand; 4) lying flat on her back (head on
+  the left), eyes closed, the sword on the ground a little apart from her body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Huyền Thổ Quán – nam – Hoàng Kim — lưu thành `hero_tho_m_gold_act.png`
+
+Gửi kèm `art_in/hero_tho_m_gold.png` và `art_in/hero_tho_m_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in his golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in his plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the "Mountain-Sealing Earth" gold plate armour over the DEEP NAVY-BLUE robe (the cloth stays navy blue, not yellow), mountain-peak gold shoulder guards, the large gold yin-yang hair crown, gold bracers and greaves, the navy and gold sash, and the gold-bladed jian; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting an earth skill, as in the second sheet: 1) standing
+  upright in his idle stance, exactly as tall as his idle pose, sword held
+  low, the other hand in a two-finger sword mudra; 2) feet wide, the mudra
+  raised beside the forehead, eyes closed; 3) sinking into a deep horse
+  stance, both palms pushed down toward the ground; 4) holding the low
+  stance. No flying swords, talismans or rings.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the sword slipping from his hand; 4) lying flat on his back (head on
+  the left), eyes closed, the sword on the ground a little apart from his body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+#### Huyền Thổ Quán – nữ – Hoàng Kim — lưu thành `hero_tho_f_gold_act.png`
+
+Gửi kèm `art_in/hero_tho_f_gold.png` và `art_in/hero_tho_f_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in her golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in her plain outfit. Draw the SAME 8 poses in the SAME layout as
+the second sheet, but with the character dressed EXACTLY as in the first
+sheet: the female "Mountain-Sealing Earth" gold plate armour over the DEEP NAVY-BLUE robe (the cloth stays navy blue, not yellow), small mountain-peak gold shoulder guards, the gold yin-yang hair crown, gold bracers and greaves, the navy and gold sash, and the gold-bladed jian; the same face and hair, art style, outline, chibi
+proportions and figure scale as the first sheet. Keep the colours of the
+first sheet exactly.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, haze or aura, no magic
+effects.
+- Row 1 – casting an earth skill, as in the second sheet: 1) standing
+  upright in her idle stance, exactly as tall as her idle pose, sword held
+  low, the other hand in a two-finger sword mudra; 2) feet wide, the mudra
+  raised beside the forehead, eyes closed; 3) sinking into a deep horse
+  stance, both palms pushed down toward the ground; 4) holding the low
+  stance. No flying swords, talismans or rings.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the sword slipping from her hand; 4) lying flat on her back (head on
+  the left), eyes closed, the sword on the ground a little apart from her body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
