@@ -176,6 +176,8 @@ function dropWeapon(on, lum, W, H, w, cellW, cellH, anchorX, baseY, bodyH, rows 
 /// The robe mask of a finished sheet: grey = the pixel's luminance, alpha =
 /// robe or not; and the median robe luminance, which the game maps to the
 /// outfit's colour.
+const ROWS_OF = new Proxy({}, { get: (_, n) => rowsFor(n) });
+
 async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
   const hanh = name.split('_')[1];
   const rule = ROBE_SHEET[name] || (name.includes('_gold') ? ROBE_GOLD[hanh] || ROBE_GOLD.default : ROBE[hanh]);
@@ -187,6 +189,10 @@ async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
     if (rule.low) {
       const up = baseY - (Math.floor(i / 4 / info.width) % cellH);
       const back = ((i / 4) % info.width) % cellW < anchorX - 4;
+      // Falling and lying (an _act sheet's hurt row, poses 3-4): the head
+      // and hair are on the left, by the ground, where [low] cannot tell.
+      const row = ROWS_OF[name][Math.floor(i / 4 / info.width / cellH)];
+      if (row === 'hurt' && Math.floor(((i / 4) % info.width) / cellW) >= 2 && ((i / 4) % info.width) % cellW < anchorX - 0.12 * bodyH) continue;
       if (up > (back && rule.lowBack ? rule.lowBack : rule.low) * bodyH) continue;
     }
     const [h, sat, v] = hsv(data[i], data[i + 1], data[i + 2]);
