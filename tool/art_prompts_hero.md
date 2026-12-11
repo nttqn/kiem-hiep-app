@@ -1020,6 +1020,39 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bích Thủy Am – nam – Hoàng Kim cưỡi — lưu thành `hero_thuy_m_gold_ride.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_thuy_m_gold.png` (bộ giáp) rồi
+`art_in/hero_thuy_m_ride.png` (tư thế ngồi).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young elegant swordsman, same face, long black hair in a high topknot
+with the gold crown pin and light-blue ribbon, golden "Azure Tide" fish-scale
+armour with wave shoulder guards over the flowing WHITE robe, gold-bladed
+jian sword, art style, outline and chibi proportions, same figure scale),
+copying the seated poses and the layout of the SECOND sheet exactly: he is
+RIDING, seated astride an INVISIBLE mount. Do NOT draw any horse, animal,
+saddle or seat — only the rider, posed as if sitting on a horse's back:
+thighs horizontal and apart, the near leg bent down with the foot hanging
+below the hips as if in a stirrup, the far leg mostly hidden, back upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure; nothing touches
+or overlaps; no shadows, no ground, no water, no ice, no glow or aura, no
+sword-energy trails.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  ribbon, hair and sleeves sway), the sword held low at his side.
+- Row 2 – riding attack: a 4-frame straight forward sword thrust from the
+  saddle, the other hand in a two-finger sword mudra, upper body only (legs
+  stay seated): sword drawn back beside the head, step of the shoulder
+  forward, full level thrust with the arm extended, recovery.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.

@@ -74,6 +74,8 @@ const ROBE = {
 /// Hoàng Kim sheets: only the cloth under the gold (red robe, cape, sash),
 /// so an outfit recolours that and leaves the armour and weapon gold.
 const ROBE_GOLD = {
+  // Bích Thủy gold keeps the white robe (and a gold blade): the plain rule.
+  thuy: { h: [0, 360], s: [0, 0.26], v: [0.6, 1], not: [{ h: [0, 36], s: [0.05, 1], v: [0, 1] }, { h: [36, 170], s: [0.12, 1], v: [0, 1] }, { h: [250, 360], s: [0.1, 1], v: [0, 1] }], low: 0.6 },
   default: { h: [345, 12], s: [0.55, 1], v: [0.25, 0.85] },
   // Bách Độc gold: the mauve robe under the gold. Its colour is the brown
   // hair's too, so only below the head ([low]: share of the body height
@@ -110,8 +112,8 @@ async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
     }
     const [h, sat, v] = hsv(data[i], data[i + 1], data[i + 2]);
     if (!inRange(h, rule.h) || !inRange(sat, rule.s) || !inRange(v, rule.v)) continue;
-    const n = rule.not;
-    if (n && inRange(h, n.h) && inRange(sat, n.s) && inRange(v, n.v)) continue;
+    const nots = rule.not ? [].concat(rule.not) : [];
+    if (nots.some((n) => inRange(h, n.h) && inRange(sat, n.s) && inRange(v, n.v))) continue;
     const l = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
     out[i] = out[i + 1] = out[i + 2] = l;
     out[i + 3] = data[i + 3];

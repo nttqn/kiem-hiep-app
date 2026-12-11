@@ -23,7 +23,7 @@ void main() {
       ];
       final rec = ui.PictureRecorder();
       final c = Canvas(rec);
-      final w = cw * outfits.length * sc, hgt = ch * 14 * sc;
+      final w = cw * outfits.length * sc, hgt = ch * 20 * sc;
       c.drawRect(Rect.fromLTWH(0, 0, w, hgt), Paint()..color = const Color(0xFF6A8A4A));
       var ri = -1;
       for (final (h, f, gold) in rows) {
