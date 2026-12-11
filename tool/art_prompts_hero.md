@@ -1469,6 +1469,49 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bách Độc Môn – nam — lưu thành `hero_moc_m_act.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_moc_m.png` (sheet đứng của chính nhân vật
+này) và `art_in/hero_hoa_m_act.png` (sheet tư thế đã đạt, để giữ bố cục và
+hàng 2). Không vẽ khói độc hay phi tiêu bay: game tự vẽ.
+
+```
+The first attached image is the sprite sheet of a character; the second is an
+approved sheet of extra poses for another character. Draw the SAME character
+as the first sheet (same masked poison-sect assassin, face, topknot with the
+purple ribbon, dark green robe with purple trim, bracers, sash with the green
+poison flask and vials, the fan of 3 steel darts, art style, outline, chibi
+proportions and figure scale) in a new 2D sprite sheet with the SAME layout
+as the second sheet: 2 rows of 4 poses, the second row the same
+hit-and-fall sequence.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, no aura, no poison smoke,
+no flying darts, no magic effects.
+- Row 1 – casting a poison skill:
+  1) standing upright in his idle stance, exactly as tall as his idle pose,
+     darts held at chest height, the other hand on the poison flask at his
+     sash;
+  2) knees bent, both hands crossed in front of the chest, the darts in one
+     hand and the unstoppered flask in the other, eyes narrowed;
+  3) a sharp step forward: both arms flung wide open forward and to the
+     sides as if scattering poison, hands open, robe and ribbon whipping;
+  4) holding the wide open pose, arms still out, robe settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted;
+  2) staggering one step back, leaning back, dart hand flung out;
+  3) knees buckling, falling backward (toward the left), the darts slipping
+     from his hand;
+  4) lying flat on his back on the ground (head on the left, feet on the
+     right), eyes closed, the darts on the ground beside him.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
