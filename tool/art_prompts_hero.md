@@ -1344,6 +1344,43 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Liệt Hỏa Bang – nữ — lưu thành `hero_hoa_f_act.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_hoa_f.png` (sheet đứng của chính nhân vật
+này) và `art_in/hero_hoa_m_act.png` (sheet tư thế đã đạt, để giữ bố cục).
+
+```
+The first attached image is the sprite sheet of a character; the second is an
+approved sheet of extra poses for another character. Draw the SAME character
+as the first sheet (same face, long hair with the red flower ornament,
+headband, outfit, colours, saber, art style, outline, chibi proportions and
+figure scale) in a new 2D sprite sheet with the SAME layout and the same 8
+poses as the second sheet.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, no magic effects.
+- Row 1 – casting a martial skill:
+  1) standing upright in a ready stance, exactly as tall as her idle pose,
+     saber held low, the free hand drawn back to the hip, gathering power;
+  2) knees bent, saber swept back behind her, free palm pulled to the chest;
+  3) a powerful lunge forward: free palm thrust straight ahead at chest
+     height, fingers open, saber trailing behind, hair and headband whipping;
+  4) holding the lunge, palm still forward, robe, hair and headband settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted;
+  2) staggering one step back, leaning back, saber arm flung out;
+  3) knees buckling, falling backward (toward the left), saber slipping from
+     her hand;
+  4) lying flat on her back on the ground (head on the left, feet on the
+     right), eyes closed, hair spread on the ground, saber beside her.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
