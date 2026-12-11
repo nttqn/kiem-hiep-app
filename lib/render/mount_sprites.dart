@@ -9,9 +9,9 @@ import '../core/mounts.dart';
 import 'art_figures.dart' show tintAlpha, tintFlash;
 
 /// Trial (branch sprite-hero): a mount drawn from a painted sprite sheet
-/// (`assets/art/mount/mount_<id>.webp` + `.json`, made by
+/// (`assets/art/mount/ride_<id>.webp` + `.json`, made by
 /// tool/mount_sheet.js) instead of code. A dressed mount looks for its own
-/// sheet (`mount_<skin id>`): the base mount's colours would be wrong, so
+/// sheet (`ride_<skin id>`): the base mount's colours would be wrong, so
 /// without one it keeps the code drawing, as does a mount with no sheet.
 class MountSprites {
   MountSprites._();
@@ -26,7 +26,7 @@ class MountSprites {
   static const int maxLoaded = 8;
   static const int _idleMs = 8000;
 
-  static String key(MountDef d) => 'mount_${d.skin.isNotEmpty ? d.skin : d.id}';
+  static String key(MountDef d) => 'ride_${d.skin.isNotEmpty ? d.skin : d.id}';
 
   /// The sheet to draw [d] with, or null (no sheet, or still loading: it
   /// is asked for and comes on a later frame).

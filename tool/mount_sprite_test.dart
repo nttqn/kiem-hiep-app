@@ -1,4 +1,4 @@
-// flutter test tool/mount_sprite_test.dart → build/shots/mount_<id>.png for
+// flutter test tool/mount_sprite_test.dart → build/shots/ride_<id>.png for
 // each mount (or ngoại hình) with a painted sheet in assets/art/mount/:
 // row 1 the code mount, then the 4 standing frames; row 2 the code mount
 // running, then the 4 run frames; a seated rider on every one.

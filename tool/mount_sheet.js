@@ -1,10 +1,10 @@
 // Cuts a ChatGPT mount sprite sheet into an even game sheet.
 //
-// In:  art_in/mount_<id>.png — 2 rows (idle, run) of 4 figures each, side
+// In:  art_in/ride_<id>.png — 2 rows (idle, run) of 4 figures each, side
 //      view, head facing right, an empty saddle on the back (see
 //      tool/art_prompts_mount.md). Figures are found by the empty bands
 //      between them, as tool/hero_sheet.js does.
-// Out: assets/art/mount/mount_<id>.webp + .json — every frame in an equal
+// Out: assets/art/mount/ride_<id>.webp + .json — every frame in an equal
 //      cell, feet on one baseline, the saddle on the anchor column; `seat`
 //      is each frame's saddle height above the baseline (the rider sits
 //      there and so bobs with the run).
@@ -130,9 +130,9 @@ async function cut(name) {
 (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
-    const m = /^(mount_[a-z_]+)\.png$/.exec(f);
+    const m = /^(ride_[a-z_]+)\.png$/.exec(f);
     if (!m || (only && !only.split(',').includes(m[1]))) continue;
     try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
   }
-  if (!n && !process.exitCode) console.log('no art_in/mount_<id>.png found');
+  if (!n && !process.exitCode) console.log('no art_in/ride_<id>.png found');
 })();
