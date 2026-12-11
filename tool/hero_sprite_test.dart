@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiem_hiep/core/costumes.dart';
 import 'package:kiem_hiep/core/hanh.dart';
 import 'package:kiem_hiep/core/mounts.dart';
 import 'package:kiem_hiep/render/art_chibi.dart';
@@ -70,13 +71,16 @@ Future<void> _standShot(String name, HeroSheet s, Hanh h, bool f) async {
 }
 
 /// The _act poses beside the idle one, at game scale: idle + 4 cast
-/// frames, then idle + hit, hit, falling, lying.
+/// frames, then idle + hit, hit, falling, lying; then both again in an
+/// outfit (Hắc Long Bào's robe colour).
 Future<void> _actShot(HeroSheet s, Hanh h, bool f) async {
   const sc = 2.5, cw = 100.0;
   final rec = ui.PictureRecorder();
   final c = Canvas(rec);
-  c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 2 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
-  for (var r = 0; r < 2; r++) {
+  c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 4 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
+  final dressed = heroLook(h, female: f, costume: costumes[(costumes.length * 0.4).floor()]);
+  for (var r = 0; r < 4; r++) {
+    final lk = r >= 2 ? dressed : null;
     for (var i = 0; i < 5; i++) {
       c.save();
       c.translate((i + 0.5) * cw * sc, (r + 1) * 90 * sc - 10);
@@ -84,16 +88,16 @@ Future<void> _actShot(HeroSheet s, Hanh h, bool f) async {
       drawShadow(c, 16);
       final k = i - 1;
       if (i == 0) {
-        s.draw(c, t: 0.01);
-      } else if (r == 0) {
-        s.draw(c, skill: true, attack: 1 - (k + 0.5) / 4);
+        s.draw(c, t: 0.01, look: lk, recolor: lk != null);
+      } else if (r.isEven) {
+        s.draw(c, skill: true, attack: 1 - (k + 0.5) / 4, look: lk, recolor: lk != null);
       } else {
-        s.draw(c, hurt: const [0.9, 0.3, 0.6, 0.0][k], dead: k >= 2);
+        s.draw(c, hurt: const [0.9, 0.3, 0.6, 0.0][k], dead: k >= 2, look: lk, recolor: lk != null);
       }
       c.restore();
     }
   }
-  final img = await rec.endRecording().toImage((cw * 5 * sc).round(), (2 * 90 * sc).round());
+  final img = await rec.endRecording().toImage((cw * 5 * sc).round(), (4 * 90 * sc).round());
   final png = await img.toByteData(format: ui.ImageByteFormat.png);
   File('build/shots/${s.name}_act.png').writeAsBytesSync(png!.buffer.asUint8List());
 }

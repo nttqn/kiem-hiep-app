@@ -222,7 +222,8 @@ class HeroSheet {
           : null;
     final k = look;
     final mid = -height * (isRide ? 0.42 : 0.5) + dy;
-    if (k != null) _back(c, k, t, mid);
+    // Fallen: no glow or motes floating where the body stood.
+    if (k != null && !dead) _back(c, k, t, mid);
     if (k != null && k.starBlade) _starGlow(c, image, src, dst, t, alpha);
     c.drawImageRect(image, src, dst, _paint);
     final rb = sh.robe, robeL = sh.robeL;
@@ -241,7 +242,7 @@ class HeroSheet {
       final rx = rb.width / image.width, ry = rb.height / image.height;
       c.drawImageRect(rb, Rect.fromLTWH(src.left * rx, src.top * ry, src.width * rx, src.height * ry), dst, _robePaint);
     }
-    if (k != null) _front(c, k, t, mid);
+    if (k != null && !dead) _front(c, k, t, mid);
   }
 
   /// A soft glow behind the body in the weapon's glow colour.

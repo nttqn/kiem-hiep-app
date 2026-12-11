@@ -92,6 +92,13 @@ const ROBE_GOLD = {
   moc: { h: [325, 22], s: [0.15, 0.65], v: [0.15, 0.8], low: 0.56, lowBack: 0.3 },
 };
 
+/// Rules for one sheet whose colours came out unlike its sect's others.
+const ROBE_SHEET = {
+  // Painted a darker olive than the standing sheet: a lower hue, and only
+  // below the shoulders, where the brown hair is not.
+  hero_moc_m_act: { h: [32, 125], s: [0.15, 0.85], v: [0.1, 0.72], low: 0.62, lowBack: 0.3 },
+};
+
 function hsv(r, g, b) {
   r /= 255; g /= 255; b /= 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
@@ -160,7 +167,7 @@ function dropWeapon(on, lum, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
 /// outfit's colour.
 async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
   const hanh = name.split('_')[1];
-  const rule = name.includes('_gold') ? ROBE_GOLD[hanh] || ROBE_GOLD.default : ROBE[hanh];
+  const rule = ROBE_SHEET[name] || (name.includes('_gold') ? ROBE_GOLD[hanh] || ROBE_GOLD.default : ROBE[hanh]);
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
   const out = Buffer.alloc(data.length);
   const lums = [];
