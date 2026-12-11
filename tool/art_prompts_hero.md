@@ -1747,6 +1747,47 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bản Hoàng Kim (`hero_<phái>_<m|f>_gold_act.png`)
+
+Mỗi ảnh gửi kèm **2 ảnh**: sheet đứng Hoàng Kim của chính nhân vật
+(`hero_<phái>_<m|f>_gold.png`) và sheet tư thế thường đã đạt của chính nhân
+vật đó (`hero_<phái>_<m|f>_act.png`): ChatGPT chỉ cần "mặc giáp vàng" cho 8
+tư thế có sẵn.
+
+#### Liệt Hỏa Bang – nam – Hoàng Kim — lưu thành `hero_hoa_m_gold_act.png`
+
+Gửi kèm `art_in/hero_hoa_m_gold.png` và `art_in/hero_hoa_m_act.png`.
+
+```
+The first attached image is the sprite sheet of a character in his golden
+armour set; the second is an approved sheet of 8 extra poses of the same
+character in his plain robe. Draw the SAME 8 poses in the SAME layout as the
+second sheet, but with the character dressed EXACTLY as in the first sheet:
+the same gold lamellar armour with red flame engravings, phoenix-head
+shoulder guards, gold bracers and greaves, red and gold sash, short crimson
+cape and the golden flame-edged dao, the same face, hair and headband, art
+style, outline, chibi proportions and figure scale as the first sheet.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no fire effects, no glow, haze or
+aura, no magic effects.
+- Row 1 – casting a martial skill, as in the second sheet: 1) standing
+  upright, exactly as tall as his idle pose, saber held low, free hand drawn
+  back to the hip; 2) knees bent, saber swept back, palm pulled to the
+  chest; 3) a powerful lunge, free palm thrust straight ahead; 4) holding the
+  lunge, cape and headband settling.
+- Row 2 – hit and falling, as in the second sheet: 1) flinching back, eyes
+  shut, arm raised; 2) staggering back; 3) falling backward (toward the
+  left), the saber slipping from his hand; 4) lying flat on his back (head
+  on the left), eyes closed, the saber on the ground a little apart from
+  his body.
+
+Fully transparent background with NO white haze, mist or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
