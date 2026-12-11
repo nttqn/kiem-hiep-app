@@ -88,6 +88,8 @@ flutter:
     - assets/art/icons/
     - assets/art/ground/
     - assets/art/ui/
+    - assets/art/hero/
+    - assets/art/mount/
     - assets/i18n/zh_Hant.json
     - assets/i18n/ko.json
     - assets/i18n/en.json

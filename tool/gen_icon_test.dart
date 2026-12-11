@@ -1,3 +1,5 @@
+// Old (code-drawn) launcher icon. Superseded 2026-12-11 by the painted
+// art_in/store_icon.png: running this would overwrite assets/icon/icon.png.
 // Renders the launcher icon to assets/icon/icon.png.
 //
 // Run with: flutter test tool/gen_icon_test.dart

@@ -5,6 +5,7 @@ import '../core/content.dart';
 import '../core/hanh.dart';
 import '../core/mounts.dart';
 import 'art_figures.dart';
+import 'mount_sprites.dart';
 import 'quality.dart';
 
 /// Chibi-style figures: big heads, dark outlines, two-tone shading, wide
@@ -1951,8 +1952,14 @@ void _turtle(Canvas c, double walk, bool moving, double attack, double t, {int s
 
 // ------------------------------------------------------------------ mounts
 
-/// How much higher a rider is drawn on [d] (hips on the saddle).
-double mountSeatOf(MountDef d) => switch (d.look) {
+/// How much higher a rider is drawn on [d] (hips on the saddle). A
+/// painted mount is drawn bigger than the code one, its saddle higher.
+double mountSeatOf(MountDef d) {
+  final s = MountSprites.of(d);
+  return s == null ? _codeSeatOf(d) : (_codeSeatOf(d) + 24) * s.size - 14;
+}
+
+double _codeSeatOf(MountDef d) => switch (d.look) {
       'sword' => _swordSeat,
       'tiger' || 'kylin' => 27,
       'crane' => 33,
@@ -1989,6 +1996,14 @@ void drawMount(Canvas c, MountDef d, {double walk = 0, bool moving = false, doub
 }
 
 void _drawMountBody(Canvas c, MountDef d, {double walk = 0, bool moving = false, double t = 0}) {
+  // Trial (sprite-hero): a painted sheet when this mount has one.
+  final sheet = MountSprites.of(d);
+  if (sheet != null) {
+    // The code saddles' top is ~14 units above where the rider sits
+    // (hips sunk into it): the painted one's top goes there too.
+    sheet.draw(c, mountSeatOf(d) + 14, walk: walk, moving: moving, t: t);
+    return;
+  }
   if (d.look == 'sword') {
     _drawFlyingSword(c, d, moving: moving, t: t);
     return;

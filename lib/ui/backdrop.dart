@@ -12,6 +12,7 @@ import '../core/world.dart' show World;
 import '../render/art_chibi.dart';
 import '../render/art_figures.dart';
 import '../render/art_fx.dart';
+import '../render/hero_sprites.dart';
 import '../render/quality.dart' show liteGraphics;
 
 /// Ink-wash mountains at dusk (or under the moon after 18:00 Vietnam time),
@@ -314,6 +315,15 @@ class _FigurePreviewState extends State<FigurePreview> with SingleTickerProvider
   void initState() {
     super.initState();
     _ticker = createTicker((d) => _t.value = d.inMicroseconds / 1e6)..start();
+    // The painted sheets; the chibi stands in until they are read (the
+    // ticker repaints every frame, so they show as soon as they are).
+    HeroSprites.load(widget.hanh, widget.female);
+  }
+
+  @override
+  void didUpdateWidget(FigurePreview old) {
+    super.didUpdateWidget(old);
+    if (old.hanh != widget.hanh || old.female != widget.female) HeroSprites.load(widget.hanh, widget.female);
   }
 
   @override
@@ -326,11 +336,16 @@ class _FigurePreviewState extends State<FigurePreview> with SingleTickerProvider
   Widget build(BuildContext context) {
     // Its own layer (1.31.1 perf): the figure moves every frame and used
     // to drag the whole screen around it (hero card, gear grid) along.
+    // Scaled down where its box is shorter than the figure (a slot card),
+    // which used to cut the painted hero's head off.
     return RepaintBoundary(
-      child: CustomPaint(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: CustomPaint(
         size: Size((widget.mount == null ? 76 : 96) * widget.scale, (widget.mount == null ? 92 : 120) * widget.scale),
         painter: _FigurePainter(
             _t, widget.hanh, widget.female, widget.scale, widget.gear, widget.costume, widget.rebirths, widget.mount),
+        ),
       ),
     );
   }
@@ -366,8 +381,13 @@ class _FigurePainter extends CustomPainter {
       drawMount(c, m, t: time);
       c.translate(0, -mountSeatOf(m));
     }
-    drawChibi(c, heroLook(hanh, female: female, gear: gear, costume: costume),
-        attack: attack, cast: hanh == Hanh.moc || hanh == Hanh.thuy || hanh == Hanh.tho, t: time);
+    final look = heroLook(hanh, female: female, gear: gear, costume: costume);
+    final sheet = HeroSprites.pick(hanh, female, ride: m != null && m.look != 'sword', gold: look.goldSet);
+    if (sheet != null) {
+      sheet.draw(c, attack: attack, t: time, look: look, recolor: costume != null);
+    } else {
+      drawChibi(c, look, attack: attack, cast: hanh == Hanh.moc || hanh == Hanh.thuy || hanh == Hanh.tho, t: time);
+    }
     c.restore();
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/costumes.dart';
 import '../core/hero.dart';
 import '../render/art_figures.dart';
+import '../render/hero_sprites.dart';
 import '../services/analytics.dart';
 import '../services/save.dart';
 import 'backdrop.dart';
@@ -73,7 +74,9 @@ class _WardrobeTabState extends State<WardrobeTab> {
                     ),
                   ),
                 ),
-                Row(
+                // The painted figures have no separate hat to hide.
+                if (!HeroSprites.painted(h.hanh, h.female))
+                  Row(
                   children: [
                     Expanded(child: Text(tr('Ẩn mũ'), style: small.copyWith(color: cream))),
                     Switch(

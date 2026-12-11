@@ -6,6 +6,8 @@ import 'package:flutter/painting.dart';
 import '../core/i18n.dart';
 import '../core/alchemy.dart';
 import '../core/content.dart';
+import '../core/costumes.dart' show costumeById;
+import '../core/mounts.dart' show MountDef;
 import '../core/fishing.dart';
 import '../core/hanh.dart';
 import '../core/items.dart';
@@ -22,6 +24,7 @@ import 'art_fx.dart';
 import 'art_realm.dart';
 import 'art_weather.dart';
 import 'art_scenery.dart';
+import 'hero_sprites.dart';
 import 'mob_sprites.dart';
 import 'prop_sprites.dart';
 import 'quality.dart';
@@ -416,13 +419,24 @@ class WorldRenderer {
       }
       final stars = !dying && _rivalStars(rival);
       if (stars) drawStarAura(c, t, front: false);
-      drawChibi(c, rivalLook(rival),
+      final look = rivalLook(rival);
+      if (!_spriteFigure(c, rival.hanh, rival.female, look,
+          recolor: costumeById[rival.look?['c'] as String? ?? ''] != null,
+          mount: mount,
           walk: m.walk,
-          moving: m.moving && mount == null,
+          moving: m.moving,
           attack: m.attackAnim,
-          cast: d.ranged,
           t: t,
-          hurt: dying);
+          hurt: dying ? (m.hurt / 0.6).clamp(0.0, 1.0) : (m.hurt / 0.15).clamp(0.0, 1.0),
+          dead: dying)) {
+        drawChibi(c, look,
+            walk: m.walk,
+            moving: m.moving && mount == null,
+            attack: m.attackAnim,
+            cast: d.ranged,
+            t: t,
+            hurt: dying);
+      }
       if (stars) drawStarAura(c, t, front: true);
     } else if (!(liteGraphics &&
         MobSprites.baked(d) &&
@@ -482,14 +496,32 @@ class WorldRenderer {
     }
     final stars = fullMaxStars(h.equip.values);
     if (stars) drawStarAura(c, t, front: false);
-    drawChibi(c, lookOfHero(h),
-        walk: p.walk,
-        // A rider sits still while the mount runs.
-        moving: p.moving && mount == null,
-        attack: p.attackAnim,
-        cast: h.sect.basic.name == 'ranged',
-        t: t,
-        hurt: p.hurt > 0.05 || !p.alive);
+    // Trial: a painted sprite sheet when this sect has one. On a mount the
+    // seated sheet, except a flying sword, which the rider stands on.
+    final heroLk = lookOfHero(h);
+    final standing = mount == null || mount.look == 'sword';
+    final sheet = HeroSprites.pick(h.hanh, h.female, ride: !standing, gold: heroLk.goldSet);
+    if (sheet != null) {
+      sheet.draw(c,
+          walk: p.walk,
+          moving: p.moving && mount == null,
+          attack: p.attackAnim,
+          t: t,
+          look: heroLk,
+          recolor: h.costume.isNotEmpty,
+          skill: p.skillAnim,
+          hurt: (p.hurt / 0.18).clamp(0.0, 1.0),
+          dead: !p.alive);
+    } else {
+      drawChibi(c, lookOfHero(h),
+          walk: p.walk,
+          // A rider sits still while the mount runs.
+          moving: p.moving && mount == null,
+          attack: p.attackAnim,
+          cast: h.sect.basic.name == 'ranged',
+          t: t,
+          hurt: p.hurt > 0.05 || !p.alive);
+    }
     if (stars) drawStarAura(c, t, front: true);
     setTint();
     c.restore();
@@ -639,6 +671,34 @@ class WorldRenderer {
     c.restore();
   }
 
+  /// A hero-like figure (hiệp khách, called-in ally, duel copy) from the
+  /// painted sheets of their sect, seated on [mount] if any; false while
+  /// the sheets are still loading (they are asked for here), so the caller
+  /// draws the chibi meanwhile.
+  bool _spriteFigure(Canvas c, Hanh h, bool female, HumanLook look,
+      {required bool recolor,
+      MountDef? mount,
+      double walk = 0,
+      bool moving = false,
+      double attack = 0,
+      double t = 0,
+      double hurt = 0,
+      bool dead = false}) {
+    HeroSprites.load(h, female);
+    final sheet = HeroSprites.pick(h, female, ride: mount != null && mount.look != 'sword', gold: look.goldSet);
+    if (sheet == null) return false;
+    sheet.draw(c,
+        walk: walk,
+        moving: moving && mount == null,
+        attack: attack,
+        t: t,
+        look: look,
+        recolor: recolor,
+        hurt: hurt,
+        dead: dead);
+    return true;
+  }
+
   void _drawCompanion(Canvas c, CompanionActor a, double t) {
     final d = a.def;
     final ally = a.ally;
@@ -665,12 +725,21 @@ class WorldRenderer {
     }
     final stars = ally != null && _rivalStars(ally);
     if (stars) drawStarAura(c, t + 1.3, front: false);
-    drawChibi(c, ally != null ? rivalLook(ally) : companionLook(d!, a.bond),
+    final look = ally != null ? rivalLook(ally) : companionLook(d!, a.bond);
+    if (!_spriteFigure(c, a.hanh, ally?.female ?? d!.female, look,
+        recolor: ally != null ? costumeById[ally.look?['c'] as String? ?? ''] != null : true,
+        mount: mount,
         walk: a.walk,
-        moving: a.moving && mount == null,
+        moving: a.moving,
         attack: a.attackAnim,
-        cast: a.sect.basic == BasicKind.ranged,
-        t: t + 1.3);
+        t: t + 1.3)) {
+      drawChibi(c, look,
+          walk: a.walk,
+          moving: a.moving && mount == null,
+          attack: a.attackAnim,
+          cast: a.sect.basic == BasicKind.ranged,
+          t: t + 1.3);
+    }
     if (stars) drawStarAura(c, t + 1.3, front: true);
     c.restore();
   }

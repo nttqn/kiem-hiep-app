@@ -104,6 +104,10 @@ abstract class Actor {
 
   /// 1 right after an attack, falls to 0.
   double attackAnim = 0;
+
+  /// The running [attackAnim] is a skill cast, not a basic blow (the
+  /// painted hero's cast pose).
+  bool skillAnim = false;
   double hurt = 0;
   double slowUntil = 0, slowPct = 0, stunUntil = 0;
   double kx = 0, ky = 0;
@@ -2640,6 +2644,7 @@ class World {
     final melee = sect.basic == BasicKind.melee;
     p.basicCd = (melee ? 0.72 : 0.82) / st.aspd;
     p.attackAnim = 1;
+    p.skillAnim = false;
     if (melee) {
       final ang = math.atan2(p.aimY, p.aimX);
       fx.add(Fx(sect.basicFx, p.x, p.y, life: 0.22, angle: ang,
@@ -2772,6 +2777,7 @@ class World {
     p.mp -= hero.skillMp(s, lv);
     p.cd[i] = s.cooldown * (1 - st.cdr);
     p.attackAnim = 1;
+    p.skillAnim = true;
     final pw = s.powerAt(lv);
     final reach = math.max(s.range, s.radius) + 80;
     final t = _pickTarget(reach);

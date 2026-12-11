@@ -90,7 +90,7 @@ extension MountSkins on HeroData {
   /// [m] as the hero has dressed it.
   MountDef dressed(MountDef m) {
     final s = skinOn(m.id);
-    return s == null ? m : m.skinned(s.c1, s.c2, s.c3, s.aura);
+    return s == null ? m : m.skinned(s.c1, s.c2, s.c3, s.aura, skin: s.id);
   }
 
   /// The look mount [mountId] shows, if not its own.
