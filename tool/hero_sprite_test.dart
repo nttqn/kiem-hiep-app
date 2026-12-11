@@ -78,7 +78,7 @@ Future<void> _actShot(HeroSheet s, Hanh h, bool f) async {
   final rec = ui.PictureRecorder();
   final c = Canvas(rec);
   c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 4 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
-  final dressed = heroLook(h, female: f, costume: costumes[(costumes.length * 0.4).floor()]);
+  final dressed = heroLook(h, female: f, costume: costumes.firstWhere((c) => c.id == 'huyetma'));
   for (var r = 0; r < 4; r++) {
     final lk = r >= 2 ? dressed : null;
     for (var i = 0; i < 5; i++) {

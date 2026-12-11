@@ -1654,7 +1654,10 @@ text, no letters, no numbers, no frame borders, no grid lines.
 
 Gửi kèm **2 ảnh**: `art_in/hero_tho_m.png` (sheet đứng của chính nhân vật
 này) và `art_in/hero_hoa_m_act.png` (sheet tư thế đã đạt, để giữ bố cục và
-hàng 2). Không vẽ kiếm bay, bùa, vòng sáng: game tự vẽ.
+hàng 2). Không vẽ kiếm bay, bùa, vòng sáng: game tự vẽ. Lần đầu ChatGPT vẽ
+kiếm vàng và áo ngả xanh đen: prompt đã ghim lại màu, nếu vẫn sai thì nhắc
+"the blade must be silver-white, the robe bright golden-yellow like the first
+sheet".
 
 ```
 The first attached image is the sprite sheet of a character; the second is an
@@ -1665,7 +1668,9 @@ borders, sash, gourd and medallion, the straight jian sword, art style,
 outline, chibi proportions and figure scale) in a new 2D sprite sheet with
 the SAME layout as the second sheet: 2 rows of 4 poses, the second row the
 same hit-and-fall sequence. Keep every colour of his outfit EXACTLY as in the
-first sheet.
+first sheet: the robe is mostly bright golden-yellow with navy only on its
+borders and the trousers (not a navy robe with gold patterns), and the sword
+blade is pale silver-white steel, NOT gold.
 
 LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
 the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
