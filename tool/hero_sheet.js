@@ -74,6 +74,8 @@ const ROBE = {
 /// Hoàng Kim sheets: only the cloth under the gold (red robe, cape, sash),
 /// so an outfit recolours that and leaves the armour and weapon gold.
 const ROBE_GOLD = {
+  // Huyền Thổ gold: the navy robe under the gold.
+  tho: { h: [215, 300], s: [0.06, 0.6], v: [0.08, 0.65] },
   // Bích Thủy gold keeps the white robe (and a gold blade): the plain rule.
   thuy: { h: [0, 360], s: [0, 0.26], v: [0.6, 1], not: [{ h: [0, 36], s: [0.05, 1], v: [0, 1] }, { h: [36, 170], s: [0.12, 1], v: [0, 1] }, { h: [250, 360], s: [0.1, 1], v: [0, 1] }], low: 0.6 },
   default: { h: [345, 12], s: [0.55, 1], v: [0.25, 0.85] },

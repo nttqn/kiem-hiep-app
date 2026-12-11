@@ -1180,6 +1180,40 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Huyền Thổ Quán – nam – Hoàng Kim cưỡi — lưu thành `hero_tho_m_gold_ride.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_tho_m_gold.png` (bộ giáp) rồi
+`art_in/hero_tho_m_ride.png` (tư thế ngồi).
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young Taoist swordsman, same face, long dark brown hair with the top in
+a bun under the large gold yin-yang crown, golden-yellow ribbon, DEEP
+NAVY-BLUE robe with white under-panels under the golden "Mountain-Sealing
+Earth" armour with mountain-peak shoulder guards, gold-bladed jian sword,
+art style, outline and chibi proportions, same figure scale), copying the
+seated poses and the layout of the SECOND sheet exactly: he is RIDING,
+seated astride an INVISIBLE mount. Do NOT draw any horse, animal, saddle or
+seat — only the rider, posed as if sitting on a horse's back: thighs
+horizontal and apart, the near leg bent down with the foot hanging below the
+hips as if in a stirrup, the far leg mostly hidden, back upright.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale,
+strict SIDE VIEW FACING RIGHT in every pose, the hips at the same height in
+every pose of a row. Wide empty space between every figure — keep the sword
+tip of one figure far from the next figure; nothing touches or overlaps; no
+shadows, no ground, no flying swords, no talismans, no glow or aura.
+- Row 1 – riding: 4 frames of a gentle riding bob (body rises and settles,
+  ribbon, hair and sleeves sway), the sword held low at his side.
+- Row 2 – riding attack: a 4-frame flying-sword cast from the saddle, upper
+  body only (legs stay seated): the two-finger sword mudra raised by the
+  forehead, then sweeping forward, then pointed straight ahead fully
+  extended, recovery; the sword stays held low in the other hand.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
