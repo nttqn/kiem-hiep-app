@@ -287,9 +287,10 @@ async function cut(name) {
   });
 
   const idle = frames.filter((f) => f.row === 0).map((f) => f.y1 - f.y0).sort((a, b) => a - b);
-  // An _act sheet has no idle row: its lowest cast pose (the upright one)
-  // stands for it.
-  const scale = (BODY_H * (TALL_EXTRA[name] || 1)) / (name.endsWith('_act') ? idle[0] : idle[idle.length >> 1]);
+  // An _act sheet has no idle row: its first cast pose (upright, as tall
+  // as idle) stands for it.
+  const first = frames.find((f) => f.row === 0);
+  const scale = (BODY_H * (TALL_EXTRA[name] || 1)) / (name.endsWith('_act') ? first.y1 - first.y0 : idle[idle.length >> 1]);
   // Cell size from the widest reach either side of the anchor and the tallest frame.
   let left = 0, right = 0, up = 0;
   for (const f of frames) {

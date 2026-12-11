@@ -26,6 +26,13 @@ void main() {
           if (ride != null) await _rideShot(HeroSprites.key(h, f), ride, f, h);
           final gr = HeroSprites.pick(h, f, ride: true, gold: true);
           if (gr != null && gr != ride) await _rideShot('${HeroSprites.key(h, f)}_gold', gr, f, h);
+          for (final sh in [s, if (g != null && g != s) g]) {
+            // The _act poses load on first ask.
+            for (var i = 0; i < 40 && HeroSprites.act(sh.name) == null; i++) {
+              await Future<void>.delayed(const Duration(milliseconds: 50));
+            }
+            if (HeroSprites.act(sh.name) != null) await _actShot(sh, h, f);
+          }
         }
       }
     });
@@ -60,6 +67,35 @@ Future<void> _standShot(String name, HeroSheet s, Hanh h, bool f) async {
   final png = await img.toByteData(format: ui.ImageByteFormat.png);
   Directory('build/shots').createSync(recursive: true);
   File('build/shots/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+}
+
+/// The _act poses beside the idle one, at game scale: idle + 4 cast
+/// frames, then idle + hit, hit, falling, lying.
+Future<void> _actShot(HeroSheet s, Hanh h, bool f) async {
+  const sc = 2.5, cw = 100.0;
+  final rec = ui.PictureRecorder();
+  final c = Canvas(rec);
+  c.drawRect(const Rect.fromLTWH(0, 0, cw * 5 * sc, 2 * 90 * sc), Paint()..color = const Color(0xFF6A8A4A));
+  for (var r = 0; r < 2; r++) {
+    for (var i = 0; i < 5; i++) {
+      c.save();
+      c.translate((i + 0.5) * cw * sc, (r + 1) * 90 * sc - 10);
+      c.scale(sc);
+      drawShadow(c, 16);
+      final k = i - 1;
+      if (i == 0) {
+        s.draw(c, t: 0.01);
+      } else if (r == 0) {
+        s.draw(c, skill: true, attack: 1 - (k + 0.5) / 4);
+      } else {
+        s.draw(c, hurt: const [0.9, 0.3, 0.6, 0.0][k], dead: k >= 2);
+      }
+      c.restore();
+    }
+  }
+  final img = await rec.endRecording().toImage((cw * 5 * sc).round(), (2 * 90 * sc).round());
+  final png = await img.toByteData(format: ui.ImageByteFormat.png);
+  File('build/shots/${s.name}_act.png').writeAsBytesSync(png!.buffer.asUint8List());
 }
 
 /// The seated sheet on five kinds of mount: chibi on a horse first, then
