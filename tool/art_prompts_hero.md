@@ -1512,6 +1512,51 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bách Độc Môn – nữ — lưu thành `hero_moc_f_act.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_moc_f.png` (sheet đứng của chính nhân vật
+này) và `art_in/hero_moc_m_act.png` (sheet tư thế Mộc nam đã đạt, để giữ bố
+cục và động tác). Màu áo phải **giống hệt sheet đứng** (bản nam lần trước bị
+tô tối hơn, ngoại trang đổi màu kém hơn).
+
+```
+The first attached image is the sprite sheet of a character; the second is an
+approved sheet of extra poses for another character of the same sect. Draw
+the SAME character as the first sheet (same young female poison-sect
+assassin with no face mask, face, high bun with the purple flower and
+ribbon, long locks, outfit, the fan of 3 steel darts, art style, outline,
+chibi proportions and figure scale) in a new 2D sprite sheet with the SAME
+layout and the same 8 poses as the second sheet. Keep every colour of her
+outfit EXACTLY as in the first sheet: same robe colours, same brightness, do
+not darken or desaturate them.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, no aura, no poison smoke,
+no flying darts, no magic effects.
+- Row 1 – casting a poison skill:
+  1) standing upright in her idle stance, exactly as tall as her idle pose,
+     darts held at chest height, the other hand on the poison flask at her
+     sash;
+  2) knees bent, both hands crossed in front of the chest, the darts in one
+     hand and the unstoppered flask in the other, eyes narrowed;
+  3) a sharp step forward: both arms flung wide open forward and to the
+     sides as if scattering poison, hands open, hair and ribbon whipping;
+  4) holding the wide open pose, arms still out, robe settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted;
+  2) staggering one step back, leaning back, dart hand flung out;
+  3) knees buckling, falling backward (toward the left), the darts slipping
+     from her hand;
+  4) lying flat on her back on the ground (head on the left, feet on the
+     right), eyes closed, hair spread on the ground, the darts beside her.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
