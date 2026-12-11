@@ -900,7 +900,10 @@ class World {
       c.x = p.x - 34 * p.face;
       c.y = p.y + dy;
       c.moving = false;
-    } else if (d > stop) {
+    } else if (d > stop + 2) {
+      // Not just > stop: having stepped to exactly [stop], rounding can
+      // leave d a hair over it, and a step of ~0 kept them "running" in
+      // one frozen stride (plain to see on a painted sprite).
       final sp = math.min(d - stop, math.max(st.move, 200.0) * 1.1 * dt);
       c.x += (tx - c.x) / d * sp;
       c.y += (ty - c.y) / d * sp;

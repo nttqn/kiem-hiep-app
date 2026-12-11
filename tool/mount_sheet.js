@@ -39,7 +39,7 @@ const BOB = 0.35;
 const SEAT_FIX = {
   // Between the humps, not the dip before the neck; the humps make the
   // seat high for the body, so the camel is drawn a size up.
-  ride_bachda: { from: 0.25, to: 0.5, size: 1.4 },
+  ride_bachda: { from: 0.25, to: 0.5, size: 1.15 },
   ride_bachma: { from: 0.4 }, // a long tail, then the cantle: the dip behind it is no seat
   ride_nau_o: { from: 0.4 },
   ride_thanloc_tuyet: { at: [0.5, 0.41] },

@@ -1956,7 +1956,8 @@ void _turtle(Canvas c, double walk, bool moving, double attack, double t, {int s
 /// painted mount is drawn bigger than the code one, its saddle higher.
 double mountSeatOf(MountDef d) {
   final s = MountSprites.of(d);
-  return s == null ? _codeSeatOf(d) : (_codeSeatOf(d) + 24) * s.size - 14;
+  // ×1.35 more after a player found the rider hid most of the mount.
+  return s == null ? _codeSeatOf(d) : (_codeSeatOf(d) + 24) * 1.35 * s.size - 14;
 }
 
 double _codeSeatOf(MountDef d) => switch (d.look) {
