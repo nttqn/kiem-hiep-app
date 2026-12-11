@@ -73,7 +73,7 @@ const ROBE = {
   moc: { h: [42, 125], s: [0.12, 0.85], v: [0.1, 0.72] },
   // White robe; pale skin is a warm near-white, kept out by [not].
   // The steel blade is the robe's white: [weapon] drops it.
-  thuy: { h: [0, 360], s: [0, 0.14], v: [0.72, 1], not: { h: [0, 70], s: [0.04, 1], v: [0, 1] }, weapon: { R: 1, minShare: 0.01, front: 0.45, elong: 6.5 } },
+  thuy: { h: [0, 360], s: [0, 0.14], v: [0.72, 1], not: { h: [0, 70], s: [0.04, 1], v: [0, 1] }, weapon: { R: 1, minShare: 0.01, front: 0.45, elong: 6.5, top: 0.62, ground: { up: 0.3, fill: 0.22, L: 236 } } },
   tho: { h: [36, 62], s: [0.35, 1], v: [0.45, 1] },
 };
 
@@ -115,7 +115,9 @@ const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 /// in front of the body ([w.front], share of [bodyH] right of the anchor),
 /// behind it ([w.back]), above the head ([w.top]), or long and thin like a
 /// blade ([w.elong]: long/short axis; a little less far from the body), or
-/// darker on average than [w.darkL] (Kim's gold staff head, in any pose).
+/// darker on average than [w.darkL] (Kim's gold staff head, in any pose),
+/// or a thin bright sliver by the ground ([w.ground]: below up, sparser in
+/// its box than fill, brighter than L: Thủy's dropped sword).
 function dropWeapon(on, lum, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
   const lab = new Int32Array(W * H).fill(-1);
   const keep = new Uint8Array(W * H);
@@ -142,9 +144,15 @@ function dropWeapon(on, lum, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
     for (const c of parts) {
       if (c.length < big * (w.minShare || 0)) continue;
       let sx = 0, sy = 0;
-      let sl = 0;
-      for (const p of c) { sx += p % W; sy += (p / W) | 0; sl += lum[p]; }
+      let sl = 0, bx0 = W, bx1 = 0, by0 = H, by1 = 0;
+      for (const p of c) {
+        const x = p % W, y = (p / W) | 0;
+        sx += x; sy += y; sl += lum[p];
+        bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y);
+      }
       if (w.darkL != null && sl / c.length < w.darkL) continue;
+      const g = w.ground;
+      if (g && (y0 + baseY - sy / c.length) / bodyH < g.up && c.length / ((bx1 - bx0 + 1) * (by1 - by0 + 1)) < g.fill && sl / c.length > g.L) continue;
       const mx = sx / c.length, my = sy / c.length;
       let a = 0, b = 0, d = 0;
       for (const p of c) { const dx = (p % W) - mx, dy = ((p / W) | 0) - my; a += dx * dx; b += dy * dy; d += dx * dy; }

@@ -1604,6 +1604,52 @@ Fully transparent background (no white haze or glow around the figures), no
 text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Bích Thủy Am – nữ — lưu thành `hero_thuy_f_act.png`
+
+Gửi kèm **2 ảnh**: `art_in/hero_thuy_f.png` (sheet đứng của chính nhân vật
+này) và `art_in/hero_thuy_m_act.png` (sheet tư thế Thủy nam đã đạt, để giữ bố
+cục và động tác). Hình 1: kiếm cầm **thấp như tư thế đứng**.
+
+```
+The first attached image is the sprite sheet of a character; the second is an
+approved sheet of extra poses for another character of the same sect. Draw
+the SAME character as the first sheet (same elegant water-sect swordswoman,
+face, hair ornament and light-blue ribbon, long hair, white robe with
+light-blue patterns, sash, pendant, the straight sword, art style, outline,
+chibi proportions and figure scale) in a new 2D sprite sheet with the SAME
+layout and the same 8 poses as the second sheet. Keep every colour of her
+outfit EXACTLY as in the first sheet.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the first sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the same
+ground line in each row. Wide empty space between every figure; the sword of
+one figure must never reach or overlap the next figure; nothing touches; no
+shadows, no ground, no glow, no aura, no water, ice or sword-light effects.
+- Row 1 – casting a sword skill:
+  1) standing upright in her idle stance, exactly as tall as her idle pose,
+     sword held low and pointing down and back as in idle, the free hand in
+     a two-finger sword mudra before the chest;
+  2) knees slightly bent, the sword raised vertical before her face (its
+     tip no higher than the top of her hair), the two-finger mudra touching
+     the flat of the blade, eyes closed in focus;
+  3) a long lunge forward: the sword thrust straight ahead at chest height,
+     arm fully extended, the two-finger mudra pointing back behind her, robe,
+     sleeves, hair and ribbon whipping;
+  4) holding the thrust, the sword still pointing ahead, robe settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted, sword held low;
+  2) staggering one step back, leaning back, sword arm flung out;
+  3) knees buckling, falling backward (toward the left), the sword slipping
+     from her hand;
+  4) lying flat on her back on the ground (head on the left, feet on the
+     right), eyes closed, hair spread on the ground, the sword lying on the
+     ground a little apart from her body.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
 `_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
 khí: Kim "the staff planted upright beside him, the free hand raised in a
