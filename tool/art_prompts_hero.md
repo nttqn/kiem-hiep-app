@@ -1132,6 +1132,54 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+### Huyền Thổ Quán – nam – Hoàng Kim — lưu thành `hero_tho_m_gold.png`
+
+Gửi kèm 2 ảnh theo thứ tự: `art_in/hero_tho_m.png` (nhân vật) rồi
+`art_in/hero_hoa_m_gold.png` (để lấy mức độ lộng lẫy của giáp vàng). Áo vải bên
+trong đổi sang **xanh navy** (màu viền áo của phái) để tách khỏi giáp vàng, nhờ
+đó ngoại trang đổi màu được phần vải mà giáp giữ nguyên.
+
+```
+Two sprite sheets are attached. Draw the SAME character as the FIRST sheet
+(same young Taoist swordsman, same calm confident face, long dark brown hair
+with the top in a bun and the golden-yellow ribbon, art style, outline and
+chibi proportions, same figure scale) and the SAME 12 poses in the SAME
+layout, now wearing his legendary golden set "Mountain-Sealing Earth", as
+rich and ornate as the golden armour on the SECOND sheet (use the second
+sheet only for the level of gold detail, not for the character or poses):
+his Taoist robe is now DEEP NAVY-BLUE cloth with wide sleeves and white
+under-robe panels (the cloth must be clearly navy blue, not yellow), worn
+under polished gold plate armour engraved with trigram and mountain
+patterns; gold shoulder guards shaped like stacked mountain peaks with amber
+gems; a large ornate gold yin-yang hair crown; gold bracers and gold greaves
+with amber studs; a navy and gold sash with a gold yin-yang buckle and a
+gold gourd; his jian sword now has a GOLD blade engraved with trigrams, an
+ornate gold crossguard with an amber gem. It must read clearly as rich,
+high-level gold armour at small size, but he stays graceful (no bulky full
+plate, face fully visible, no helmet).
+
+LAYOUT: exactly 3 rows × 4 poses = 12 figures, all the same size and scale,
+full body, feet on the same ground line in each row, strict SIDE VIEW FACING
+RIGHT in every pose. Wide empty space between every figure — keep the sword
+tip of one figure far from the next figure; nothing touches or overlaps; no
+shadows on the ground, no flying swords, no talismans, no golden rings, no
+glow, haze or aura, no effects that join two figures.
+- Row 1 – idle: calm upright Taoist stance, sword held low pointing down and
+  forward, the other hand raised in a two-finger sword mudra in front of the
+  chest; 4 frames of a gentle breathing loop (chest rises, ribbon, hair and
+  sleeves sway).
+- Row 2 – run: a 4-frame running cycle (contact, passing, contact with the
+  other leg, passing), body leaning forward, sword held back low behind him,
+  sleeves and ribbon flowing behind.
+- Row 3 – attack: a 4-frame flying-sword cast: sword hand pulled back to the
+  hip, two-finger mudra raised up beside the forehead, then the mudra arm
+  sweeps forward and points straight ahead at the target, fully extended,
+  sleeve flaring, then recovery back to stance.
+
+Fully transparent background with NO haze, mist, gradient or glow around the
+figures, no text, no letters, no numbers, no frame borders, no grid lines.
+```
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
