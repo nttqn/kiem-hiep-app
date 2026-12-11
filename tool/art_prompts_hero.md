@@ -1046,7 +1046,7 @@ sword-energy trails.
   ribbon, hair and sleeves sway), the sword held low at his side.
 - Row 2 – riding attack: a 4-frame straight forward sword thrust from the
   saddle, the other hand in a two-finger sword mudra, upper body only (legs
-  stay seated): sword drawn back beside the head, step of the shoulder
+  stay seated): sword drawn back beside the head, the shoulder pushing
   forward, full level thrust with the arm extended, recovery.
 
 Fully transparent background with NO haze, mist, gradient or glow around the
