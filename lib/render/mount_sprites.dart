@@ -81,7 +81,8 @@ class MountSheet {
         baseY = (m['baseY'] as num).toDouble(),
         cols = (m['cols'] as num).toInt(),
         rows = [for (final r in m['rows'] as List) r as String],
-        seat = [for (final s in m['seat'] as List) (s as num).toDouble()] {
+        seat = [for (final s in m['seat'] as List) (s as num).toDouble()],
+        size = (m['size'] as num?)?.toDouble() ?? 1 {
     final idle = seat.take(cols).toList()..sort();
     seat0 = idle[idle.length >> 1];
   }
@@ -95,6 +96,10 @@ class MountSheet {
   /// of a standing mount.
   final List<double> seat;
   late final double seat0;
+
+  /// Drawn this much bigger than its seat alone says (a camel, whose humps
+  /// put the seat high for the body).
+  final double size;
 
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
 

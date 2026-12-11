@@ -567,8 +567,10 @@ class _MountPainter extends CustomPainter {
     final moving = time % 4 < 2;
     c.save();
     c.translate(s.width * 0.45, s.height * 0.9);
-    // About 80 units wide, 110 tall with a rider.
-    final k = s.width / (rider == null ? 90 : 110);
+    // About 80 units wide, 110 tall with a rider; a tall painted mount
+    // (Bạch Đà, its seat high) zooms out to fit.
+    final seat = mountSeatOf(mount);
+    final k = s.width / (rider == null ? math.max(90.0, (seat + 14) * 1.9) : math.max(110.0, (seat + 50) / 0.85));
     c.scale(k);
     drawShadow(c, 24);
     setClock(time);

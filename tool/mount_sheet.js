@@ -34,8 +34,18 @@ const BOB = 0.35;
 /// ([from]..[to], fractions of the figure's width from the tail end), a
 /// shift of the seat column ([dx], fraction, + = toward the head) and of
 /// the seat height ([dy], output pixels, + = higher).
+/// Or [at]: the seat marked by hand, see cut. [size]: drawn this much
+/// bigger in the game (its seat and rider higher).
 const SEAT_FIX = {
+  // Between the humps, not the dip before the neck; the humps make the
+  // seat high for the body, so the camel is drawn a size up.
+  ride_bachda: { from: 0.25, to: 0.5, size: 1.4 },
   ride_bachma: { from: 0.4 }, // a long tail, then the cantle: the dip behind it is no seat
+  // Mane, flames or antlers over the saddle: marked by hand.
+  ride_cuusac: { at: [0.52, 0.45] },
+  ride_longma: { at: [0.52, 0.47] },
+  ride_kylan: { at: [0.51, 0.46] },
+  ride_huyenminh: { at: [0.53, 0.44] },
 };
 
 async function cut(name) {
@@ -71,7 +81,16 @@ async function cut(name) {
       // Saddle = the dip in the top outline along the back, between a
       // bedroll or cantle behind and the neck and mane in front.
       const fw = x1 - x0;
-      const topAt = (x) => { for (let y = y0; y < y1; y++) if (ink(x, y)) return y; return y1; };
+      // The top of solid ink: thin strokes above (antlers sweeping back,
+      // loose hair) are skipped.
+      const solid = Math.max(3, Math.round((y1 - y0) * 0.05));
+      const topAt = (x) => {
+        for (let y = y0, run = 0; y < y1; y++) {
+          run = ink(x, y) ? run + 1 : 0;
+          if (run >= solid) return y - solid + 1;
+        }
+        return y1;
+      };
       const raw = [];
       for (let x = x0; x < x1; x++) raw.push(topAt(x));
       const prof = raw.map((_, i) => { const win = raw.slice(Math.max(0, i - 2), i + 3).sort((p, q) => p - q); return win[win.length >> 1]; });
@@ -102,8 +121,27 @@ async function cut(name) {
   // standing frame whose dip is lowest (for its height) shows the saddle
   // best; every other frame finds its saddle by matching that frame's
   // saddle and blanket (a patch round its seat).
-  const ref = frames.filter((f) => f.row === 0)
+  // A sheet whose mane or antlers cover the saddle has it marked by hand
+  // ([at]: in the first standing frame, fractions of its box).
+  if (fix.at) {
+    const f = frames[0];
+    f.ax = f.x0 + fix.at[0] * (f.x1 - f.x0);
+    f.top = f.y0 + fix.at[1] * (f.y1 - f.y0);
+  }
+  const ref = fix.at ? frames[0] : frames.filter((f) => f.row === 0)
     .reduce((a, b) => ((b.y1 - b.top) / (b.y1 - b.y0) < (a.y1 - a.top) / (a.y1 - a.y0) ? b : a));
+  if (preview) {
+    // The first standing frame with a 10 % grid, for marking [at].
+    const f = frames[0], fw = f.x1 - f.x0, fh = f.y1 - f.y0;
+    const g = [];
+    for (let i = 1; i < 10; i++) {
+      g.push(`<line x1="${fw * i / 10}" x2="${fw * i / 10}" y1="0" y2="${fh}" stroke="#0ff" stroke-opacity="0.6"/>`);
+      g.push(`<line y1="${fh * i / 10}" y2="${fh * i / 10}" x1="0" x2="${fw}" stroke="#0ff" stroke-opacity="0.6"/>`);
+    }
+    await sharp(data, { raw: info }).extract({ left: f.x0, top: f.y0, width: fw, height: fh })
+      .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${fw}" height="${fh}">${g.join('')}</svg>`) }])
+      .flatten({ background: '#2a2622' }).png().toFile(path.join(preview, 'grid_' + name + '.png'));
+  }
   const rw = ref.x1 - ref.x0, rh = ref.y1 - ref.y0;
   const px0 = Math.round(ref.ax - rw * 0.12), px1 = Math.round(ref.ax + rw * 0.12);
   const py0 = Math.round(ref.top - rh * 0.03), py1 = Math.round(ref.top + rh * 0.22);
@@ -170,7 +208,7 @@ async function cut(name) {
     .composite(layers);
   const png = await sheet.png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
-  const meta = { cellW, cellH, anchorX, baseY, cols: COLS, rows: ROWS, seat };
+  const meta = { cellW, cellH, anchorX, baseY, cols: COLS, rows: ROWS, seat, size: fix.size || 1 };
   fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));
   if (preview) {
     // Cell borders, baseline (red), saddle column (green), seat (blue).
