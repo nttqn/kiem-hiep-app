@@ -6,6 +6,7 @@ import '../core/hanh.dart';
 import '../core/mounts.dart';
 import 'art_figures.dart';
 import 'mount_sprites.dart';
+import 'pet_sprites.dart';
 import 'quality.dart';
 
 /// Chibi-style figures: big heads, dark outlines, two-tone shading, wide
@@ -1805,6 +1806,12 @@ void drawPetChibi(Canvas c, String look,
             ..maskFilter = softBlur(9));
     }
   }
+  final sheet = PetSprites.of(look, stage);
+  if (sheet != null) {
+    // A painted sheet (tool/pet_sheet.js) where there is one.
+    final (h, lift) = PetSprites.fit(look);
+    sheet.draw(c, h, lift, walk: walk, moving: moving, attack: attack, t: t);
+  } else {
   switch (look) {
     case 'tiger':
       drawQuadChibi(c, _petStageDef(_petTiger, stage), walk: walk, moving: moving, attack: attack, t: t);
@@ -1818,6 +1825,7 @@ void drawPetChibi(Canvas c, String look,
       _crane(c, walk, moving, attack, t, stage: stage);
     case 'turtle':
       _turtle(c, walk, moving, attack, t, stage: stage);
+  }
   }
   if (accent == 0) return;
   // Sparkles rising around it: more, and larger, at the second evolution.

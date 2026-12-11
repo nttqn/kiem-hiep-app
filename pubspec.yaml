@@ -90,6 +90,7 @@ flutter:
     - assets/art/ui/
     - assets/art/hero/
     - assets/art/mount/
+    - assets/art/pet/
     - assets/i18n/zh_Hant.json
     - assets/i18n/ko.json
     - assets/i18n/en.json
