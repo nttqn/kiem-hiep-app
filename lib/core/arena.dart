@@ -102,7 +102,7 @@ class ArenaRival {
   MountDef? get mountDef {
     final m = mountById[mount];
     final s = skinById[skin];
-    return m == null || s == null || s.mount != m.id ? m : m.skinned(s.c1, s.c2, s.c3, s.aura);
+    return m == null || s == null || s.mount != m.id ? m : m.skinned(s.c1, s.c2, s.c3, s.aura, skin: s.id);
   }
 
   /// Running speed in a duel: a rider is as quick as their mount makes

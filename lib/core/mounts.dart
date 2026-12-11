@@ -23,6 +23,7 @@ class MountDef {
     required this.source,
     required this.need,
     this.aura = 0,
+    this.skin = '',
   });
 
   final String id, name, desc;
@@ -45,10 +46,14 @@ class MountDef {
   /// Glow and sparkles round a dressed mount (see mount_skins.dart), 0 none.
   final int aura;
 
+  /// The ngoại hình worn (a MountSkin id), '' for none: a painted mount
+  /// looks for its own sheet (lib/render/mount_sprites.dart).
+  final String skin;
+
   /// This mount wearing other colours; stats unchanged.
-  MountDef skinned(int c1, int c2, int c3, int aura) => MountDef(
+  MountDef skinned(int c1, int c2, int c3, int aura, {String skin = ''}) => MountDef(
       id: id, name: name, desc: desc, look: look, c1: c1, c2: c2, c3: c3,
-      move: move, bonus: bonus, base: base, perLv: perLv, source: source, need: need, aura: aura);
+      move: move, bonus: bonus, base: base, perLv: perLv, source: source, need: need, aura: aura, skin: skin);
 
   double moveAt(int lv) => move + 0.01 * (lv - 1);
   double bonusAt(int lv) => base + perLv * (lv - 1);

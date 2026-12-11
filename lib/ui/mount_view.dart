@@ -450,7 +450,7 @@ class _MountSkinDialogState extends State<MountSkinDialog> {
                   for (final s in skinsOf(m.id))
                     card(
                       name: s.name,
-                      look: m.skinned(s.c1, s.c2, s.c3, s.aura),
+                      look: m.skinned(s.c1, s.c2, s.c3, s.aura, skin: s.id),
                       skinId: s.id,
                       on: worn == s.id,
                       note: h.ownsSkin(s.id) ? null : s.howTo,

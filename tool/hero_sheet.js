@@ -22,7 +22,7 @@ const preview = process.argv[3];
 const only = process.argv[4];
 const inDir = path.join(root, 'art_in');
 const outDir = path.join(root, 'assets', 'art', 'hero');
-fs.mkdirSync(outDir, { recursive: true });
+if (require.main === module) fs.mkdirSync(outDir, { recursive: true });
 
 /// Rows by sheet: the standing sheet, a riding sheet (`hero_<k>_ride`:
 /// seated on an unseen mount, then a seated attack), or the extra poses
@@ -367,7 +367,9 @@ async function cut(name) {
   if (preview) await sharp(mask).png().toFile(path.join(preview, 'robe_' + name + '.png'));
 }
 
-(async () => {
+module.exports = { keyBackground, bands };
+
+if (require.main === module) (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
     const m = /^(hero_[a-z]+_[mf](?:_gold)?(?:_ride|_act)?)\.png$/.exec(f);
