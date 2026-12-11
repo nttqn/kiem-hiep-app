@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show timeDilation;
 
 import 'core/i18n.dart';
 import 'core/ky_ngo.dart';
@@ -121,6 +122,8 @@ Future<void> main() async {
   World.debugKy = KyNgo.values.where((k) => k.name == q['ky']).firstOrNull;
   // slow=4 runs battles at quarter speed for smooth screen recordings.
   BattleGame.debugSpeed = 1 / (double.tryParse(q['slow'] ?? '') ?? 1);
+  // tdil=4 slows every UI animation (menus) for smooth screen recordings.
+  timeDilation = double.tryParse(q['tdil'] ?? '') ?? 1;
   // vnat=HHMM: today at that Vietnam time (Boss Hoàng Kim sessions).
   final vnAt = int.tryParse(q['vnat'] ?? '');
   if (vnAt != null) {
@@ -169,6 +172,9 @@ Future<void> main() async {
           rk: i < 3 ? rankScore(6, 99, 23 - i * 7) : null,
           // Every third row from a 繁中 player, for the language tags.
           lang: i % 3 == 1 ? Lang.zhHant : Lang.vi,
+          // What they wear (Xem thông tin): Hoàng Kim sets, outfits over them
+          // or over Truyền thuyết gear, the first rows at ★10.
+          look: _lbLook(i),
         ),
     ];
   }
@@ -872,4 +878,27 @@ class _SettingsShotState extends State<_SettingsShot> {
 
   @override
   Widget build(BuildContext context) => const Scaffold(backgroundColor: Color(0xFF1A1410));
+}
+
+/// A made-up board row's looks (lb=1): row [i]'s sect, a full Hoàng Kim
+/// set on three rows in four, an outfit on every third, ★10 on the top three.
+Map<String, dynamic> _lbLook(int i) {
+  final hn = Hanh.values[i % 5];
+  final h = HeroData(name: 'x', hanh: hn, female: i.isOdd);
+  final rng = math.Random(i + 7);
+  final gs = i % 4 != 3 ? goldSetById[hn.name] : null;
+  for (final s in Slot.values) {
+    h.equip[s] = gs != null
+        ? makeGoldItem(set: gs, slot: s, level: 90, sect: h.sect, rng: rng)
+        : makeItem(slot: s, level: 90, rarity: Rarity.legend, sect: h.sect, rng: rng);
+    h.equip[s]!
+      ..plus = maxPlus
+      ..star = i < 3 ? maxStar : 5;
+  }
+  if (i % 3 == 1) {
+    final c = costumes[(i * 5) % costumes.length].id;
+    h.ownedCostumes.add(c);
+    h.wearCostume(c);
+  }
+  return Map<String, dynamic>.from(lookRow(h));
 }

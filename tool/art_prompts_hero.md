@@ -1295,10 +1295,68 @@ Fully transparent background with NO haze, mist, gradient or glow around the
 figures, no text, no letters, no numbers, no frame borders, no grid lines.
 ```
 
+## Thi triển chiêu, trúng đòn, ngã (sheet `_act`)
+
+Mỗi sheet đứng (thường và Hoàng Kim) thêm **một ảnh**
+`hero_<phái>_<m|f>[_gold]_act.png`: 2 hàng × 4 hình. Phái chưa có ảnh này vẫn
+chạy bình thường (dùng động tác đánh và nháy trắng như cũ).
+
+| Hàng | Động tác | Game dùng khi |
+|---|---|---|
+| 1 | Thi triển (cast) | mỗi lần dùng chiêu thức/tuyệt kỹ, 4 hình trong ~0,33 s |
+| 2 | Trúng đòn ×2, ngã, nằm (hurt) | hình 1–2 khi bị đánh trúng; hình 3–4 khi gục |
+
+**Hình 1 hàng 1 phải đứng thẳng, cao bằng tư thế đứng thở**: công cụ lấy chiều
+cao hình này để chỉnh cỡ cho khớp sheet đứng. Không vẽ hiệu ứng chiêu (lửa,
+sét, khí…): game tự vẽ hiệu ứng.
+
+### Liệt Hỏa Bang – nam — lưu thành `hero_hoa_m_act.png`
+
+Gửi kèm `art_in/hero_hoa_m.png` (sheet đứng đã đạt của chính nhân vật này).
+
+```
+Using the attached sprite sheet, draw the SAME character (same face, outfit,
+colours, headband, saber, art style, outline and chibi proportions, same
+figure scale) in a new 2D sprite sheet of extra poses.
+
+LAYOUT: exactly 2 rows × 4 poses = 8 figures, all the same size and scale as
+the attached sheet, strict SIDE VIEW FACING RIGHT in every pose, feet on the
+same ground line in each row. Wide empty space between every figure; nothing
+touches or overlaps; no shadows, no ground, no glow, no magic effects (the
+game draws fire and energy itself).
+- Row 1 – casting a martial skill:
+  1) standing upright in a ready stance, exactly as tall as his idle pose,
+     saber held low, the free hand drawn back to the hip, gathering power;
+  2) knees bent, saber swept back behind him, free palm pulled to the chest;
+  3) a powerful lunge forward: free palm thrust straight ahead at chest
+     height, fingers open, saber trailing behind, headband tails whipping;
+  4) holding the lunge, palm still forward, robe and headband settling.
+- Row 2 – hit and falling:
+  1) flinching from a hit in front: upper body jerked backward, eyes shut,
+     one arm raised, feet still planted;
+  2) staggering one step back, leaning back, saber arm flung out;
+  3) knees buckling, falling backward (toward the left), saber slipping from
+     his hand;
+  4) lying flat on his back on the ground (head on the left, feet on the
+     right), eyes closed, saber on the ground beside him.
+
+Fully transparent background (no white haze or glow around the figures), no
+text, no letters, no numbers, no frame borders, no grid lines.
+```
+
+Phái khác: gửi kèm sheet đứng tương ứng (bản Hoàng Kim thì gửi sheet
+`_gold`), đổi "he/his/him" thành "she/her" cho bản nữ, và đổi hàng 1 theo vũ
+khí: Kim "the staff planted upright beside him, the free hand raised in a
+one-hand prayer mudra, then the staff swept in a wide circle and slammed
+forward"; Mộc "the hands crossed at the chest, then flung open forward as if
+casting a cloud of poison, no darts drawn"; Thủy "the sword held vertical
+before the face, the other hand in a two-finger sword mudra, then the sword
+thrust straight forward"; Thổ "the two-finger sword mudra raised
+by the forehead, then both palms pushed down toward the ground".
+
 ## Ghi chú
 
 Đã đủ 10 sheet (5 phái × nam/nữ). Mẹo đã kiểm chứng: gửi kèm một sheet đã đạt (cùng phái nếu có) + chân dung phái; vũ khí dài phải cầm thấp ở hàng đứng vì chiều cao hình đứng quyết định cỡ.
 
-Lưu ý (thử nghiệm): bản sprite **chưa hiện trang bị, ngoại trang, mũ giáp**
-trên người như hình vẽ code; lúc cưỡi thú vẫn dùng hình vẽ code (chưa có tư
-thế ngồi).
+Đã có: tư thế cưỡi, bộ Hoàng Kim, ngoại trang (đổi màu áo vải). Nút "Ẩn mũ"
+ẩn đi khi dùng hình vẽ tay (mũ đã vẽ liền vào hình).

@@ -19,19 +19,70 @@ class HeroSprites {
 
   static final Map<String, HeroSheet?> _cache = {};
 
+  /// Sheets [load] has asked for once: it does not ask again for one
+  /// dropped by [_sweep] (only [pick], when it is drawn, brings it back).
+  static final Set<String> _asked = {};
+
+  /// When each loaded sheet was last drawn, in [_clock] milliseconds.
+  static final Map<String, int> _used = {};
+  static final Stopwatch _clock = Stopwatch()..start();
+  static int _nextSweep = 0;
+
+  /// Sheets kept decoded at most (each ~3 MB in memory: all 40 would be
+  /// ~140 MB, too much for low-end Mali phones); beyond it the least
+  /// recently drawn, unseen for [_idleMs], are let go.
+  static const int maxLoaded = 14;
+  static const int _idleMs = 8000;
+
+  /// Painted sheets exist for every sect, man and woman: the wardrobe's
+  /// "Ẩn mũ" (the chibi's hat) has nothing to hide on them.
+  static bool painted(Hanh h, bool female) => true;
+
   static String key(Hanh h, bool female) => 'hero_${h.name}_${female ? 'f' : 'm'}';
 
+  /// The standing and the seated sheet if in memory (tools and tests).
   static HeroSheet? of(Hanh h, bool female) => _cache[key(h, female)];
-
-  /// The seated sheet (`hero_<k>_ride`), used on a mount.
   static HeroSheet? ride(Hanh h, bool female) => _cache['${key(h, female)}_ride'];
 
   /// The sheet to draw: seated on a mount ([ride]), in the Hoàng Kim set
-  /// ([gold], `_gold` sheets) when there is one, else the plain one.
+  /// ([gold], `_gold` sheets) when there is one, else the plain one. A
+  /// sheet not in memory is loaded for a later frame.
   static HeroSheet? pick(Hanh h, bool female, {bool ride = false, bool gold = false}) {
     final k = key(h, female) + (ride ? '_ride' : '');
-    final g = gold ? _cache[ride ? '${key(h, female)}_gold_ride' : '${key(h, female)}_gold'] : null;
-    return g ?? _cache[k];
+    final g = gold ? _get(ride ? '${key(h, female)}_gold_ride' : '${key(h, female)}_gold') : null;
+    final s = g ?? _get(k);
+    _sweep();
+    return s;
+  }
+
+  /// The extra poses of a standing sheet (`<name>_act`: casting a skill,
+  /// hit, falling), or null while there is none or it is loading.
+  static HeroSheet? act(String name) => _get('${name}_act');
+
+  static HeroSheet? _get(String k) {
+    if (!_cache.containsKey(k)) {
+      _load(k);
+      return null;
+    }
+    final s = _cache[k];
+    if (s != null) _used[k] = _clock.elapsedMilliseconds;
+    return s;
+  }
+
+  /// Lets the least recently drawn sheets go while more than [maxLoaded]
+  /// are in memory.
+  static void _sweep() {
+    final now = _clock.elapsedMilliseconds;
+    if (now < _nextSweep) return;
+    _nextSweep = now + 2000;
+    final loaded = [for (final e in _cache.entries) if (e.value != null) e.key];
+    if (loaded.length <= maxLoaded) return;
+    loaded.sort((a, b) => (_used[a] ?? 0).compareTo(_used[b] ?? 0));
+    for (final k in loaded.take(loaded.length - maxLoaded)) {
+      if (now - (_used[k] ?? 0) < _idleMs) break;
+      _cache.remove(k)?.dispose();
+      _used.remove(k);
+    }
   }
 
   static const _variants = ['', '_ride', '_gold', '_gold_ride'];
@@ -39,13 +90,14 @@ class HeroSprites {
   static Future<void> load(Hanh h, bool female) {
     final k = key(h, female);
     // Called every frame for companions: nothing to do once asked.
-    if (_variants.every((v) => _cache.containsKey('$k$v'))) return Future.value();
-    return Future.wait([for (final v in _variants) _load('$k$v')]);
+    if (_variants.every((v) => _asked.contains('$k$v'))) return Future.value();
+    return Future.wait([for (final v in _variants) if (_asked.add('$k$v')) _load('$k$v')]);
   }
 
   static Future<void> _load(String k) async {
     if (_cache.containsKey(k)) return;
     _cache[k] = null;
+    _used[k] = _clock.elapsedMilliseconds;
     try {
       final meta = jsonDecode(await rootBundle.loadString('assets/art/hero/$k.json')) as Map<String, dynamic>;
       final data = await rootBundle.load('assets/art/hero/$k.webp');
@@ -56,13 +108,13 @@ class HeroSprites {
         final rd = await rootBundle.load('assets/art/hero/${k}_robe.webp');
         robe = (await (await instantiateImageCodec(Uint8List.sublistView(rd))).getNextFrame()).image;
       } catch (_) {}
-      _cache[k] = HeroSheet(img, meta, robe: robe);
+      _cache[k] = HeroSheet(img, meta, robe: robe, name: k);
     } catch (_) {}
   }
 }
 
 class HeroSheet {
-  HeroSheet(this.image, Map<String, dynamic> m, {this.robe})
+  HeroSheet(this.image, Map<String, dynamic> m, {this.robe, this.name = ''})
       : robeL = (m['robeL'] as num?)?.toDouble() ?? 128,
         cellW = (m['cellW'] as num).toDouble(),
         cellH = (m['cellH'] as num).toDouble(),
@@ -73,6 +125,14 @@ class HeroSheet {
         rows = [for (final r in m['rows'] as List) r as String];
 
   final Image image;
+
+  /// The asset name, e.g. `hero_hoa_m_gold`.
+  final String name;
+
+  void dispose() {
+    image.dispose();
+    robe?.dispose();
+  }
 
   /// The robe pixels (grey = luminance), recoloured for an outfit; and
   /// their median luminance, which maps to the outfit's robe colour.
@@ -103,11 +163,37 @@ class HeroSheet {
   /// fade set by setTint. With [look], what the code-drawn hero would wear
   /// on top: an outfit's robe colour ([recolor]), weapon glow, drifting
   /// motes and the ★10 embers.
+  ///
+  /// From the standing sheet's `_act` poses when it has them: a [skill]
+  /// cast (the running [attack] is a skill, not a basic blow), [hurt] (1
+  /// right after a hit, falling to 0) and [dead] (falling, then lying).
   void draw(Canvas c,
-      {double walk = 0, bool moving = false, double attack = 0, double t = 0, HumanLook? look, bool recolor = false}) {
-    final String row;
-    final int frame;
-    if (isRide) {
+      {double walk = 0,
+      bool moving = false,
+      double attack = 0,
+      double t = 0,
+      HumanLook? look,
+      bool recolor = false,
+      bool skill = false,
+      double hurt = 0,
+      bool dead = false}) {
+    String row;
+    int frame;
+    var sh = this;
+    final act = !isRide && (dead || hurt > 0 || (skill && attack > 0)) ? HeroSprites.act(name) : null;
+    if (act != null && dead) {
+      sh = act;
+      row = 'hurt';
+      frame = hurt > 0.3 ? 2 : 3;
+    } else if (act != null && skill && attack > 0) {
+      sh = act;
+      row = 'cast';
+      frame = ((1 - attack) * cols).floor().clamp(0, cols - 1);
+    } else if (act != null && hurt > 0 && attack <= 0) {
+      sh = act;
+      row = 'hurt';
+      frame = hurt > 0.5 ? 0 : 1;
+    } else if (isRide) {
       // Seated: the saddle is at the origin, the feet hang below it.
       row = attack > 0 ? 'rideAttack' : 'ride';
       frame = attack > 0 ? ((1 - attack) * cols).floor().clamp(0, cols - 1) : (t * 4).floor() % cols;
@@ -122,11 +208,12 @@ class HeroSheet {
       row = 'idle';
       frame = (t * 4).floor() % cols;
     }
-    final r = math.max(0, rows.indexOf(row));
-    final src = Rect.fromLTWH(frame * cellW, r * cellH, cellW, cellH);
-    final s = (isRide ? rideHeight : height) / bodyH;
+    final r = math.max(0, sh.rows.indexOf(row));
+    final src = Rect.fromLTWH(frame * sh.cellW, r * sh.cellH, sh.cellW, sh.cellH);
+    final s = (isRide ? rideHeight : height) / sh.bodyH;
     final dy = isRide ? legDrop : 0.0;
-    final dst = Rect.fromLTWH(-anchorX * s, -baseY * s + dy, cellW * s, cellH * s);
+    final dst = Rect.fromLTWH(-sh.anchorX * s, -sh.baseY * s + dy, sh.cellW * s, sh.cellH * s);
+    final image = sh.image;
     final flash = tintFlash, alpha = tintAlpha;
     _paint
       ..color = Color.fromRGBO(255, 255, 255, alpha)
@@ -136,9 +223,9 @@ class HeroSheet {
     final k = look;
     final mid = -height * (isRide ? 0.42 : 0.5) + dy;
     if (k != null) _back(c, k, t, mid);
-    if (k != null && k.starBlade) _starGlow(c, src, dst, t, alpha);
+    if (k != null && k.starBlade) _starGlow(c, image, src, dst, t, alpha);
     c.drawImageRect(image, src, dst, _paint);
-    final rb = robe;
+    final rb = sh.robe, robeL = sh.robeL;
     if (k != null && recolor && rb != null && flash == 0) {
       final o = col(k.robe);
       final kr = o.r * 255 / robeL, kg = o.g * 255 / robeL, kb = o.b * 255 / robeL;
@@ -150,7 +237,9 @@ class HeroSheet {
           0, 0, kb, 0, 0,
           0, 0, 0, 1, 0,
         ]);
-      c.drawImageRect(rb, src, dst, _robePaint);
+      // The mask is stored smaller than the sheet (tool/hero_sheet.js).
+      final rx = rb.width / image.width, ry = rb.height / image.height;
+      c.drawImageRect(rb, Rect.fromLTWH(src.left * rx, src.top * ry, src.width * rx, src.height * ry), dst, _robePaint);
     }
     if (k != null) _front(c, k, t, mid);
   }
@@ -177,7 +266,7 @@ class HeroSheet {
   /// ★10 weapon: the painted weapon moves frame to frame and sect to sect,
   /// so the chibi's glow along the blade becomes a pulsing red rim round
   /// the whole figure (its silhouette, blurred) plus sparkles in [_front].
-  void _starGlow(Canvas c, Rect src, Rect dst, double t, double alpha) {
+  void _starGlow(Canvas c, Image image, Rect src, Rect dst, double t, double alpha) {
     final pulse = 0.5 + 0.5 * math.sin(t * 4);
     final red = const Color(0xFFFF2A1A).withValues(alpha: (0.55 + 0.35 * pulse) * alpha);
     _glowPaint.colorFilter = ColorFilter.mode(red, BlendMode.srcIn);

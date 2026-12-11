@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../core/hanh.dart';
 import '../core/hero.dart';
 import '../core/mount_skins.dart';
 import '../core/mount_stars.dart';
@@ -12,6 +13,7 @@ import '../core/premium.dart';
 import '../services/ads.dart';
 import '../render/art_chibi.dart';
 import '../render/art_figures.dart';
+import '../render/hero_sprites.dart';
 import '../services/save.dart';
 import 'theme.dart';
 import '../core/i18n.dart';
@@ -177,6 +179,8 @@ class _MountViewState extends State<MountView> {
                   final chibi = MountPreview(
                     mount: owned ? h.dressed(m) : m,
                     rider: ridden ? lookOfHero(h) : null,
+                    hanh: h.hanh,
+                    recolor: h.costume.isNotEmpty,
                     size: math.max(60, math.min(c.maxWidth, c.maxHeight)),
                   );
                   // The painting (1.11.2) of the look it wears, the drawn
@@ -197,6 +201,8 @@ class _MountViewState extends State<MountView> {
                           child: MountPreview(
                             mount: h.dressed(m),
                             rider: lookOfHero(h),
+                            hanh: h.hanh,
+                            recolor: h.costume.isNotEmpty,
                             size: math.max(40, math.min(c.maxWidth, c.maxHeight) * 0.42),
                           ),
                         ),
@@ -507,9 +513,14 @@ class _MountSkinDialogState extends State<MountSkinDialog> {
 
 /// A mount, galloping on the spot, optionally with a rider.
 class MountPreview extends StatefulWidget {
-  const MountPreview({super.key, required this.mount, this.rider, this.size = 100});
+  const MountPreview({super.key, required this.mount, this.rider, this.hanh, this.recolor = false, this.size = 100});
   final MountDef mount;
   final HumanLook? rider;
+
+  /// The rider's sect: with it the rider is drawn from the painted sheets
+  /// ([HeroSprites]), as in battle; [recolor] when wearing an outfit.
+  final Hanh? hanh;
+  final bool recolor;
   final double size;
 
   @override
@@ -536,16 +547,18 @@ class _MountPreviewState extends State<MountPreview> with SingleTickerProviderSt
   Widget build(BuildContext context) => RepaintBoundary(
         child: CustomPaint(
           size: Size.square(widget.size),
-          painter: _MountPainter(_t, widget.mount, widget.rider),
+          painter: _MountPainter(_t, widget.mount, widget.rider, widget.hanh, widget.recolor),
         ),
       );
 }
 
 class _MountPainter extends CustomPainter {
-  _MountPainter(this.t, this.mount, this.rider) : super(repaint: t);
+  _MountPainter(this.t, this.mount, this.rider, this.hanh, this.recolor) : super(repaint: t);
   final ValueNotifier<double> t;
   final MountDef mount;
   final HumanLook? rider;
+  final Hanh? hanh;
+  final bool recolor;
 
   @override
   void paint(Canvas c, Size s) {
@@ -562,11 +575,17 @@ class _MountPainter extends CustomPainter {
     drawMount(c, mount, walk: time * 4, moving: moving, t: time);
     if (rider != null) {
       c.translate(0, -mountSeatOf(mount));
-      drawChibi(c, rider!, t: time);
+      final r = rider!, hn = hanh;
+      final sheet = hn == null ? null : HeroSprites.pick(hn, r.female, ride: mount.look != 'sword', gold: r.goldSet);
+      if (sheet != null) {
+        sheet.draw(c, t: time, look: r, recolor: recolor);
+      } else {
+        drawChibi(c, r, t: time);
+      }
     }
     c.restore();
   }
 
   @override
-  bool shouldRepaint(_MountPainter old) => old.mount != mount || old.rider != rider;
+  bool shouldRepaint(_MountPainter old) => old.mount != mount || old.rider != rider || old.hanh != hanh || old.recolor != recolor;
 }

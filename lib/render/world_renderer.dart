@@ -426,7 +426,9 @@ class WorldRenderer {
           walk: m.walk,
           moving: m.moving,
           attack: m.attackAnim,
-          t: t)) {
+          t: t,
+          hurt: dying ? (m.hurt / 0.6).clamp(0.0, 1.0) : (m.hurt / 0.15).clamp(0.0, 1.0),
+          dead: dying)) {
         drawChibi(c, look,
             walk: m.walk,
             moving: m.moving && mount == null,
@@ -506,7 +508,10 @@ class WorldRenderer {
           attack: p.attackAnim,
           t: t,
           look: heroLk,
-          recolor: h.costume.isNotEmpty);
+          recolor: h.costume.isNotEmpty,
+          skill: p.skillAnim,
+          hurt: (p.hurt / 0.18).clamp(0.0, 1.0),
+          dead: !p.alive);
     } else {
       drawChibi(c, lookOfHero(h),
           walk: p.walk,
@@ -671,11 +676,26 @@ class WorldRenderer {
   /// the sheets are still loading (they are asked for here), so the caller
   /// draws the chibi meanwhile.
   bool _spriteFigure(Canvas c, Hanh h, bool female, HumanLook look,
-      {required bool recolor, MountDef? mount, double walk = 0, bool moving = false, double attack = 0, double t = 0}) {
+      {required bool recolor,
+      MountDef? mount,
+      double walk = 0,
+      bool moving = false,
+      double attack = 0,
+      double t = 0,
+      double hurt = 0,
+      bool dead = false}) {
     HeroSprites.load(h, female);
     final sheet = HeroSprites.pick(h, female, ride: mount != null && mount.look != 'sword', gold: look.goldSet);
     if (sheet == null) return false;
-    sheet.draw(c, walk: walk, moving: moving && mount == null, attack: attack, t: t, look: look, recolor: recolor);
+    sheet.draw(c,
+        walk: walk,
+        moving: moving && mount == null,
+        attack: attack,
+        t: t,
+        look: look,
+        recolor: recolor,
+        hurt: hurt,
+        dead: dead);
     return true;
   }
 

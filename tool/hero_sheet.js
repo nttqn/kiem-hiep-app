@@ -5,6 +5,9 @@
 //      background. The grid does not need to be exact: figures are found
 //      by the empty bands between them.
 //      art_in/hero_<hanh>_<m|f>_ride.png — 2 rows (seated, seated attack).
+//      art_in/hero_<hanh>_<m|f>[_gold]_act.png — 2 rows: casting a skill
+//      (its first pose upright, idle height: it sets the scale), then hit
+//      ×2, falling, lying.
 // Out: assets/art/hero/hero_<hanh>_<m|f>.webp + .json — every frame in an
 //      equal cell, feet on one baseline, body centred on the anchor.
 //
@@ -21,15 +24,16 @@ const inDir = path.join(root, 'art_in');
 const outDir = path.join(root, 'assets', 'art', 'hero');
 fs.mkdirSync(outDir, { recursive: true });
 
-/// Rows by sheet: the standing sheet, or a riding sheet (`hero_<k>_ride`:
-/// seated on an unseen mount, then a seated attack).
-const rowsFor = (name) => name.endsWith('_ride') ? ['ride', 'rideAttack'] : ['idle', 'run', 'attack'];
+/// Rows by sheet: the standing sheet, a riding sheet (`hero_<k>_ride`:
+/// seated on an unseen mount, then a seated attack), or the extra poses
+/// of a standing one (`_act`).
+const rowsFor = (name) => name.endsWith('_ride') ? ['ride', 'rideAttack'] : name.endsWith('_act') ? ['cast', 'hurt'] : ['idle', 'run', 'attack'];
 const COLS = 4;
 /// Height of a standing (idle) body in the output, pixels.
 const BODY_H = 180;
 // Sheets whose idle height counts something above the head (Kim's gold
 // halo): the body is this much smaller than the height says, so scale up.
-const TALL_EXTRA = { hero_kim_m_gold: 1.1, hero_kim_m_gold_ride: 1.1, hero_kim_f_gold: 1.1, hero_kim_f_gold_ride: 1.1 };
+const TALL_EXTRA = { hero_kim_m_gold: 1.1, hero_kim_m_gold_ride: 1.1, hero_kim_m_gold_act: 1.1, hero_kim_f_gold: 1.1, hero_kim_f_gold_ride: 1.1, hero_kim_f_gold_act: 1.1 };
 
 /// Makes the background transparent when ChatGPT painted one in: pixels
 /// joined to the border that look like the border colour or a light
@@ -64,10 +68,12 @@ function keyBackground(data, w, h) {
 /// (0..1): an outfit (ngoại trang) recolours them in the game.
 const ROBE = {
   hoa: { h: [345, 14], s: [0.55, 1], v: [0.4, 1] },
-  kim: { h: [27, 42], s: [0.6, 1], v: [0.5, 1] },
+  // The staff head is the robe's gold: [weapon] drops it.
+  kim: { h: [27, 42], s: [0.6, 1], v: [0.5, 1], weapon: { R: 3, minShare: 0.05, front: 0.28, top: 0.8, back: 0.48 } },
   moc: { h: [42, 125], s: [0.12, 0.85], v: [0.1, 0.72] },
   // White robe; pale skin is a warm near-white, kept out by [not].
-  thuy: { h: [0, 360], s: [0, 0.14], v: [0.72, 1], not: { h: [0, 70], s: [0.04, 1], v: [0, 1] } },
+  // The steel blade is the robe's white: [weapon] drops it.
+  thuy: { h: [0, 360], s: [0, 0.14], v: [0.72, 1], not: { h: [0, 70], s: [0.04, 1], v: [0, 1] }, weapon: { R: 1, minShare: 0.01, front: 0.45, elong: 6.5 } },
   tho: { h: [36, 62], s: [0.35, 1], v: [0.45, 1] },
 };
 
@@ -96,6 +102,56 @@ function hsv(r, g, b) {
 
 const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 
+/// Clears, cell by cell, the parts of a robe mask ([on], 1 = robe) that are
+/// the weapon in the robe's colour: parts (pixels within [w.R] of each
+/// other) too small next to the cell's biggest ([w.minShare]), centred far
+/// in front of the body ([w.front], share of [bodyH] right of the anchor),
+/// behind it ([w.back]), above the head ([w.top]), or long and thin like a
+/// blade ([w.elong]: long/short axis; a little less far from the body).
+function dropWeapon(on, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
+  const lab = new Int32Array(W * H).fill(-1);
+  const keep = new Uint8Array(W * H);
+  const R = w.R || 2;
+  for (let y0 = 0; y0 + cellH <= H; y0 += cellH) for (let x0 = 0; x0 + cellW <= W; x0 += cellW) {
+    const parts = [];
+    for (let y = y0; y < y0 + cellH; y++) for (let x = x0; x < x0 + cellW; x++) {
+      const p = y * W + x;
+      if (!on[p] || lab[p] >= 0) continue;
+      const px = [p];
+      lab[p] = parts.length;
+      for (let k = 0; k < px.length; k++) {
+        const qx = px[k] % W, qy = (px[k] / W) | 0;
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+          const xx = qx + dx, yy = qy + dy;
+          if (xx < x0 || yy < y0 || xx >= x0 + cellW || yy >= y0 + cellH) continue;
+          const n = yy * W + xx;
+          if (on[n] && lab[n] < 0) { lab[n] = parts.length; px.push(n); }
+        }
+      }
+      parts.push(px);
+    }
+    const big = Math.max(0, ...parts.map((c) => c.length));
+    for (const c of parts) {
+      if (c.length < big * (w.minShare || 0)) continue;
+      let sx = 0, sy = 0;
+      for (const p of c) { sx += p % W; sy += (p / W) | 0; }
+      const mx = sx / c.length, my = sy / c.length;
+      let a = 0, b = 0, d = 0;
+      for (const p of c) { const dx = (p % W) - mx, dy = ((p / W) | 0) - my; a += dx * dx; b += dy * dy; d += dx * dy; }
+      a /= c.length; b /= c.length; d /= c.length;
+      const half = (a + b) / 2, root = Math.sqrt(Math.max(0, half * half - (a * b - d * d)));
+      const el = Math.sqrt((half + root) / Math.max(half - root, 0.25));
+      const fx = (mx - x0 - anchorX) / bodyH, up = (y0 + baseY - my) / bodyH;
+      if (w.front != null && fx > w.front) continue;
+      if (w.back != null && fx < -w.back) continue;
+      if (w.top != null && up > w.top) continue;
+      if (w.elong != null && (el > w.elong || (el > w.elong * 0.77 && Math.abs(fx) > 0.35))) continue;
+      for (const p of c) keep[p] = 1;
+    }
+  }
+  return keep;
+}
+
 /// The robe mask of a finished sheet: grey = the pixel's luminance, alpha =
 /// robe or not; and the median robe luminance, which the game maps to the
 /// outfit's colour.
@@ -120,6 +176,17 @@ async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
     out[i] = out[i + 1] = out[i + 2] = l;
     out[i + 3] = data[i + 3];
     lums.push(l);
+  }
+  if (rule.weapon) {
+    const on = new Uint8Array(info.width * info.height);
+    for (let p = 0; p < on.length; p++) on[p] = out[p * 4 + 3] >= 128 ? 1 : 0;
+    const keep = dropWeapon(on, info.width, info.height, rule.weapon, cellW, cellH, anchorX, baseY, bodyH);
+    lums.length = 0;
+    for (let p = 0; p < on.length; p++) {
+      if (!out[p * 4 + 3]) continue;
+      if (keep[p]) lums.push(out[p * 4]);
+      else out.fill(0, p * 4, p * 4 + 4);
+    }
   }
   lums.sort((a, b) => a - b);
   return { mask: await sharp(out, { raw: info }).png().toBuffer(), robeL: lums.length ? lums[lums.length >> 1] : 128, share: lums.length };
@@ -220,7 +287,9 @@ async function cut(name) {
   });
 
   const idle = frames.filter((f) => f.row === 0).map((f) => f.y1 - f.y0).sort((a, b) => a - b);
-  const scale = (BODY_H * (TALL_EXTRA[name] || 1)) / idle[idle.length >> 1];
+  // An _act sheet has no idle row: its lowest cast pose (the upright one)
+  // stands for it.
+  const scale = (BODY_H * (TALL_EXTRA[name] || 1)) / (name.endsWith('_act') ? idle[0] : idle[idle.length >> 1]);
   // Cell size from the widest reach either side of the anchor and the tallest frame.
   let left = 0, right = 0, up = 0;
   for (const f of frames) {
@@ -245,7 +314,10 @@ async function cut(name) {
   const png = await sheet.png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
   const { mask, robeL, share } = await robeMask(png, name, cellW, cellH, anchorX, baseY, BODY_H * (TALL_EXTRA[name] || 1));
-  await sharp(mask).webp({ quality: 80, alphaQuality: 80 }).toFile(path.join(outDir, name + '_robe.webp'));
+  // At half size: a soft colour wash needs no detail, and it is a quarter
+  // of the sheet's memory on the phone (the game scales it back up).
+  await sharp(mask).resize(Math.ceil(cellW * COLS / 2), Math.ceil(cellH * ROWS.length / 2)).webp({ quality: 80, alphaQuality: 80 })
+    .toFile(path.join(outDir, name + '_robe.webp'));
   const meta = { cellW, cellH, anchorX, baseY, bodyH: BODY_H, cols: COLS, rows: ROWS, robeL };
   fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(meta));
   if (preview) {
@@ -268,7 +340,7 @@ async function cut(name) {
 (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
-    const m = /^(hero_[a-z]+_[mf](?:_gold)?(?:_ride)?)\.png$/.exec(f);
+    const m = /^(hero_[a-z]+_[mf](?:_gold)?(?:_ride|_act)?)\.png$/.exec(f);
     if (!m || (only && !only.split(',').includes(m[1]))) continue;
     try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
   }
