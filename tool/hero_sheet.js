@@ -69,7 +69,7 @@ function keyBackground(data, w, h) {
 const ROBE = {
   hoa: { h: [345, 14], s: [0.55, 1], v: [0.4, 1] },
   // The staff head is the robe's gold: [weapon] drops it.
-  kim: { h: [27, 42], s: [0.6, 1], v: [0.5, 1], weapon: { R: 3, minShare: 0.05, front: 0.28, top: 0.8, back: 0.48 } },
+  kim: { h: [27, 42], s: [0.6, 1], v: [0.5, 1], weapon: { R: 3, minShare: 0.05, front: 0.28, top: 0.8, back: 0.48, darkL: 132 } },
   moc: { h: [42, 125], s: [0.12, 0.85], v: [0.1, 0.72] },
   // White robe; pale skin is a warm near-white, kept out by [not].
   // The steel blade is the robe's white: [weapon] drops it.
@@ -107,8 +107,9 @@ const inRange = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 /// other) too small next to the cell's biggest ([w.minShare]), centred far
 /// in front of the body ([w.front], share of [bodyH] right of the anchor),
 /// behind it ([w.back]), above the head ([w.top]), or long and thin like a
-/// blade ([w.elong]: long/short axis; a little less far from the body).
-function dropWeapon(on, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
+/// blade ([w.elong]: long/short axis; a little less far from the body), or
+/// darker on average than [w.darkL] (Kim's gold staff head, in any pose).
+function dropWeapon(on, lum, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
   const lab = new Int32Array(W * H).fill(-1);
   const keep = new Uint8Array(W * H);
   const R = w.R || 2;
@@ -134,7 +135,9 @@ function dropWeapon(on, W, H, w, cellW, cellH, anchorX, baseY, bodyH) {
     for (const c of parts) {
       if (c.length < big * (w.minShare || 0)) continue;
       let sx = 0, sy = 0;
-      for (const p of c) { sx += p % W; sy += (p / W) | 0; }
+      let sl = 0;
+      for (const p of c) { sx += p % W; sy += (p / W) | 0; sl += lum[p]; }
+      if (w.darkL != null && sl / c.length < w.darkL) continue;
       const mx = sx / c.length, my = sy / c.length;
       let a = 0, b = 0, d = 0;
       for (const p of c) { const dx = (p % W) - mx, dy = ((p / W) | 0) - my; a += dx * dx; b += dy * dy; d += dx * dy; }
@@ -180,7 +183,9 @@ async function robeMask(png, name, cellW, cellH, anchorX, baseY, bodyH) {
   if (rule.weapon) {
     const on = new Uint8Array(info.width * info.height);
     for (let p = 0; p < on.length; p++) on[p] = out[p * 4 + 3] >= 128 ? 1 : 0;
-    const keep = dropWeapon(on, info.width, info.height, rule.weapon, cellW, cellH, anchorX, baseY, bodyH);
+    const lum = new Uint8Array(on.length);
+    for (let p = 0; p < on.length; p++) lum[p] = out[p * 4];
+    const keep = dropWeapon(on, lum, info.width, info.height, rule.weapon, cellW, cellH, anchorX, baseY, bodyH);
     lums.length = 0;
     for (let p = 0; p < on.length; p++) {
       if (!out[p * 4 + 3]) continue;
