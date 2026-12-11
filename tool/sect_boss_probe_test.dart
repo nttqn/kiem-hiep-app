@@ -1,13 +1,14 @@
 // Boss damage by sect: the same geared cs6 lv99 hero of every sect hits the
 // Boss Thế Giới for its 60 s, with each bí kíp school at 5 and each lưu phái,
 // and duels Tâm Ma floors. Run with:
-//   flutter test tool/sect_boss_probe_test.dart [--dart-define=MODE=wb|tm]
+//   flutter test tool/sect_boss_probe_test.dart [--dart-define=MODE=wb|gb|tm|stats]
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kiem_hiep/core/arena.dart';
 import 'package:kiem_hiep/core/companions.dart';
 import 'package:kiem_hiep/core/content.dart';
+import 'package:kiem_hiep/core/gold_boss.dart';
 import 'package:kiem_hiep/core/gold_sets.dart';
 import 'package:kiem_hiep/core/hanh.dart';
 import 'package:kiem_hiep/core/items.dart';
@@ -24,6 +25,10 @@ const _hug = String.fromEnvironment('HUG') == '1';
 const _mode = String.fromEnvironment('MODE', defaultValue: 'wb');
 
 const _end = String.fromEnvironment('END') == '1';
+
+/// REAL=1: the run's stats set to a top player's of 2026-12 (leaderboard
+/// st: atk ~110k, crit 60 %, crit dmg ×10, HP 220k) for every sect.
+const _real = String.fromEnvironment('REAL') == '1';
 
 double dotTotal = 0;
 
@@ -61,11 +66,21 @@ HeroData endHero(Hanh hanh, {ManualKind? school, int branch = -1}) {
   return h;
 }
 
-double wbRun(HeroData h, int seed) {
+/// One run at Boss Thế Giới, or with [gold] (0..4, goldBossCycle) at that
+/// Boss Hoàng Kim.
+double wbRun(HeroData h, int seed, {int gold = -1}) {
   h.hpPots = 999;
   h.mpPots = 999;
-  final d = worldBossDef(DateTime.utc(2026, 11, 13 + seed));
+  final d = gold >= 0 ? goldBossDef(DateTime.utc(2026, 11, 30 + gold, 5)) : worldBossDef(DateTime.utc(2026, 11, 13 + seed));
   final w = World.dungeon(h, d, seed: seed)..auto = true;
+  if (_real) {
+    h.stats
+      ..atk = 110000
+      ..crit = 0.6
+      ..critDmg = 10
+      ..maxHp = 220000;
+    w.player.hp = h.stats.maxHp;
+  }
   while (!w.finished && w.time < d.timeLimit + 5) {
     final b = w.boss;
     if (_hug && b != null) {
@@ -121,6 +136,24 @@ void main() {
         log('${hanh.name} power ${h.power} = atkEff*4 ${(atkEff * 4).round()} + tough ${tough.round()} | '
             'atk ${s.atk.round()} crit ${f(s.crit)} cd ${f(s.critDmg)} aspd ${f(s.aspd)} skill ${f(s.skillDmg)} '
             'dot ${f(s.dotPct)} hp ${s.maxHp.round()} def ${s.def.round()} dodge ${f(s.dodge)} | over crit ${f(s.overCrit)} dodge ${f(s.overDodge)} aspd ${f(s.overAspd)}');
+      }
+      return;
+    }
+    if (_mode == 'gb') {
+      // Boss Hoàng Kim: damage per lực chiến of every sect at each of the
+      // five bosses (the sect a boss favours gets khắc +25%).
+      log('sect power | ' + [for (final id in goldBossCycle) mobById[id]!.hanh.name].join(' | ') + ' (dmg/power)');
+      for (final hanh in Hanh.values) {
+        final power = endHero(hanh, school: ManualKind.power, branch: 0).power;
+        final row = <String>[];
+        for (var g = 0; g < goldBossCycle.length; g++) {
+          var sum = 0.0;
+          for (final seed in [1, 2, 3]) {
+            sum += wbRun(endHero(hanh, school: ManualKind.power, branch: 0), seed, gold: g);
+          }
+          row.add(_real ? '${(sum / 3 / 1e9).toStringAsFixed(1)}B' : (sum / 3 / power).round().toString());
+        }
+        log('${hanh.name} $power | ${row.join(' | ')}');
       }
       return;
     }
