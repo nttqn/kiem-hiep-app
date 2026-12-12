@@ -1,0 +1,11 @@
+[
+  {"id": "s1", "scene": "clip:a_fire", "say": "Kiếm Hiệp Ngũ Hành, phiên bản mới, diện mạo hoàn toàn mới!", "sub": "Kiếm Hiệp Ngũ Hành 1.33\nDiện mạo hoàn toàn mới"},
+  {"id": "s2", "scene": "clip:b_kim,c_thuy,d_tho", "say": "Nhân vật nam nữ của cả năm môn phái đều được vẽ lại, từ dáng chạy đến từng chiêu thức.", "sub": "Nhân vật 5 môn phái vẽ mới\nTừ dáng chạy đến chiêu thức"},
+  {"id": "s3", "scene": "card:heroes", "say": "Mặc đủ bảy món Hoàng Kim, khoác ngay giáp vàng của riêng môn phái mình.", "sub": "Đủ 7 món Hoàng Kim\nKhoác giáp vàng của phái"},
+  {"id": "s4", "scene": "card:bosses", "say": "Hai mươi mốt boss vẽ mới, uy phong hơn hẳn.", "sub": "21 boss vẽ mới"},
+  {"id": "s5", "scene": "clip:e_dragon,g_gold", "say": "Boss Thế Giới, Boss Hoàng Kim, mỗi ngày một trận, đua top cùng cả server.", "sub": "Boss Thế Giới · Boss Hoàng Kim\nĐua top toàn server"},
+  {"id": "s6", "scene": "card:dragons", "say": "Sáu linh thú vẽ mới, mỗi lần tiến hóa là một dáng khác.", "sub": "6 linh thú vẽ mới\nMỗi lần tiến hóa một dáng"},
+  {"id": "s7", "scene": "card:mounts+clip:h_mount", "at": [0.5], "say": "Thú cưỡi cũng có hình mới, to hơn, rõ hơn trong trận.", "sub": "Thú cưỡi vẽ mới\nTo hơn, rõ hơn"},
+  {"id": "s8", "scene": "clip:j_moc", "slow": true, "say": "Phái Độc góp ý, có ngay: Bạo Vũ Lê Hoa giờ nổ tại mục tiêu, không cần áp sát.", "sub": "Bách Độc Môn: Bạo Vũ Lê Hoa\nnổ ngay tại mục tiêu"},
+  {"id": "s9", "scene": "end", "say": "Cập nhật Kiếm Hiệp Ngũ Hành ngay hôm nay, chơi miễn phí, không cần mạng!", "sub": ""}
+]
