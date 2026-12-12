@@ -61,7 +61,7 @@ class PillDef {
 /// once the 30 Tẩy Tủy Đan were eaten; players had nothing to make).
 const int herbSplitYield = 3;
 
-/// Gold one herb of [tier] sells for at hero [heroLevel] (1.32.2: players
+/// Gold one herb of [tier] sells for at hero [heroLevel] (1.33.0: players
 /// split Huyết Sâm into millions of Cam Thảo that had no use, and the
 /// manor fields went idle). Each tier is worth four of the one below, so
 /// splitting before selling always loses; rebirths add on in HeroData.

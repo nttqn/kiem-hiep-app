@@ -56,14 +56,62 @@ Game miễn phí, có quảng cáo. Phần lớn quảng cáo do bạn tự ch�
 
 Hỗ trợ: trungsmail@gmail.com
 
+## Có gì mới (bản 1.33.0, ≤ 500 ký tự)
+1.33.0
+🎨 Thay áo toàn bộ hình ảnh trong trận:
+🥋 Nhân vật nam nữ 5 phái vẽ mới: đứng, chạy, đánh, tung chiêu, cưỡi thú; hiệp khách cũng vậy.
+👑 Mặc đủ 7 món Hoàng Kim là khoác giáp vàng riêng của phái.
+👹 21 boss vẽ mới, gồm Boss Thế Giới, Boss Hoàng Kim, Hung Thú.
+🐉 6 linh thú vẽ mới, mỗi lần tiến hóa một dáng khác.
+🐎 Thú cưỡi và ngoại hình vẽ mới, to hơn.
+☠️ Số sát thương độc màu xanh, bỏng màu cam, to và rõ.
+💊 Luyện đan: bán dược liệu dư lấy vàng.
+✨ Biểu tượng game mới.
+
+## What's new (1.33.0, en-US)
+1.33.0
+🎨 A whole new look in battle:
+🥋 Heroes of all 5 sects redrawn: run, strike, cast and ride. Companions too.
+👑 Wear all 7 Golden pieces for your sect's own golden armour.
+👹 21 bosses redrawn, World Bosses, Golden Bosses and Ancient Beasts included.
+🐉 6 spirit beasts redrawn, with a new form for each evolution.
+🐎 Mounts and their skins redrawn, and bigger.
+☠️ Poison damage shows in green, burns in orange, large and clear.
+💊 Alchemy: sell spare herbs for gold.
+✨ New game icon.
+
+## 更新內容（1.33.0，zh-TW）
+1.33.0
+🎨 戰鬥畫面全面換新：
+🥋 五大門派男女角色全新繪製：奔跑、攻擊、施展招式、騎乘；俠客也一樣。
+👑 穿齊 7 件黃金套裝，即披上門派專屬金甲。
+👹 21 位首領全新繪製，包括世界首領、黃金首領與凶獸。
+🐉 6 隻靈獸全新繪製，每次進化都有不同樣貌。
+🐎 坐騎與坐騎外觀全新繪製，體型更大。
+☠️ 毒傷數字為綠色、灼燒為橙色，更大更清楚。
+💊 煉丹：多餘藥材可賣出換金。
+✨ 全新遊戲圖示。
+
+## 업데이트 내용 (1.33.0, ko-KR)
+1.33.0
+🎨 전투 화면이 완전히 새로워졌습니다.
+🥋 5대 문파 남녀 캐릭터를 새로 그림: 달리기, 공격, 초식, 탈것 탑승. 협객도 동일.
+👑 황금 세트 7부위를 모두 입으면 문파 전용 황금 갑옷 착용.
+👹 월드 보스, 황금 보스, 흉수를 포함한 보스 21종을 새로 그림.
+🐉 영수 6종을 새로 그림, 진화할 때마다 다른 모습.
+🐎 탈것과 탈것 외형을 새로 그리고 더 크게 표시.
+☠️ 중독 피해는 초록색, 화상은 주황색으로 크고 또렷하게 표시.
+💊 연단: 남는 약재를 금으로 판매.
+✨ 새 게임 아이콘.
+
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
 1.32.2
 🐎 Thú cưỡi Thăng sao ★1-5 bằng Mã Hồn; Chuồng thú cộng chỉ số mọi thú đã có.
 ⏩ Quét ải 3★ (10 lần/ngày), Ác Mộng 3★; Tâm Ma quét tầng có bóng ≤ 70% lực chiến.
 ✨ Ấn pháp chiêu lớn dần theo cấp, tên chiêu trên đầu, tia đánh màu phái.
 🐉 Thú cưng tiến hóa đổi màu theo hình vẽ.
-💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70); tách, bán dược liệu lấy vàng.
-📱 Tự đánh, Treo máy chạy khi chia đôi màn hình.
+💊 Đại Song Bội Đan, Đại Hoàn Đan (cấp 70) dùng Huyết Sâm; tách dược liệu.
+📱 Tự đánh, Treo máy chạy tiếp khi chia đôi màn hình.
 🔔 Báo đồ tự bán lên trên, không che nút.
 🛕 Hộ Pháp Đường: Kim Chung Tráo −15% hồi chiêu.
 
@@ -73,9 +121,9 @@ Hỗ trợ: trungsmail@gmail.com
 ⏩ Sweep 3★ dungeons (10/day) and Nightmares; Inner Demon sweeps floors ≤ 70% of your power.
 ✨ Skill seals grow with level, names overhead, sect-coloured hits.
 🐉 Evolved pets wear their painted colours.
-💊 Great Double & Great Restoration Pills (lv 70); split or sell herbs for gold.
+💊 Great Double and Great Restoration Pills (lv 70); herbs can be split.
 📱 Auto-fight and AFK keep going in split screen.
-🔔 Auto-sell note moved up.
+🔔 Auto-sell note moved to the top.
 🛕 Dharma Guard Hall: Golden Bell Shield −15% cooldown.
 
 ## 更新內容（1.32.2，zh-TW）
@@ -84,7 +132,7 @@ Hỗ trợ: trungsmail@gmail.com
 ⏩ 掃蕩：三星關卡（每日 10 次）與三星噩夢可直接領獎；心魔可快速掃蕩戰力 ≤ 70% 的所有樓層。
 ✨ 招式：腳下法印隨招式等級變大，大招名稱顯示於頭上，命中光效採門派顏色。
 🐉 進化寵物換上立繪配色，附光環與光點。
-💊 新增大雙倍丹、大還丹（70 級），使用血參；藥材可分解，多餘藥材可賣出換金。
+💊 新增大雙倍丹、大還丹（70 級），使用血參；藥材可分解為低階藥材。
 📱 分割畫面、浮動視窗時自動戰鬥與掛機會繼續，省電模式也一樣。
 🔔 自動賣出通知移到畫面上方，不再遮住按鈕，可在設定中關閉。
 🛡️ 黃金首領加強阻擋修改數值的角色。
@@ -96,7 +144,7 @@ Hỗ trợ: trungsmail@gmail.com
 ⏩ 소탕: 3성 관문(하루 10회)과 3성 악몽은 바로 보상 획득, 심마는 내 전투력 70% 이하 층을 한 번에 빠른 소탕.
 ✨ 초식: 발밑 법인이 초식 레벨에 따라 커지고, 큰 초식 이름이 머리 위에 표시, 타격 효과는 문파 색.
 🐉 진화한 펫이 일러스트 색으로 바뀌고 오라와 빛 입자 추가.
-💊 대쌍배단, 대환단(70레벨) 추가, 혈삼 사용. 약재 분해, 남는 약재는 금으로 판매.
+💊 대쌍배단, 대환단(70레벨) 추가, 혈삼 사용. 약재를 하위 약재로 분해 가능.
 📱 화면 분할·플로팅 창에서도 자동 전투와 방치가 계속 진행, 절전 모드에서도 동일.
 🔔 자동 판매 알림이 화면 위쪽으로 이동해 버튼을 가리지 않음, 설정에서 끌 수 있음.
 🛡️ 황금 보스에서 능력치 조작 캐릭터 추가 차단.

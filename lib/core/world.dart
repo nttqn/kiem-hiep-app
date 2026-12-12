@@ -358,7 +358,7 @@ class FloatText {
   /// Damage-over-time ticks and EXP: printed small to cut clutter.
   final bool small;
 
-  /// A poison or burn tick (1.32.2: players could not see them among the
+  /// A poison or burn tick (1.33.0: players could not see them among the
   /// hits, crit ticks were yellow like any crit): printed a bit larger
   /// than EXP, always in the poison or fire colour.
   final bool dot;
