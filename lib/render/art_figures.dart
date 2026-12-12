@@ -551,7 +551,7 @@ void drawMob(Canvas c, MobDef d,
   final sheet = chibi && d.boss ? BossSprites.of(d) : null;
   if (sheet != null) {
     // A painted boss (tool/pet_sheet.js) where there is one.
-    final (tall, lift) = BossSprites.fit(d);
+    final (tall, lift) = BossSprites.fit(d, moving: moving && attack <= 0);
     sheet.draw(c, tall, lift, walk: walk, moving: moving, attack: attack, t: t);
     return;
   }

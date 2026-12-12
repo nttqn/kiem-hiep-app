@@ -26,12 +26,16 @@ import 'art_weather.dart';
 import 'art_scenery.dart';
 import 'hero_sprites.dart';
 import 'mob_sprites.dart';
+import 'pet_sprites.dart' show BossSprites;
 import 'prop_sprites.dart';
 import 'quality.dart';
 import 'vfx.dart';
 
 /// Rough head height of each body plan, for bars and labels.
-double mobTop(MobDef d) => switch (d.body) {
+double mobTop(MobDef d) {
+  // A painted boss is as tall as its sheet is drawn.
+  if (BossSprites.of(d) != null) return (BossSprites.fit(d).$1 + 2) * d.size;
+  return switch (d.body) {
       Body.quad => 42,
       Body.human => 70,
       Body.serpent => 36,
@@ -40,6 +44,7 @@ double mobTop(MobDef d) => switch (d.body) {
       Body.brute => 72,
     } *
     d.size;
+}
 
 /// Whether another player's copy wears Bộ ★10, read once from their board
 /// look and remembered.

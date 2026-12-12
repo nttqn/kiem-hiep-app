@@ -110,11 +110,11 @@ class BossSprites {
   static String key(MobDef d) => 'boss_${d.id}';
 
   /// Standing height in drawMob's units (before [MobDef.size]), and how far
-  /// above the ground the lowest point floats.
-  static (double, double) fit(MobDef d) => switch (d.body) {
-        Body.human => (68, 0),
+  /// above the ground the lowest point floats (a dragon [moving] flies).
+  static (double, double) fit(MobDef d, {bool moving = false}) => switch (d.body) {
+        Body.human => (76, 0),
         Body.brute => (74, 0),
-        Body.serpent => (62, 0),
+        Body.serpent => (68, moving && d.variant == 'dragon' ? 8 : 0),
         Body.quad => (52, 0),
         _ => (46, 0),
       };
