@@ -1809,7 +1809,7 @@ void drawPetChibi(Canvas c, String look,
   final sheet = PetSprites.of(look, stage);
   if (sheet != null) {
     // A painted sheet (tool/pet_sheet.js) where there is one.
-    final (h, lift) = PetSprites.fit(look, moving: moving && attack <= 0);
+    final (h, lift) = PetSprites.fit(look, moving: moving && attack <= 0, stage: stage);
     sheet.draw(c, h, lift, walk: walk, moving: moving, attack: attack, t: t);
   } else {
   switch (look) {

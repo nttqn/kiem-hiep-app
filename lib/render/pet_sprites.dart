@@ -21,6 +21,9 @@ class SheetCache {
 
   final Map<String, PetSheet?> _cache = {};
   final Map<String, int> _used = {};
+
+  /// Keys that turned out to have no sheet.
+  final Set<String> missing = {};
   final Stopwatch _clock = Stopwatch()..start();
   int _nextSweep = 0;
 
@@ -60,14 +63,16 @@ class SheetCache {
       final data = await rootBundle.load('$dir/$k.webp');
       final codec = await instantiateImageCodec(Uint8List.sublistView(data));
       _cache[k] = PetSheet((await codec.getNextFrame()).image, meta);
-    } catch (_) {}
+    } catch (_) {
+      missing.add(k);
+    }
   }
 }
 
 /// A pet drawn from a painted sprite sheet
 /// (`assets/art/pet/beast_<look>[_<stage>]`) instead of code. An evolution
-/// looks for its own sheet; without one it keeps the code drawing (its
-/// colours are its own).
+/// looks for its own sheet; the second without one borrows the first's,
+/// any other keeps the code drawing (its colours are its own).
 class PetSprites {
   PetSprites._();
 
@@ -81,16 +86,22 @@ class PetSprites {
   /// Standing height in the pet's own drawing units (as the code pets are
   /// drawn, before the world's scale), and how far above the ground its
   /// lowest point floats (the crane stands, and flies when [moving]).
-  static (double, double) fit(String look, {bool moving = false}) => switch (look) {
+  static (double, double) fit(String look, {bool moving = false, int stage = 0}) => switch (look) {
         'crane' => (58, moving ? 10 : 0),
-        'dragon' => (54, 8),
+        // Ngân Long is drawn on four legs; the small one floats.
+        'dragon' => (54, stage == 0 ? 8 : 0),
         'turtle' => (38, 0),
         'kylin' => (50, 0),
         _ => (48, 0),
       };
 
   /// The sheet to draw [look] at [stage] with, or null.
-  static PetSheet? of(String look, int stage) => off ? null : _sheets.of(key(look, stage));
+  static PetSheet? of(String look, int stage) {
+    if (off) return null;
+    final k = key(look, stage);
+    if (stage > 1 && _sheets.missing.contains(k)) return _sheets.of(key(look, stage - 1));
+    return _sheets.of(k);
+  }
 
   /// Loads a sheet now (tools and tests).
   static Future<void> preload(String look, int stage) => _sheets.load(key(look, stage));
