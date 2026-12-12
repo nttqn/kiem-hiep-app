@@ -1207,6 +1207,17 @@ class World {
     mobs.add(m);
   }
 
+  /// The bosses this land or fight will bring, their art to be read first.
+  List<MobDef> get bossesToCome {
+    final d = dungeon;
+    if (d == null) return [?mobById[map.boss]];
+    if (d.isFair) return [for (final id in lkWeekOf(d.fair).bosses) ?mobById[id]];
+    if (d.isWorldBoss) return [?mobById[d.worldBoss]];
+    if (d.isBeast) return [?mobById[beastOfWeekNamed(d.beastName).base]];
+    if (d.isArena || d.isDummy || !d.boss) return const [];
+    return [?mobById[map.boss]];
+  }
+
   void _spawnBoss() {
     final def = mobById[map.boss]!;
     final m = Mob(_uid++, def, map.maxLv, width - 320, height / 2);

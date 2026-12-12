@@ -555,6 +555,7 @@ void drawMob(Canvas c, MobDef d,
     sheet.draw(c, tall, lift, walk: walk, moving: moving, attack: attack, t: t);
     return;
   }
+  if (chibi && d.boss && BossSprites.loading(d)) return;
   switch (d.body) {
     case Body.quad:
       if (chibi) {

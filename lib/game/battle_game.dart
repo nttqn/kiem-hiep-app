@@ -6,6 +6,8 @@ import '../core/world.dart';
 import '../render/ground_tex.dart';
 import '../render/quality.dart';
 import '../render/hero_sprites.dart';
+import '../render/mount_sprites.dart';
+import '../render/pet_sprites.dart';
 import '../render/vfx.dart';
 import '../render/world_renderer.dart';
 
@@ -73,11 +75,16 @@ class BattleGame extends Game {
   /// own effects under a captured video.
   static bool debugLogSfx = false;
 
-  /// The painted ground is read before the first frame.
+  /// The painted ground, and the sheets of the hero, the mount, the pet and
+  /// the bosses to come, are read before the first frame: read when first
+  /// drawn, a boss made its entrance a beat late.
   @override
   Future<void> onLoad() => Future.wait([
         GroundTex.load(world.scenery.theme),
         HeroSprites.load(world.hero.hanh, world.hero.female),
+        if (world.hero.ridingMount case final m?) MountSprites.preload(m),
+        if (world.pet case final p?) PetSprites.preload(p.def.look, p.stage),
+        for (final d in world.bossesToCome) BossSprites.preload(d),
       ]);
 
   double _clock = 0;

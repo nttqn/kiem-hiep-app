@@ -40,6 +40,10 @@ class SheetCache {
     return s;
   }
 
+  /// Whether [k]'s sheet is on its way: better nothing for those few
+  /// frames than a flash of the code drawing.
+  bool pending(String k) => _cache.containsKey(k) && _cache[k] == null && !missing.contains(k);
+
   void _sweep() {
     final now = _clock.elapsedMilliseconds;
     if (now < _nextSweep) return;
@@ -103,7 +107,10 @@ class PetSprites {
     return _sheets.of(k);
   }
 
-  /// Loads a sheet now (tools and tests).
+  /// After [of] gave null: the sheet is still loading.
+  static bool loading(String look, int stage) => !off && _sheets.pending(key(look, stage));
+
+  /// Loads a sheet now (before a battle, tools and tests).
   static Future<void> preload(String look, int stage) => _sheets.load(key(look, stage));
 }
 
@@ -132,7 +139,10 @@ class BossSprites {
 
   static PetSheet? of(MobDef d) => off || !d.boss || d.id == 'rival' || d.id == 'mocnhan' ? null : _sheets.of(key(d));
 
-  /// Loads a sheet now (tools and tests).
+  /// After [of] gave null: the sheet is still loading.
+  static bool loading(MobDef d) => !off && _sheets.pending(key(d));
+
+  /// Loads a sheet now (before a battle, tools and tests).
   static Future<void> preload(MobDef d) => _sheets.load(key(d));
 }
 

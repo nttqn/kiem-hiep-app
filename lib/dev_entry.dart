@@ -608,6 +608,10 @@ Future<void> main() async {
     // view=0|1|2 Tầm nhìn Gần/Vừa/Xa.
     final view = int.tryParse(q['view'] ?? '');
     if (view != null) viewSpan = ViewRange.spans[view.clamp(0, 2)];
+    // span=<units>: the height of the view (promo video: closer than the game).
+    viewSpan = double.tryParse(q['span'] ?? '') ?? viewSpan;
+    // off=<i,i>: skills auto-fight leaves alone.
+    h.autoCfg.skillsOff.addAll([for (final s in (q['off'] ?? '').split(',')) if (int.tryParse(s) != null) int.parse(s)]);
     // fat=<minutes> fought today (Mệt mỏi).
     final fat = int.tryParse(q['fat'] ?? '');
     if (fat != null) {
