@@ -366,7 +366,7 @@ class _HeroCardState extends State<_HeroCard> {
           children: [
             Text(tr('{slotLabel} · {rarityLabel} · cấp {level}', {'slotLabel': tr(it.slot.label), 'rarityLabel': it.rarityLabel, 'level': it.level}), style: body),
             if (it.golden && goldSetById[it.set] != null)
-              Text(tr('Bộ {p0}{p1}', {'p0': tr(goldSetById[it.set]!.name), 'p1': it.glow > 0 ? ' · Khai Quang ${it.glow}' : ''}),
+              Text(tr('Bộ {p0}{p1}', {'p0': tr(goldSetById[it.set]!.name), 'p1': it.glow > 0 ? ' · ${tr('Khai Quang')} ${it.glow}' : ''}),
                   style: small.copyWith(color: const Color(goldItemColor))),
             if (gems > 0) Text(tr('Đã khảm {gems} ngọc', {'gems': gems}), style: small),
           ],

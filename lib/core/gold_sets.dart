@@ -157,8 +157,9 @@ int goldBreakShards(Item it) {
   return n;
 }
 
-/// Shards for each Khai Quang level (to 1, 2… 5): 560 a piece, 3,920 a set.
-const goldGlowCost = [30, 60, 100, 150, 220];
+/// Shards for each Khai Quang level (to 1, 2… 10): levels 1-5 take 560 a
+/// piece (3,920 a set), 6-10 another 2,700 (18,900 a set).
+const goldGlowCost = [30, 60, 100, 150, 220, 300, 400, 520, 660, 820];
 
 /// Worn pieces per set id.
 Map<String, int> goldPieces(Iterable<Item> worn) {

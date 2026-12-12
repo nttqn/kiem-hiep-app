@@ -172,8 +172,8 @@ class _GoldTabState extends State<GoldTab> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-            tr('Khai Quang: chỉ số gốc +4% đến +24% (cấp 1-5). '
-            'Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).', {'goldPerfectCost': goldPerfectCost}),
+            tr('Khai Quang: chỉ số gốc +4% đến +44%, cấp 6-10 cần Chuyển sinh {p0}. '
+            'Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).', {'p0': glowHighRebirths, 'goldPerfectCost': goldPerfectCost}),
             style: small.copyWith(fontSize: 11)),
         const SizedBox(height: 4),
         if (worn.isNotEmpty)
@@ -199,7 +199,6 @@ class _GoldTabState extends State<GoldTab> {
 
   Widget _glowRow(Item it) {
     final block = h.glowBlock(it);
-    final maxed = it.glow >= maxGlow;
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(6),
@@ -210,11 +209,15 @@ class _GoldTabState extends State<GoldTab> {
           Row(
             children: [
               Expanded(
-                child: Text('${tr(it.title)} · Khai Quang ${it.glow}/$maxGlow',
+                child: Text('${tr(it.title)} · ${tr('Khai Quang')} ${it.glow}/$maxGlow',
                     style: bold.copyWith(fontSize: 12.5, color: _gold), maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
               LButton(
-                label: maxed ? tr('Tối đa') : 'Khai Quang · ${goldGlowCost[it.glow]}',
+                label: switch (block) {
+                  GlowBlock.maxed => tr('Tối đa'),
+                  GlowBlock.rebirth => tr('Cần Chuyển sinh {p0}', {'p0': glowHighRebirths}),
+                  _ => '${tr('Khai Quang')} · ${goldGlowCost[it.glow]}',
+                },
                 small: true,
                 color: const Color(0xFF8A6A1A),
                 enabled: block == null,
@@ -355,27 +358,37 @@ class _GoldTabState extends State<GoldTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(tr('Bộ {sName}', {'sName': tr(s.name)}), style: titleStyle(16, color: _gold)),
-        const SizedBox(height: 4),
-        for (final mark in goldSetMarks)
-          Text(
-            tr('{mark} món: {p0}'
-            '{p1}', {'mark': mark, 'p0': bonusText(s.bonusAt(mark)), 'p1': mark == 7 ? tr(' · đòn đánh thường có {p0}% tung {burst} '
-                '({p1}% công lực, hành {hanhLabel})', {'p0': (goldBurstChance * 100).round(), 'burst': s.burst, 'p1': (goldBurstPower * 100).round(), 'hanhLabel': tr(s.hanh.label)}) : ''}),
-            style: small.copyWith(fontSize: 11.5, color: worn >= mark ? _gold : creamDim),
-          ),
-        if (s.hanh == h.hanh) Text(goldOwnText(), style: small.copyWith(fontSize: 11.5, color: worn >= 7 ? _gold : creamDim)),
-        const SizedBox(height: 8),
-        Text(tr('Đúc món mới ở cấp {level} (Truyền thuyết, 3 lỗ khảm, chỉ số gốc cao hơn):', {'level': h.level}),
-            style: small.copyWith(color: cream)),
-        const SizedBox(height: 6),
+        // Scrolls as one: on a small phone the lines of the set left the forge
+        // buttons no room at all.
         Expanded(
-          child: GridView.count(
-            crossAxisCount: 4,
-            mainAxisSpacing: 6,
-            crossAxisSpacing: 6,
-            childAspectRatio: 2.3,
-            children: [for (final slot in Slot.values) _slotButton(slot)],
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              Text(tr('Bộ {sName}', {'sName': tr(s.name)}), style: titleStyle(16, color: _gold)),
+              const SizedBox(height: 4),
+              for (final mark in goldSetMarks)
+                Text(
+                  tr('{mark} món: {p0}'
+                  '{p1}', {'mark': mark, 'p0': bonusText(s.bonusAt(mark)), 'p1': mark == 7 ? tr(' · đòn đánh thường có {p0}% tung {burst} '
+                      '({p1}% công lực, hành {hanhLabel})', {'p0': (goldBurstChance * 100).round(), 'burst': s.burst, 'p1': (goldBurstPower * 100).round(), 'hanhLabel': tr(s.hanh.label)}) : ''}),
+                  style: small.copyWith(fontSize: 11.5, color: worn >= mark ? _gold : creamDim),
+                ),
+              if (s.hanh == h.hanh) Text(goldOwnText(), style: small.copyWith(fontSize: 11.5, color: worn >= 7 ? _gold : creamDim)),
+              const SizedBox(height: 8),
+              Text(tr('Đúc món mới ở cấp {level} (Truyền thuyết, 3 lỗ khảm, chỉ số gốc cao hơn):', {'level': h.level}),
+                  style: small.copyWith(color: cream)),
+              const SizedBox(height: 6),
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                crossAxisCount: 4,
+                mainAxisSpacing: 6,
+                crossAxisSpacing: 6,
+                childAspectRatio: 2.3,
+                children: [for (final slot in Slot.values) _slotButton(slot)],
+              ),
+            ],
           ),
         ),
         Text(

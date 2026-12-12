@@ -2779,7 +2779,7 @@
  "{goldShards} mảnh": "조각 {goldShards}",
  "{label}: +{n} {unit} cho đồ Hoàng Kim đang mặc, tốn {cost} Mảnh Hoàng Kim?": "{label}: 착용 중인 황금 장비에 +{n} {unit}, 황금 조각 {cost}개를 쓸까요?",
  "{label}: +{done} {unit}, tốn {spent} mảnh.": "{label}: +{done} {unit}, 조각 {spent}개 사용.",
- "Khai Quang: chỉ số gốc +4% đến +24% (cấp 1-5). Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "개광: 기본 능력치 +4%~+24% (1-5레벨). 정련: 부옵션 하나를 눌러 최대치로 올립니다 (조각 {goldPerfectCost}).",
+ "Khai Quang: chỉ số gốc +4% đến +44%, cấp 6-10 cần Chuyển sinh {p0}. Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "개광: 기본 능력치 +4%~+44%, 6-10레벨은 {p0}차 환생 필요. 정련: 부옵션 하나를 눌러 최대치로 올립니다 (조각 {goldPerfectCost}).",
  "Khai Quang tất cả": "모두 개광",
  "cấp Khai Quang": "개광 레벨",
  "Tinh Luyện tất cả": "모두 정련",

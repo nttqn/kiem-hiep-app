@@ -2779,7 +2779,7 @@
  "{goldShards} mảnh": "{goldShards} shards",
  "{label}: +{n} {unit} cho đồ Hoàng Kim đang mặc, tốn {cost} Mảnh Hoàng Kim?": "{label}: +{n} {unit} for your equipped Golden gear, costing {cost} Gold Shards?",
  "{label}: +{done} {unit}, tốn {spent} mảnh.": "{label}: +{done} {unit}, spent {spent} shards.",
- "Khai Quang: chỉ số gốc +4% đến +24% (cấp 1-5). Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "Consecrate: base stats +4% to +24% (levels 1-5). Refine: tap a sub-line to raise it to the max ({goldPerfectCost} shards).",
+ "Khai Quang: chỉ số gốc +4% đến +44%, cấp 6-10 cần Chuyển sinh {p0}. Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "Consecrate: base stats +4% to +44%, levels 6-10 need Rebirth {p0}. Refine: tap a sub-line to raise it to the max ({goldPerfectCost} shards).",
  "Khai Quang tất cả": "Consecrate all",
  "cấp Khai Quang": "Consecrate level",
  "Tinh Luyện tất cả": "Refine all",

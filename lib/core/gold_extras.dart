@@ -20,7 +20,7 @@ import 'i18n.dart';
 /// Shards to take one extra line of a Hoàng Kim piece to its best roll.
 const int goldPerfectCost = 40;
 
-enum GlowBlock { notGold, maxed, shards }
+enum GlowBlock { notGold, maxed, rebirth, shards }
 
 /// What Hoàng Kim Các sells for shards.
 enum GoldWareKind { stones, iron, gem, soulPill, pill }
@@ -47,9 +47,13 @@ const goldWares = <GoldWare>[
 extension GoldExtras on HeroData {
   // -------------------------------------------------------- Khai Quang
 
+  /// The highest Khai Quang level this hero can raise a piece to.
+  int get glowCap => rebirths >= glowHighRebirths ? maxGlow : glowLowMax;
+
   GlowBlock? glowBlock(Item it) {
     if (!it.golden) return GlowBlock.notGold;
     if (it.glow >= maxGlow) return GlowBlock.maxed;
+    if (it.glow >= glowCap) return GlowBlock.rebirth;
     if (goldShards < goldGlowCost[it.glow]) return GlowBlock.shards;
     return null;
   }
@@ -72,7 +76,7 @@ extension GoldExtras on HeroData {
     final lv = {for (final it in wornGold) it: it.glow};
     var left = goldShards, levels = 0;
     while (true) {
-      final open = lv.entries.where((e) => e.value < maxGlow).toList();
+      final open = lv.entries.where((e) => e.value < glowCap).toList();
       if (open.isEmpty) break;
       open.sort((a, b) => a.value.compareTo(b.value));
       final e = open.first;

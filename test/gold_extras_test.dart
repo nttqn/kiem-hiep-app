@@ -39,6 +39,28 @@ void main() {
     expect(h.power, greaterThan(before));
   });
 
+  test('Khai Quang 6-10 opens at the fourth rebirth, and breaking gives it all back', () {
+    expect(goldGlowCost.length, maxGlow);
+    for (var g = 1; g <= maxGlow; g++) {
+      expect(glowPct(g), greaterThan(glowPct(g - 1)));
+    }
+    final h = _hero()
+      ..rebirths = glowHighRebirths - 1
+      ..goldShards = 10000;
+    final it = _gold(h, Slot.weapon);
+    h.equip[Slot.weapon] = it;
+    expect(h.glowAll().$1, glowLowMax);
+    expect(it.glow, glowLowMax);
+    expect(h.glowBlock(it), GlowBlock.rebirth);
+    expect(h.glowUp(it), isFalse);
+    h.rebirths = glowHighRebirths;
+    expect(h.glowUp(it), isTrue);
+    expect(h.glowAll().$1, maxGlow - glowLowMax - 1);
+    expect(h.glowBlock(it), GlowBlock.maxed);
+    expect(goldBreakShards(it), 10000 - h.goldShards + goldPieceCost(Slot.weapon));
+    expect(_roundTrip(h).equip[Slot.weapon]!.glow, maxGlow);
+  });
+
   test('Khai Quang is for Hoàng Kim pieces only and needs shards', () {
     final h = _hero();
     final plain = makeItem(slot: Slot.weapon, level: 99, rarity: Rarity.legend, sect: h.sect, rng: math.Random(1));

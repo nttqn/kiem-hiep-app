@@ -240,9 +240,13 @@ double starMul(int star) =>
 double nextStarPct(int star) => star < starLowMax ? starBasePct : starHighPct;
 
 /// Khai Quang (1.9.0): a Hoàng Kim piece's base stats rise by these shares
-/// at levels 1-5, so its 2.1x over a common piece reaches 2.6x.
-const int maxGlow = 5;
-const _glowPct = [0.0, 0.04, 0.08, 0.13, 0.18, 0.24];
+/// at levels 1-5, so its 2.1x over a common piece reaches 2.6x. Levels 6-10
+/// add 4% each, for heroes of the [glowHighRebirths]th rebirth: top players
+/// had a whole set at 5 and nothing left to raise with their shards.
+const int maxGlow = 10;
+const int glowLowMax = 5;
+const int glowHighRebirths = 4;
+const _glowPct = [0.0, 0.04, 0.08, 0.13, 0.18, 0.24, 0.28, 0.32, 0.36, 0.40, 0.44];
 double glowPct(int glow) => _glowPct[glow.clamp(0, maxGlow)];
 
 /// The best an extra line of [s] can roll on a level-[l] item (1.2x the

@@ -2779,7 +2779,7 @@
  "{goldShards} mảnh": "{goldShards} 碎片",
  "{label}: +{n} {unit} cho đồ Hoàng Kim đang mặc, tốn {cost} Mảnh Hoàng Kim?": "{label}：為穿戴中的黃金裝備 +{n} {unit}，花費 {cost} 黃金碎片？",
  "{label}: +{done} {unit}, tốn {spent} mảnh.": "{label}：+{done} {unit}，花費 {spent} 碎片。",
- "Khai Quang: chỉ số gốc +4% đến +24% (cấp 1-5). Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "開光：基礎屬性 +4% 至 +24%（1-5 級）。精煉：點擊一條副詞條將其提升至上限（{goldPerfectCost} 碎片）。",
+ "Khai Quang: chỉ số gốc +4% đến +44%, cấp 6-10 cần Chuyển sinh {p0}. Tinh Luyện: chạm một dòng phụ để đưa lên mức tối đa ({goldPerfectCost} mảnh).": "開光：基礎屬性 +4% 至 +44%，6-10 級需轉生 {p0} 次。精煉：點擊一條副詞條將其提升至上限（{goldPerfectCost} 碎片）。",
  "Khai Quang tất cả": "全部開光",
  "cấp Khai Quang": "開光等級",
  "Tinh Luyện tất cả": "全部精煉",
