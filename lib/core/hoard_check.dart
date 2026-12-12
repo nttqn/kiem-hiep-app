@@ -41,10 +41,10 @@ const int hoardDivGoldPerHour = 3000000;
 /// Herbs of the top tier an hour of play may have brought at most, and a
 /// start besides. Selling herbs (1.33.0) made ~2 billion lượng at once for
 /// a top player (CôTấm, 2026-12-12: 180k Huyết Sâm after 503 h, ~360 an
-/// hour), which then counted as edited gold once spent on Thần binh. Sold
+/// hour; the fastest farmer seen gathers ~560), which then counted as edited gold once spent on Thần binh. Sold
 /// herbs are let through now, but only as many as play can gather.
 const int hoardHerbBase = 2000;
-const int hoardHerbPerHour = 600;
+const int hoardHerbPerHour = 800;
 
 /// Lượng from sold herbs the hoard check believes.
 int hoardHerbGold(HeroData h) => math.min(
