@@ -34,10 +34,10 @@ class PetSprites {
   /// lowest point floats.
   static (double, double) fit(String look) => switch (look) {
         'crane' => (58, 0),
-        'dragon' => (36, 6),
-        'turtle' => (28, 0),
-        'kylin' => (38, 0),
-        _ => (36, 0),
+        'dragon' => (44, 6),
+        'turtle' => (30, 0),
+        'kylin' => (50, 0),
+        _ => (48, 0),
       };
 
   /// The sheet to draw [look] at [stage] with, or null (no sheet, or still
@@ -93,12 +93,17 @@ class PetSheet {
         baseY = (m['baseY'] as num).toDouble(),
         height = (m['height'] as num).toDouble(),
         cols = (m['cols'] as num).toInt(),
-        rows = [for (final r in m['rows'] as List) r as String];
+        rows = [for (final r in m['rows'] as List) r as String],
+        idle = [for (final i in m['idle'] as List? ?? const [0, 1, 2, 3]) (i as num).toInt()];
 
   final Image image;
   final double cellW, cellH, anchorX, baseY, height;
   final int cols;
   final List<String> rows;
+
+  /// The order the standing frames are played in, four a second (a blink
+  /// drawn in two of the four would look sleepy played straight).
+  final List<int> idle;
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
 
   /// Draws the frame for this moment at the local origin, facing right,
@@ -117,7 +122,7 @@ class PetSheet {
       frame = (walk * 2.2 / (2 * math.pi) * cols).floor() % cols;
     } else {
       row = 'idle';
-      frame = (t * 4).floor() % cols;
+      frame = idle[(t * 4).floor() % idle.length];
     }
     final r = math.max(0, rows.indexOf(row));
     final s = tall / height;

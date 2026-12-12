@@ -27,6 +27,11 @@ const ROWS = ['idle', 'run', 'attack'];
 const COLS = 4;
 /// Height of a standing frame in the output, pixels.
 const HEIGHT_PX = 150;
+/// The order the standing frames are played in, four a second, where 0-3
+/// straight looks wrong (eyes shut in two of them, say).
+const IDLE = {
+  beast_tiger: [2, 2, 2, 3, 3, 3, 2, 2, 0], // a blink every two seconds
+};
 
 async function cut(name) {
   const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -87,7 +92,7 @@ async function cut(name) {
   const png = await sharp({ create: { width: cellW * COLS, height: cellH * ROWS.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(layers).png().toBuffer();
   await sharp(png).webp({ quality: 88, alphaQuality: 95 }).toFile(path.join(outDir, name + '.webp'));
-  fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify({ cellW, cellH, anchorX, baseY, cols: COLS, rows: ROWS, height: HEIGHT_PX }));
+  fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify({ cellW, cellH, anchorX, baseY, cols: COLS, rows: ROWS, height: HEIGHT_PX, idle: IDLE[name] || [0, 1, 2, 3] }));
   if (preview) {
     const lines = [];
     for (let r = 0; r < ROWS.length; r++) for (let c = 0; c < COLS; c++) {
