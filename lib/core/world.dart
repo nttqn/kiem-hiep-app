@@ -2783,6 +2783,44 @@ class World {
     ));
   }
 
+  /// Phi Đao Thuật's fan (after 1.34.0), one angle per missile: past about 150 only
+  /// the middle one of three still hit a lone target. The missile nearest the
+  /// middle goes for [t]; each other one takes a monster of its own inside
+  /// the fan (a little wider), else it closes in on [t] far enough to land.
+  /// Not in duels, whose rivals throw the plain fan.
+  List<double> _seekAngles(SkillDef s, Mob t, double ang) {
+    final p = player;
+    final fan = [for (var k = 0; k < s.count; k++) ang - s.spread / 2 + s.spread * k / (s.count - 1)];
+    final dt = math.max(1.0, _dist(p.x, p.y, t.x, t.y));
+    final r = s.radius > 0 ? s.radius : 16.0;
+    final close = math.asin(math.min(1.0, (t.radius + r) * 0.6 / dt));
+    final main = (s.count - 1) ~/ 2;
+    double off(double a) {
+      final d = (a - ang) % (math.pi * 2);
+      return d > math.pi ? d - math.pi * 2 : d;
+    }
+
+    final free = [
+      for (final m in mobs)
+        if (m.alive && !identical(m, t) && _dist(p.x, p.y, m.x, m.y) < s.range + m.radius)
+          (m, off(math.atan2(m.y - p.y, m.x - p.x))),
+    ]..removeWhere((e) => e.$2.abs() > s.spread / 2 + 0.2);
+    final out = List<double>.filled(s.count, ang);
+    for (var k = 0; k < s.count; k++) {
+      final want = off(fan[k]);
+      if (k != main && free.isNotEmpty) {
+        var b = 0;
+        for (var i = 1; i < free.length; i++) {
+          if ((free[i].$2 - want).abs() < (free[b].$2 - want).abs()) b = i;
+        }
+        out[k] = ang + free.removeAt(b).$2;
+      } else {
+        out[k] = ang + want.clamp(-close, close);
+      }
+    }
+    return out;
+  }
+
   /// Whether skill [i] could fire right now.
   bool ready(int i) {
     final s = skills[i];
@@ -2828,10 +2866,15 @@ class World {
         }
       case SkillKind.projectile:
         final volley = <int, int>{};
+        final seek = s.seek && s.count > 1 && t != null && !(dungeon?.isArena ?? false)
+            ? _seekAngles(s, t, ang)
+            : null;
         for (var k = 0; k < s.count; k++) {
-          final a = s.count == 1
-              ? ang
-              : ang - s.spread / 2 + s.spread * k / (s.count - 1);
+          final a = seek != null
+              ? seek[k]
+              : s.count == 1
+                  ? ang
+                  : ang - s.spread / 2 + s.spread * k / (s.count - 1);
           _fire(a, 600, s.range, s.radius > 0 ? s.radius : 16, s.fx, pw,
               pierce: s.pierce,
               status: s.status,

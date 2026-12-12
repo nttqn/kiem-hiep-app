@@ -78,6 +78,7 @@ class SkillDef {
     this.count = 1,
     this.spread = 0,
     this.pierce = false,
+    this.seek = false,
     this.status = Status.none,
     this.statusPower = 0,
     this.statusTime = 0,
@@ -108,6 +109,9 @@ class SkillDef {
   final int count;
   final double spread;
   final bool pierce;
+
+  /// A fan whose side missiles pick their own targets (World._seekAngles).
+  final bool seek;
   final Status status;
 
   /// Slow fraction, or DoT per second as a multiple of attack.
@@ -165,6 +169,7 @@ class SkillDef {
         count: count ?? this.count,
         spread: spread ?? this.spread,
         pierce: pierce,
+        seek: seek,
         status: status ?? this.status,
         statusPower: statusPower ?? this.statusPower,
         statusTime: statusTime ?? this.statusTime,
@@ -373,7 +378,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'moc1',
         name: 'Phi Đao Thuật',
-        desc: 'Phóng ba lưỡi phi đao hình quạt.',
+        desc: 'Phóng ba lưỡi phi đao, tự tìm quái gần mục tiêu.',
         kind: SkillKind.projectile,
         unlock: 1,
         cooldown: 2.4,
@@ -383,6 +388,7 @@ const sects = <SectDef>[
         range: 340,
         count: 3,
         spread: 0.5,
+        seek: true,
         fx: 'knife',
       ),
       SkillDef(
