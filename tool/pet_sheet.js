@@ -35,6 +35,16 @@ const IDLE = {
   beast_turtle: [0, 0, 1, 1, 0, 0, 2, 3],
 };
 
+/// Sheets with a pale glow left round the figures by the usual cut: the
+/// alpha below which a pixel goes, and from which it is solid.
+const ALPHA = { boss_gbBandit: [222, 238] };
+
+/// Frames that leave the ground (every frame is set on the baseline), in
+/// output pixels: a jiangshi hops.
+const RISE = {
+  boss_zombieKing: { run: [0, 0, 34, 12] },
+};
+
 async function cut(name) {
   const boss = name.startsWith('boss_');
   const HEIGHT_PX = boss ? BOSS_PX : PET_PX;
@@ -46,7 +56,7 @@ async function cut(name) {
   let mid = 0;
   for (let i = 3; i < data.length; i += 4) if (data[i] > 50 && data[i] < 200) mid++;
   const haze = mid / (w * h) > 0.1;
-  const lo = haze ? 170 : 60, hi = haze ? 240 : 220;
+  const [lo, hi] = ALPHA[name] || (haze ? [170, 240] : [60, 220]);
   for (let i = 3; i < data.length; i += 4) {
     const a = data[i];
     data[i] = a <= lo ? 0 : a >= hi ? 255 : Math.round((a - lo) * 255 / (hi - lo));
@@ -93,7 +103,8 @@ async function cut(name) {
     const fw = Math.max(1, Math.round((f.x1 - f.x0) * scale)), fh = Math.max(1, Math.round((f.y1 - f.y0) * scale));
     const buf = await src.clone().extract({ left: f.x0, top: f.y0, width: f.x1 - f.x0, height: f.y1 - f.y0 })
       .resize(fw, fh).png().toBuffer();
-    layers.push({ input: buf, left: (i % COLS) * cellW + Math.round(anchorX - (f.ax - f.x0) * scale), top: f.row * cellH + baseY - fh });
+    const rise = Math.min(RISE[name]?.[ROWS[f.row]]?.[i % COLS] || 0, baseY - fh);
+    layers.push({ input: buf, left: (i % COLS) * cellW + Math.round(anchorX - (f.ax - f.x0) * scale), top: f.row * cellH + baseY - fh - rise });
   }
   const png = await sharp({ create: { width: cellW * COLS, height: cellH * ROWS.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(layers).png().toBuffer();
