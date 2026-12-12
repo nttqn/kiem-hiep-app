@@ -74,6 +74,40 @@ void main() {
     expect(hoardReason(cheat..divine = 300..divineIron = 0), 'divgold');
   });
 
+  test('a save from 1.33.0 has its herb sales guessed, once', () {
+    // Đậu Lạc, CôTấm and QuanÂmHữuLệ on 2026-12-12, all taken off the boards.
+    for (final (kills, hours, dv, bought, held) in [
+      (4568237, 609.9, 172, 0, 41),
+      (4309929, 555.2, 192, 1373400000, 7),
+      (3123842, 466.2, 141, 0, 0),
+    ]) {
+      final h = hero(divine: dv, iron: 8000, shards: 1800, play: hours * 3600)
+        ..level = 99
+        ..rebirths = 6
+        ..kills = kills
+        ..goldBought = bought
+        ..herbs[4] = held;
+      expect(hoardReason(h), 'divgold');
+      final back = HeroData.fromJson(h.toJson()..remove('hbs'));
+      expect(hoardReason(back), isNull, reason: 'dv $dv');
+      // Saved again it carries its count, so nothing is guessed twice.
+      expect(HeroData.fromJson(back.toJson()).herbSold, back.herbSold);
+    }
+    // Herbs still held were not sold.
+    final rich = hero(divine: 0, iron: 0, shards: 0, play: 3600 * 300)
+      ..level = 99
+      ..rebirths = 6
+      ..kills = 2000000
+      ..herbs[4] = 130000;
+    expect(HeroData.fromJson(rich.toJson()..remove('hbs')).herbSold, 0);
+    // BachDoc's edited save (2026-11-23) stays caught.
+    final edited = hero(divine: 158, iron: 257164, shards: 491947, play: 223370)
+      ..level = 99
+      ..rebirths = 6
+      ..kills = 388223;
+    expect(hoardReason(HeroData.fromJson(edited.toJson()..remove('hbs'))), isNotNull);
+  });
+
   test('the server and Bang chiến share one line for lực chiến', () {
     final rules = File('firestore.rules').readAsStringSync();
     expect(RegExp(r'd\.power <= 40000 \* \(').allMatches(rules).length, 2);

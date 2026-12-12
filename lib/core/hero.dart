@@ -292,9 +292,16 @@ class HeroData {
   /// 1.25 on; the hoard check lets a buyer spend that much more.
   int goldBought = 0;
 
-  /// Lượng from sold herbs, counted from the version after 1.33.0 on; the
-  /// hoard check lets it be spent too, up to what play time can gather.
+  /// Lượng from sold herbs, counted from 1.34.0 on; the hoard check lets it
+  /// be spent too, up to what play time can gather. Always saved, even at 0:
+  /// a save without it has its earlier sales guessed ([guessHerbSold]).
   int herbSold = 0;
+
+  /// What herbs sold on 1.33.0, which kept no count, may have brought: the
+  /// top-tier ones [kills] usually drop, less those still held. 1.33.0 took
+  /// top players off the boards for spending this gold (2026-12-12).
+  int guessHerbSold() =>
+      math.max(0, (kills * herbsPerKill).floor() - herbs.last) * herbGold(herbs.length - 1);
 
   /// Hộp Tinh Phách (1.27.0): the week of the last box, boxes bought that
   /// week, and every Tinh Phách ever bought (the ceilings allow them).
@@ -3819,7 +3826,7 @@ class HeroData {
         'gold': gold,
         'gl': [goldIn, goldOut],
         if (goldBought > 0) 'gbo': goldBought,
-        if (herbSold > 0) 'hbs': herbSold,
+        'hbs': herbSold,
         if (soulsBought > 0) 'spk': [soulPackWeek, soulPackN, soulsBought],
         if (wareBuys.isNotEmpty) 'ptw': [wareWeek, wareBuys],
         if (dummyBest > 0) 'dmy': dummyBest,
@@ -4620,6 +4627,7 @@ class HeroData {
       h.spent.fillRange(0, 4, 0);
       h.freePoints = h.maxPotential;
     }
+    if (hbs is! int) h.herbSold = h.guessHerbSold();
     h.backfillDaoJade();
     h.clampEdited();
     h.recompute();

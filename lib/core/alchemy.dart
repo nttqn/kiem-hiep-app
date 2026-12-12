@@ -15,6 +15,10 @@ int herbTierOfMap(int mapIndex) => (mapIndex ~/ 2).clamp(0, herbNames.length - 1
 /// Chance a regular monster drops a herb (bosses and elites always do).
 const double herbDropChance = 0.03;
 
+/// Top-tier herbs an endgame hero gathers for each monster killed, plants,
+/// manor and chests included: real saves of 2026-11/12 ran 0.05 to 0.08.
+const double herbsPerKill = 0.06;
+
 /// Herb plants per field map, and seconds before a picked one regrows.
 const int herbNodes = 7;
 const double herbRegrow = 90;
