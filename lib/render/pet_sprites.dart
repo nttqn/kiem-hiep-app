@@ -31,11 +31,11 @@ class PetSprites {
 
   /// Standing height in the pet's own drawing units (as the code pets are
   /// drawn, before the world's scale), and how far above the ground its
-  /// lowest point floats.
-  static (double, double) fit(String look) => switch (look) {
-        'crane' => (58, 0),
-        'dragon' => (44, 6),
-        'turtle' => (30, 0),
+  /// lowest point floats (the crane stands, and flies when [moving]).
+  static (double, double) fit(String look, {bool moving = false}) => switch (look) {
+        'crane' => (58, moving ? 10 : 0),
+        'dragon' => (54, 8),
+        'turtle' => (38, 0),
         'kylin' => (50, 0),
         _ => (48, 0),
       };

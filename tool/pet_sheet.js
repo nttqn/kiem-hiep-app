@@ -31,6 +31,8 @@ const HEIGHT_PX = 150;
 /// straight looks wrong (eyes shut in two of them, say).
 const IDLE = {
   beast_tiger: [2, 2, 2, 3, 3, 3, 2, 2, 0], // a blink every two seconds
+  beast_fox: [0, 0, 2, 2, 3, 3, 0, 1],
+  beast_turtle: [0, 0, 1, 1, 0, 0, 2, 3],
 };
 
 async function cut(name) {
