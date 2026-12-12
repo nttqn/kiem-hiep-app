@@ -36,45 +36,190 @@ vẫn do game vẽ thêm, nên ảnh **không** cần mây, khói, hào quang.
 
 ---
 
-## Bậc 0 (6 con) — lưu thành `beast_<look>.png`
+## Bậc 0 (6 con)
 
-Chat ChatGPT mới, gửi kèm **2 ảnh** theo thứ tự: `art_in/ride_nau.png`
-(mẫu nét vẽ sprite) rồi `art_in/pet_<look>.png`. Dán khung dưới, thay
-`<GHI CHÚ>` theo bảng dưới khung.
+Mỗi con một chat ChatGPT mới, gửi kèm **2 ảnh** đúng thứ tự ghi ở từng mục
+(ảnh 1 lấy nét vẽ, ảnh 2 lấy thiết kế), rồi dán nguyên khung.
+
+### 1. Hắc Hổ — lưu thành `beast_tiger.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_tiger.png`
 
 ```
 The first attached image is a game sprite sheet of a horse; the second is an
-illustration of a spirit-beast companion. Draw a 2D sprite sheet of THAT
-beast (same colours, markings, fur, scales, horns, tails and ornaments as the
-illustration) in the art style of the FIRST image: the same outline weight,
-painted shading, colour saturation and level of detail, with cute game-
-sprite proportions (a slightly big head). <GHI CHÚ>
+illustration of a black tiger cub, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(black fur with the same stripes, cream muzzle, belly and paws, pale tail tip), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
 
-No rider, no person, no saddle.
+No rider, no person, no saddle, no other animal.
 
-LAYOUT: exactly 3 rows × 4 figures = 12 figures, all the same size and
-scale, strict SIDE VIEW with the head facing RIGHT in every figure, the feet
-(or the lowest point) of every figure on the same ground line in each row.
-Wide empty space between every figure; nothing touches or overlaps; no
-shadows, no ground, no clouds, no smoke, no dust, no loose effects.
-- Row 1 – idle: 4 frames of a calm idle (breathing, an ear or tail flick,
-  the head dipping slightly).
-- Row 2 – moving: a 4-frame <MOVE> cycle.
-- Row 3 – attack: 4 frames of <ATTACK>, from wind-up to the strike and
-  back.
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; all feet of the standing figures on the same ground line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: standing on all four paws: breathing, an ear flick, the tail swaying, the head dipping slightly.
+- Row 2 – moving, 4 frames: running: a 4-frame bounding gallop (legs gathered under the body, front legs reaching, fully stretched, back legs pushing off).
+- Row 3 – attack, 4 frames: a pounce: crouching back, springing forward, a claw swipe with open jaws, landing.
 
-Fully transparent background (no white haze or glow around the figures), no
-text, no letters, no numbers, no frame borders, no grid lines.
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
 ```
 
-| look | `<GHI CHÚ>` | `<MOVE>` | `<ATTACK>` |
-|---|---|---|---|
-| tiger | A tiger cub, black with cream stripes. | running (bounding gallop, legs gathered then stretched) | a pounce with a claw swipe and open jaws |
-| fox | A white fox with several flowing tails held up behind it. | running (light trot-gallop, tails streaming back) | a quick lunge and bite, tails flaring |
-| kylin | A young qilin with flame-like mane and tail (flames are part of its body, kept close). | running (prancing gallop) | rearing up and stamping down with the head thrust forward |
-| dragon | A small Chinese dragon floating in the air, body in an S-curve, NO legs touching the ground. | flying (body undulating like a wave, little legs tucked) | lunging forward with open jaws, body coiling then stretching |
-| crane | A red-crowned crane standing on long thin legs. | walking with wings half open (one wing-beat over the 4 frames) | a fast beak strike forward with the wings spread |
-| turtle | A turtle walking on all four legs, shell on top. | walking (slow, legs stepping) | a head strike forward from the shell, mouth open |
+### 2. Tuyết Hồ — lưu thành `beast_fox.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_fox.png`
+
+```
+The first attached image is a game sprite sheet of a horse; the second is an
+illustration of a white snow fox, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(white fur, blue-tipped fluffy tails and blue markings, with exactly the same number of tails in every figure), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
+
+No rider, no person, no saddle, no other animal.
+
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; all feet of the standing figures on the same ground line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: standing on all four paws: breathing, an ear flick, the tails swaying gently, the head dipping slightly.
+- Row 2 – moving, 4 frames: running: a 4-frame light gallop (legs gathered, front legs reaching, fully stretched, back legs pushing off), the tails streaming back.
+- Row 3 – attack, 4 frames: a quick bite: crouching back, lunging forward, biting with the tails flared, drawing back.
+
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
+```
+
+### 3. Kỳ Lân Con — lưu thành `beast_kylin.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_kylin.png`
+
+```
+The first attached image is a game sprite sheet of a horse; the second is an
+illustration of a young qilin, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(red and gold scales, horn, hooves, flame-shaped mane and tail; the flames are part of its body and stay attached to it), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
+
+No rider, no person, no saddle, no other animal.
+
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; all feet of the standing figures on the same ground line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: standing on all four hooves: breathing, the mane and tail flickering, the head dipping slightly.
+- Row 2 – moving, 4 frames: running: a 4-frame prancing gallop (legs gathered, front legs reaching, fully stretched, back legs pushing off), mane and tail flowing back.
+- Row 3 – attack, 4 frames: a stamp: rearing up on the hind legs, front hooves high, stamping down with the head thrust forward, recovering.
+
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
+```
+
+### 4. Tiểu Bạch Long — lưu thành `beast_dragon.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_dragon.png`
+
+```
+The first attached image is a game sprite sheet of a horse; the second is an
+illustration of a small white Chinese dragon, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(white and pale blue scales, golden horns, whiskers, blue mane and tail tuft, four little legs), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
+
+No rider, no person, no saddle, no other animal.
+
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; the dragon FLOATS in the air in every figure, its legs tucked or hanging free, never standing; the lowest point of every figure on the same line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: hovering in place, the body in a gentle S-curve: the curve rippling slowly, whiskers and tail swaying.
+- Row 2 – moving, 4 frames: flying forward: a 4-frame cycle, the long body undulating like a wave, legs tucked back, mane and tail streaming back.
+- Row 3 – attack, 4 frames: a lunge: coiling back, shooting forward, jaws wide open with the body stretched out, coiling again. No fire or breath.
+
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
+```
+
+### 5. Bạch Hạc — lưu thành `beast_crane.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_crane.png`
+
+```
+The first attached image is a game sprite sheet of a horse; the second is an
+illustration of a white red-crowned crane, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(white feathers, black neck and wing feathers, red crown, long thin legs), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
+
+No rider, no person, no saddle, no other animal.
+
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; the feet of the standing figures on the same ground line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: standing on both long legs with the wings FOLDED: breathing, the neck bending slightly, the head turning a little down and up.
+- Row 2 – moving, 4 frames: flying forward: one full wing-beat in 4 frames (wings up, halfway down, fully down, halfway up), neck stretched forward, legs trailing behind.
+- Row 3 – attack, 4 frames: a beak strike: neck drawn back with the wings half raised, the neck shooting forward, the beak fully extended with the wings spread, drawing back.
+
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
+```
+
+### 6. Huyền Quy — lưu thành `beast_turtle.png`
+
+Gửi kèm: `art_in/ride_nau.png`, rồi `art_in/pet_turtle.png`
+
+```
+The first attached image is a game sprite sheet of a horse; the second is an
+illustration of a green spirit turtle, a small companion spirit beast. Draw a 2D
+sprite sheet of THE BEAST IN THE SECOND IMAGE, keeping its design exactly
+(green patterned shell with golden trim, cream belly and neck, stout clawed legs), in the art style of the FIRST image: the same outline weight,
+painted shading, colour saturation and level of detail, with cute
+game-sprite proportions (a slightly big head). Use the first image only for
+its style: do not draw the horse.
+
+No rider, no person, no saddle, no other animal.
+
+LAYOUT: exactly 3 rows × 4 figures = 12 figures, all of the same beast at
+the same size and scale, strict SIDE VIEW with the head facing RIGHT in
+every figure; all feet of the standing figures on the same ground line in each row.
+Wide empty space between every figure and between the rows; nothing touches
+or overlaps.
+- Row 1 – idle, 4 frames: standing on four stout legs: breathing, the head rising and dipping slowly, a blink.
+- Row 2 – moving, 4 frames: walking: a 4-frame slow walk cycle, the legs stepping in diagonal pairs, the shell rocking slightly.
+- Row 3 – attack, 4 frames: a head strike: the head drawn back toward the shell, the neck shooting forward, a bite with the mouth wide open, drawing back.
+
+No shadows, no ground, no clouds, no smoke, no dust, no motion lines, no
+loose effects. Fully transparent background (no white haze or glow around
+the figures), no text, no letters, no numbers, no frame borders, no grid
+lines.
+```
 
 ---
 
