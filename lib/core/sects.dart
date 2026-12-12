@@ -11,7 +11,8 @@ enum SkillKind {
   /// [count] missiles fanned over [spread] radians toward the target.
   projectile,
 
-  /// [count] missiles in every direction.
+  /// [count] missiles bursting in every direction from the target (from the
+  /// hero without one).
   radial,
 
   /// Circle at the target that lands after [delay]; with [ticks] > 1 it is
@@ -432,7 +433,7 @@ const sects = <SectDef>[
       SkillDef(
         id: 'moc5',
         name: 'Bạo Vũ Lê Hoa',
-        desc: 'Tung ám khí ra mọi hướng như mưa hoa lê.',
+        desc: 'Phóng ám khí tới mục tiêu rồi nổ ra mọi hướng như mưa hoa lê.',
         kind: SkillKind.radial,
         unlock: 25,
         cooldown: 10,

@@ -11,6 +11,7 @@ Thay áo toàn bộ hình ảnh trong trận
 • 6 linh thú được vẽ mới, mỗi lần tiến hóa một dáng khác.
 • Thú cưỡi và các ngoại hình thú cưỡi được vẽ mới, hiện to hơn.
 • Số sát thương độc luôn màu xanh, bỏng luôn màu cam, to và rõ hơn.
+• Bách Độc Môn: Bạo Vũ Lê Hoa nổ ngay tại mục tiêu, không còn phải áp sát.
 • Luyện đan: bán dược liệu dư lấy vàng.
 • Boss bớt lóa trắng khi bị đánh liên tục.
 • Biểu tượng game mới.
@@ -24,6 +25,7 @@ A whole new look in battle
 • 6 spirit beasts are redrawn, with a new form for each evolution.
 • Mounts and their skins are redrawn and shown larger.
 • Poison damage always shows in green and burns in orange, larger and clearer.
+• Hundred Poisons Sect: Pear Blossom Storm now bursts at the target, so you no longer need to close in.
 • Alchemy: sell spare herbs for gold.
 • Bosses no longer wash out to white under steady attacks.
 • New game icon.
@@ -37,6 +39,7 @@ A whole new look in battle
 • 6 隻靈獸全新繪製，每次進化都有不同樣貌。
 • 坐騎與坐騎外觀全新繪製，顯示得更大。
 • 毒傷數字一律為綠色，灼燒一律為橙色，更大更清楚。
+• 百毒門：暴雨梨花改為在目標處炸開，不必再貼近敵人。
 • 煉丹：多餘藥材可賣出換金。
 • 首領連續受擊時不再泛白。
 • 全新遊戲圖示。
@@ -50,6 +53,7 @@ A whole new look in battle
 • 영수 6종을 새로 그렸으며, 진화할 때마다 모습이 달라집니다.
 • 탈것과 탈것 외형을 새로 그리고 더 크게 표시합니다.
 • 중독 피해는 항상 초록색, 화상은 항상 주황색으로 더 크고 또렷하게 표시합니다.
+• 백독문: 폭우이화가 목표 위치에서 터져 더 이상 가까이 붙을 필요가 없습니다.
 • 연단: 남는 약재를 금으로 판매할 수 있습니다.
 • 보스가 연속으로 맞을 때 하얗게 바래던 현상을 줄였습니다.
 • 새 게임 아이콘.

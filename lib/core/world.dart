@@ -78,8 +78,14 @@ const double dotCritShare = 0.5;
 /// Bạo Vũ Lê Hoa at once; crowds still take one each.
 const double volleyExtraShare = 0.25;
 
+/// The same for a ring that bursts inside its target (1.33.0), where every
+/// needle lands. Boss Thế Giới probe, auto: +3..9% over the ring flung from
+/// the hero, still under what that gave a hero standing in the boss.
+const double burstExtraShare = 0.1;
+
 /// The share of the [n]th hit (1-based) of one volley on one target.
-double volleyShare(int n) => n <= 1 ? 1 : (World.debugVolleyShare ?? volleyExtraShare);
+double volleyShare(int n, {bool burst = false}) =>
+    n <= 1 ? 1 : (World.debugVolleyShare ?? (burst ? burstExtraShare : volleyExtraShare));
 
 class Dot {
   Dot(this.kind, this.perTick, this.until, this.next);
@@ -240,6 +246,7 @@ class Proj {
     this.knock = 0,
     this.hanh,
     this.volley,
+    this.burst = false,
   });
 
   final bool fromHero;
@@ -264,6 +271,9 @@ class Proj {
   /// Hits so far per target (mob uid, -1 the hero) of the cast this missile
   /// flew out with, shared by its whole volley (see [volleyExtraShare]).
   final Map<int, int>? volley;
+
+  /// Flew out of its target, not the hero (see [burstExtraShare]).
+  final bool burst;
   final Set<int> hit = {};
   bool dead = false;
   double get angle => math.atan2(vy, vx);
@@ -2749,8 +2759,9 @@ class World {
       double statusTime = 0,
       bool skill = false,
       double knock = 0,
-      Map<int, int>? volley}) {
-    final p = player;
+      Map<int, int>? volley,
+      Actor? from}) {
+    final p = from ?? player;
     projs.add(Proj(
       fromHero: true,
       x: p.x + math.cos(ang) * 20,
@@ -2768,6 +2779,7 @@ class World {
       skill: skill,
       knock: knock,
       volley: volley,
+      burst: from != null,
     ));
   }
 
@@ -2830,10 +2842,13 @@ class World {
               volley: volley);
         }
       case SkillKind.radial:
+        // Bursts at the target (1.33.0): flung from the hero, a ranged sect
+        // had to walk into the crowd for more than a needle or two to land.
         final volley = <int, int>{};
         for (var k = 0; k < s.count; k++) {
           final a = ang + math.pi * 2 * k / s.count;
           _fire(a, 560, s.range, 16, s.fx, pw,
+              from: t,
               pierce: s.pierce,
               status: s.status,
               statusPower: s.statusPower,
@@ -4114,7 +4129,7 @@ class World {
             pr.hit.add(m.uid);
             final v = pr.volley;
             final n = v == null ? 1 : (v[m.uid] = (v[m.uid] ?? 0) + 1);
-            _hitMob(m, pr.power * volleyShare(n),
+            _hitMob(m, pr.power * volleyShare(n, burst: pr.burst),
                 skill: pr.skill,
                 status: pr.status,
                 statusPower: pr.statusPower,

@@ -66,7 +66,7 @@ Hỗ trợ: trungsmail@gmail.com
 🐎 Thú cưỡi và ngoại hình vẽ mới, to hơn.
 ☠️ Số sát thương độc màu xanh, bỏng màu cam, to và rõ.
 💊 Luyện đan: bán dược liệu dư lấy vàng.
-✨ Biểu tượng game mới.
+🎯 Bạo Vũ Lê Hoa nổ ngay tại mục tiêu.
 
 ## What's new (1.33.0, en-US)
 1.33.0
@@ -75,10 +75,10 @@ Hỗ trợ: trungsmail@gmail.com
 👑 Wear all 7 Golden pieces for your sect's own golden armour.
 👹 21 bosses redrawn, World Bosses, Golden Bosses and Ancient Beasts included.
 🐉 6 spirit beasts redrawn, with a new form for each evolution.
-🐎 Mounts and their skins redrawn, and bigger.
-☠️ Poison damage shows in green, burns in orange, large and clear.
+🐎 Mounts and skins redrawn, bigger.
+☠️ Poison damage in green, burns in orange, large and clear.
 💊 Alchemy: sell spare herbs for gold.
-✨ New game icon.
+🎯 Pear Blossom Storm bursts at the target.
 
 ## 更新內容（1.33.0，zh-TW）
 1.33.0
@@ -90,6 +90,7 @@ Hỗ trợ: trungsmail@gmail.com
 🐎 坐騎與坐騎外觀全新繪製，體型更大。
 ☠️ 毒傷數字為綠色、灼燒為橙色，更大更清楚。
 💊 煉丹：多餘藥材可賣出換金。
+🎯 暴雨梨花改為在目標處炸開。
 ✨ 全新遊戲圖示。
 
 ## 업데이트 내용 (1.33.0, ko-KR)
@@ -102,6 +103,7 @@ Hỗ trợ: trungsmail@gmail.com
 🐎 탈것과 탈것 외형을 새로 그리고 더 크게 표시.
 ☠️ 중독 피해는 초록색, 화상은 주황색으로 크고 또렷하게 표시.
 💊 연단: 남는 약재를 금으로 판매.
+🎯 폭우이화가 목표 위치에서 터집니다.
 ✨ 새 게임 아이콘.
 
 ## Có gì mới (bản 1.32.2, ≤ 500 ký tự)
