@@ -115,8 +115,8 @@ class BossSprites {
         Body.human => (76, 0),
         Body.brute => (74, 0),
         Body.serpent => (68, moving && d.variant == 'dragon' ? 8 : 0),
-        Body.quad => (52, 0),
-        _ => (46, 0),
+        Body.quad => (62, 0),
+        _ => (56, 0),
       };
 
   static PetSheet? of(MobDef d) => off || !d.boss || d.id == 'rival' || d.id == 'mocnhan' ? null : _sheets.of(key(d));
