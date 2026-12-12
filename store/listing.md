@@ -73,10 +73,10 @@ Hỗ trợ: trungsmail@gmail.com
 🎨 A whole new look in battle:
 🥋 Heroes of all 5 sects redrawn: run, strike, cast and ride. Companions too.
 👑 Wear all 7 Golden pieces for your sect's own golden armour.
-👹 21 bosses redrawn, World Bosses, Golden Bosses and Ancient Beasts included.
+👹 21 bosses redrawn: World, Golden, Ancient Beasts and more.
 🐉 6 spirit beasts redrawn, with a new form for each evolution.
 🐎 Mounts and skins redrawn, bigger.
-☠️ Poison damage in green, burns in orange, large and clear.
+☠️ Poison damage in green, burns in orange, easy to read.
 💊 Alchemy: sell spare herbs for gold.
 🎯 Pear Blossom Storm bursts at the target.
 
