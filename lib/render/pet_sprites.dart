@@ -168,7 +168,8 @@ class PetSheet {
     final s = tall / height;
     final src = Rect.fromLTWH(frame * cellW, r * cellH, cellW, cellH);
     final dst = Rect.fromLTWH(-anchorX * s, -baseY * s - lift, cellW * s, cellH * s);
-    final flash = tintFlash;
+    // Softer than the code figures': a boss under steady fire was washed out.
+    final flash = tintFlash * 0.4;
     _paint
       ..color = Color.fromRGBO(255, 255, 255, tintAlpha)
       ..colorFilter = flash > 0 ? ColorFilter.mode(Color.fromRGBO(255, 255, 255, flash), BlendMode.srcATop) : null;

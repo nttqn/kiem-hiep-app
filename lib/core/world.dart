@@ -469,12 +469,15 @@ enum WorldMode { field, dungeon }
 const double runAttackMove = 0.8;
 
 class World {
+  /// Dev build only: the same fight every time (store screenshots).
+  static int? debugSeed;
+
   World.field(this.hero, this.map, {int? seed})
       : mode = WorldMode.field,
         dungeon = null,
         width = map.width,
         height = map.height,
-        rng = math.Random(seed ?? DateTime.now().millisecondsSinceEpoch),
+        rng = math.Random(seed ?? debugSeed ?? DateTime.now().millisecondsSinceEpoch),
         scenery = Scenery.generate(map.theme, map.width, map.height,
             map.id.hashCode),
         player = Player(220, map.height / 2) {
@@ -497,7 +500,7 @@ class World {
         map = d.map,
         width = d.isRealm ? realmWidth : 1700,
         height = d.isRealm ? realmHeight : 1150,
-        rng = math.Random(seed ?? DateTime.now().millisecondsSinceEpoch),
+        rng = math.Random(seed ?? debugSeed ?? DateTime.now().millisecondsSinceEpoch),
         scenery = d.isRealm
             // A bí cảnh has its own set pieces (trận nhãn, shrines, chests).
             ? Scenery.generate(d.map.theme, realmWidth, realmHeight, d.id.hashCode ^ (seed ?? 0x5ea1), landmarks: false)

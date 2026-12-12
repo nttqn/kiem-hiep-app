@@ -105,6 +105,10 @@ Future<void> main() async {
   final screen = q['screen'] ?? 'town';
   World.debugUltimate = q['ult'] == '1';
   World.debugHerbNear = q['herb'] == '1';
+  // seed=<n> the same fight every time; frz=<s> it stands still from then.
+  World.debugSeed = int.tryParse(q['seed'] ?? '');
+  BattleGame.debugFreezeAt = double.tryParse(q['frz'] ?? '');
+  if (BattleGame.debugFreezeAt != null) LiteMode.instance.offered = true;
   // Bí cảnh: rnear=chest|pillar|shrine|captive|lair, rlit=<n> trận nhãn lit.
   World.debugRealmNear = q['rnear'] ?? '';
   World.debugRealmLit = int.tryParse(q['rlit'] ?? '') ?? 0;
@@ -136,6 +140,7 @@ Future<void> main() async {
   PlayScreen.debugChat = q['chatopen'] == '1';
   // clean=1 also drops damage numbers and monster bars (thumbnails).
   WorldRenderer.debugClean = q['clean'] == '1';
+  WorldRenderer.debugCamX = double.tryParse(q['camx'] ?? '') ?? 0;
   BattleGame.debugLogSfx = q['sfx'] == '1';
   // lb=1: a made-up leaderboard, since the web build has no Firebase.
   if (q['lb'] == '1') {

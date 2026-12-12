@@ -55,6 +55,10 @@ class WorldRenderer {
   /// Dev build only: no damage numbers or monster bars (clean thumbnails).
   static bool debugClean = false;
 
+  /// Dev build only: the view this far right of the hero (a boss clear of
+  /// the skill buttons in store screenshots).
+  static double debugCamX = 0;
+
   /// World units visible top to bottom (the player's Tầm nhìn).
   double get viewHeight => viewSpan;
   double camX = 0, camY = 0;
@@ -136,7 +140,7 @@ class WorldRenderer {
     final p = w.player;
     // A boss arriving holds the camera for a moment.
     final fo = focus;
-    final tx = fo != null ? fo.x : p.x, ty = (fo != null ? fo.y : p.y) - 30;
+    final tx = fo != null ? fo.x : p.x + debugCamX, ty = (fo != null ? fo.y : p.y) - 30;
     if (!_placed) {
       camX = tx;
       camY = ty;

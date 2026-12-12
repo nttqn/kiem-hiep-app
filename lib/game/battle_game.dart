@@ -63,6 +63,12 @@ class BattleGame extends Game {
   /// screen recorder can catch every frame; the video is sped up after.
   static double debugSpeed = 1;
 
+  /// Dev build only: the battle stands still from this moment of the
+  /// world's time, stepped evenly until then, so that with
+  /// [World.debugSeed] every run shows the same scene.
+  static double? debugFreezeAt;
+  double _evenDebt = 0;
+
   /// Dev build only: print each sound cue so a recorder can lay the game's
   /// own effects under a captured video.
   static bool debugLogSfx = false;
@@ -124,12 +130,22 @@ class BattleGame extends Game {
         final slow = _slow > 0 ? 0.35 : 1.0;
         if (_slow > 0) _slow -= _lastDt;
         var left = _lastDt * speed * slow;
+        final stop = debugFreezeAt;
+        if (stop != null) {
+          _evenDebt += left;
+          left = 0;
+          while (_evenDebt >= 1 / 60 && world.time < stop) {
+            world.update(1 / 60);
+            _evenDebt -= 1 / 60;
+          }
+          _paused = world.time >= stop;
+        }
         while (left > 0) {
           final step = left > 1 / 60 ? 1 / 60 : left;
           world.update(step);
           left -= step;
         }
-        _clock += _lastDt * speed * slow;
+        if (!_paused) _clock += _lastDt * speed * slow;
         _visDt = _lastDt * speed * slow;
       }
     }
