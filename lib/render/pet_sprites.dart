@@ -5,24 +5,73 @@ import 'dart:ui';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../core/content.dart';
 import 'art_figures.dart' show tintAlpha, tintFlash;
 
+/// The painted sheets of one asset folder (`<dir>/<key>.webp` + `.json`,
+/// made by tool/pet_sheet.js), decoded when first drawn.
+class SheetCache {
+  SheetCache(this.dir, {this.maxLoaded = 8});
+  final String dir;
+
+  /// Sheets kept decoded at most; beyond it the least recently drawn,
+  /// unseen for [_idleMs], are let go.
+  final int maxLoaded;
+  static const int _idleMs = 8000;
+
+  final Map<String, PetSheet?> _cache = {};
+  final Map<String, int> _used = {};
+  final Stopwatch _clock = Stopwatch()..start();
+  int _nextSweep = 0;
+
+  /// The sheet [k], or null (no such sheet, or still loading: it is asked
+  /// for and comes on a later frame).
+  PetSheet? of(String k) {
+    if (!_cache.containsKey(k)) {
+      load(k);
+      return null;
+    }
+    final s = _cache[k];
+    if (s != null) _used[k] = _clock.elapsedMilliseconds;
+    _sweep();
+    return s;
+  }
+
+  void _sweep() {
+    final now = _clock.elapsedMilliseconds;
+    if (now < _nextSweep) return;
+    _nextSweep = now + 2000;
+    final loaded = [for (final e in _cache.entries) if (e.value != null) e.key];
+    if (loaded.length <= maxLoaded) return;
+    loaded.sort((a, b) => (_used[a] ?? 0).compareTo(_used[b] ?? 0));
+    for (final k in loaded.take(loaded.length - maxLoaded)) {
+      if (now - (_used[k] ?? 0) < _idleMs) break;
+      _cache.remove(k)?.image.dispose();
+      _used.remove(k);
+    }
+  }
+
+  Future<void> load(String k) async {
+    if (_cache.containsKey(k)) return;
+    _cache[k] = null;
+    _used[k] = _clock.elapsedMilliseconds;
+    try {
+      final meta = jsonDecode(await rootBundle.loadString('$dir/$k.json')) as Map<String, dynamic>;
+      final data = await rootBundle.load('$dir/$k.webp');
+      final codec = await instantiateImageCodec(Uint8List.sublistView(data));
+      _cache[k] = PetSheet((await codec.getNextFrame()).image, meta);
+    } catch (_) {}
+  }
+}
+
 /// A pet drawn from a painted sprite sheet
-/// (`assets/art/pet/beast_<look>[_<stage>].webp` + `.json`, made by
-/// tool/pet_sheet.js) instead of code. An evolution looks for its own
-/// sheet; without one it keeps the code drawing (its colours are its own).
+/// (`assets/art/pet/beast_<look>[_<stage>]`) instead of code. An evolution
+/// looks for its own sheet; without one it keeps the code drawing (its
+/// colours are its own).
 class PetSprites {
   PetSprites._();
 
-  static final Map<String, PetSheet?> _cache = {};
-  static final Map<String, int> _used = {};
-  static final Stopwatch _clock = Stopwatch()..start();
-  static int _nextSweep = 0;
-
-  /// Sheets kept decoded at most; beyond it the least recently drawn,
-  /// unseen for [_idleMs], are let go (the pet screen shows them all).
-  static const int maxLoaded = 8;
-  static const int _idleMs = 8000;
+  static final SheetCache _sheets = SheetCache('assets/art/pet');
 
   /// Tests: draw the code pets.
   static bool off = false;
@@ -40,49 +89,40 @@ class PetSprites {
         _ => (48, 0),
       };
 
-  /// The sheet to draw [look] at [stage] with, or null (no sheet, or still
-  /// loading: it is asked for and comes on a later frame).
-  static PetSheet? of(String look, int stage) {
-    if (off) return null;
-    final k = key(look, stage);
-    if (!_cache.containsKey(k)) {
-      _load(k);
-      return null;
-    }
-    final s = _cache[k];
-    if (s != null) _used[k] = _clock.elapsedMilliseconds;
-    _sweep();
-    return s;
-  }
-
-  static void _sweep() {
-    final now = _clock.elapsedMilliseconds;
-    if (now < _nextSweep) return;
-    _nextSweep = now + 2000;
-    final loaded = [for (final e in _cache.entries) if (e.value != null) e.key];
-    if (loaded.length <= maxLoaded) return;
-    loaded.sort((a, b) => (_used[a] ?? 0).compareTo(_used[b] ?? 0));
-    for (final k in loaded.take(loaded.length - maxLoaded)) {
-      if (now - (_used[k] ?? 0) < _idleMs) break;
-      _cache.remove(k)?.image.dispose();
-      _used.remove(k);
-    }
-  }
-
-  static Future<void> _load(String k) async {
-    if (_cache.containsKey(k)) return;
-    _cache[k] = null;
-    _used[k] = _clock.elapsedMilliseconds;
-    try {
-      final meta = jsonDecode(await rootBundle.loadString('assets/art/pet/$k.json')) as Map<String, dynamic>;
-      final data = await rootBundle.load('assets/art/pet/$k.webp');
-      final codec = await instantiateImageCodec(Uint8List.sublistView(data));
-      _cache[k] = PetSheet((await codec.getNextFrame()).image, meta);
-    } catch (_) {}
-  }
+  /// The sheet to draw [look] at [stage] with, or null.
+  static PetSheet? of(String look, int stage) => off ? null : _sheets.of(key(look, stage));
 
   /// Loads a sheet now (tools and tests).
-  static Future<void> preload(String look, int stage) => _load(key(look, stage));
+  static Future<void> preload(String look, int stage) => _sheets.load(key(look, stage));
+}
+
+/// A boss drawn from a painted sprite sheet (`assets/art/boss/boss_<id>`)
+/// instead of code; also a Hung Thú, which is its base boss grown. One with
+/// no sheet keeps the code drawing.
+class BossSprites {
+  BossSprites._();
+
+  static final SheetCache _sheets = SheetCache('assets/art/boss', maxLoaded: 3);
+
+  /// Tests: draw the code bosses.
+  static bool off = false;
+
+  static String key(MobDef d) => 'boss_${d.id}';
+
+  /// Standing height in drawMob's units (before [MobDef.size]), and how far
+  /// above the ground the lowest point floats.
+  static (double, double) fit(MobDef d) => switch (d.body) {
+        Body.human => (68, 0),
+        Body.brute => (74, 0),
+        Body.serpent => (62, 0),
+        Body.quad => (52, 0),
+        _ => (46, 0),
+      };
+
+  static PetSheet? of(MobDef d) => off || !d.boss || d.id == 'rival' || d.id == 'mocnhan' ? null : _sheets.of(key(d));
+
+  /// Loads a sheet now (tools and tests).
+  static Future<void> preload(MobDef d) => _sheets.load(key(d));
 }
 
 class PetSheet {

@@ -12,6 +12,7 @@ import '../core/hero.dart';
 import '../core/hero_look.dart';
 import '../core/items.dart';
 import 'art_chibi.dart';
+import 'pet_sprites.dart' show BossSprites;
 import 'quality.dart';
 
 /// Figures are drawn in local units with the feet at (0, 0), facing right;
@@ -547,6 +548,13 @@ void drawMob(Canvas c, MobDef d,
     double attack = 0,
     double t = 0,
     bool chibi = true}) {
+  final sheet = chibi && d.boss ? BossSprites.of(d) : null;
+  if (sheet != null) {
+    // A painted boss (tool/pet_sheet.js) where there is one.
+    final (tall, lift) = BossSprites.fit(d);
+    sheet.draw(c, tall, lift, walk: walk, moving: moving, attack: attack, t: t);
+    return;
+  }
   switch (d.body) {
     case Body.quad:
       if (chibi) {

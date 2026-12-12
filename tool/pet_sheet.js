@@ -1,8 +1,9 @@
-// Cuts a ChatGPT pet sprite sheet into an even game sheet.
+// Cuts a ChatGPT pet or boss sprite sheet into an even game sheet.
 //
 // In:  art_in/beast_<look>[_<stage>].png — 3 rows (idle, run, attack) of 4
 //      figures each, side view, head facing right (see
-//      tool/art_prompts_pet.md). Figures are found by the empty bands
+//      tool/art_prompts_pet.md); art_in/boss_<mob id>.png alike (see
+//      tool/art_prompts_boss.md). Figures are found by the empty bands
 //      between them, as tool/hero_sheet.js does.
 // Out: assets/art/pet/beast_<look>[_<stage>].webp + .json — every frame in
 //      an equal cell, its lowest point on one baseline, the body's centre
@@ -20,13 +21,12 @@ const root = process.argv[2];
 const preview = process.argv[3];
 const only = process.argv[4];
 const inDir = path.join(root, 'art_in');
-const outDir = path.join(root, 'assets', 'art', 'pet');
-fs.mkdirSync(outDir, { recursive: true });
+const outRoot = path.join(root, 'assets', 'art');
 
 const ROWS = ['idle', 'run', 'attack'];
 const COLS = 4;
 /// Height of a standing frame in the output, pixels.
-const HEIGHT_PX = 150;
+const PET_PX = 150, BOSS_PX = 240;
 /// The order the standing frames are played in, four a second, where 0-3
 /// straight looks wrong (eyes shut in two of them, say).
 const IDLE = {
@@ -36,6 +36,10 @@ const IDLE = {
 };
 
 async function cut(name) {
+  const boss = name.startsWith('boss_');
+  const HEIGHT_PX = boss ? BOSS_PX : PET_PX;
+  const outDir = path.join(outRoot, boss ? 'boss' : 'pet');
+  fs.mkdirSync(outDir, { recursive: true });
   const { data, info } = await sharp(path.join(inDir, name + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
   keyBackground(data, w, h);
@@ -113,9 +117,9 @@ async function cut(name) {
 (async () => {
   let n = 0;
   for (const f of fs.readdirSync(inDir)) {
-    const m = /^(beast_[a-z]+(?:_[12])?)\.png$/.exec(f);
+    const m = /^(beast_[a-z]+(?:_[12])?|boss_[A-Za-z]+)\.png$/.exec(f);
     if (!m || (only && !only.split(',').includes(m[1]))) continue;
     try { await cut(m[1]); n++; } catch (e) { console.error(e.message); process.exitCode = 1; }
   }
-  if (!n && !process.exitCode) console.log('no art_in/beast_<look>.png found');
+  if (!n && !process.exitCode) console.log('no art_in/beast_<look>.png or boss_<id>.png found');
 })();
