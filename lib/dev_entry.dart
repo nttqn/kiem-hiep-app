@@ -57,6 +57,7 @@ import 'core/hero.dart';
 import 'core/world.dart';
 import 'game/battle_game.dart';
 import 'render/art_figures.dart';
+import 'render/art_fx.dart' show debugFreshCallouts;
 import 'render/quality.dart';
 import 'render/world_renderer.dart';
 import 'services/perf.dart';
@@ -108,7 +109,10 @@ Future<void> main() async {
   // seed=<n> the same fight every time; frz=<s> it stands still from then.
   World.debugSeed = int.tryParse(q['seed'] ?? '');
   BattleGame.debugFreezeAt = double.tryParse(q['frz'] ?? '');
-  if (BattleGame.debugFreezeAt != null) LiteMode.instance.offered = true;
+  if (BattleGame.debugFreezeAt != null) {
+    LiteMode.instance.offered = true;
+    debugFreshCallouts = true;
+  }
   // Bí cảnh: rnear=chest|pillar|shrine|captive|lair, rlit=<n> trận nhãn lit.
   World.debugRealmNear = q['rnear'] ?? '';
   World.debugRealmLit = int.tryParse(q['rlit'] ?? '') ?? 0;

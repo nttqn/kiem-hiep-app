@@ -641,10 +641,15 @@ void _castSeal(Canvas c, Fx f, double p, double t) {
 /// sect's colour, then the light fill.
 final Map<String, List<TextPainter>> _callouts = {};
 
+/// Dev build only: lay callouts out anew each frame. On the web a CJK font
+/// arrives after the first layout, and a remembered one keeps its boxes.
+bool debugFreshCallouts = false;
+
 /// A big skill's name written above the hero (1.32.2): it bursts in,
 /// floats up and fades, in the sect's colour with a dark edge.
 void _callout(Canvas c, Fx f, double p) {
   final big = f.tier >= 3;
+  if (debugFreshCallouts) _callouts.clear();
   final layers = _callouts['${f.text}|${f.color}|$big'] ??= () {
     if (_callouts.length > 40) _callouts.clear();
     final size = big ? 26.0 : 20.0;

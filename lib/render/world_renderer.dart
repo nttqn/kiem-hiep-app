@@ -147,8 +147,9 @@ class WorldRenderer {
       _placed = true;
     }
     // A critically damped spring: no jolt when the hero starts or stops.
-    final (fx, vx) = _follow(camX, tx, _camVX, dt);
-    final (fy, vy) = _follow(camY, ty, _camVY, dt);
+    // (Store shots: no spring, whose lag depends on the frame rate.)
+    final (fx, vx) = debugCamX != 0 ? (tx, 0.0) : _follow(camX, tx, _camVX, dt);
+    final (fy, vy) = debugCamX != 0 ? (ty, 0.0) : _follow(camY, ty, _camVY, dt);
     final cx = w.width > halfW * 2 ? fx.clamp(halfW, w.width - halfW) : w.width / 2;
     final cy = w.height > halfH * 2
         ? fy.clamp(halfH - 100, w.height - halfH + 30)

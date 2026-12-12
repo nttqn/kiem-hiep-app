@@ -3,7 +3,7 @@
 // build must be served on :8765:
 //   flutter build web --release -t lib/dev_entry.dart -o build/webdev
 //   node tool/shots/serve.js build/webdev 8765
-//   node tool/shots/store_shots.js [deviceName] [shotPrefix]
+//   node tool/shots/store_shots.js [deviceName|all] [shotPrefix,...]
 // LANG_SHOT=zh_Hant shoots that language into store/<LANG>/<device>/; PORT overrides 8765.
 //
 // Battles are the same in every run: seed= fixes the fight, frz= stops it
@@ -52,7 +52,7 @@ const outRoot = lang ? `store/${lang}` : "store";
     fs.mkdirSync(`${outRoot}/${dev}`, { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
     for (const [name, q, day] of shots) {
-      if (onlyShot && !name.startsWith(onlyShot)) continue;
+      if (onlyShot && !onlyShot.split(',').some((s) => name.startsWith(s))) continue;
       const page = await ctx.newPage();
       if (day) {
         await page.addInitScript((off) => {
