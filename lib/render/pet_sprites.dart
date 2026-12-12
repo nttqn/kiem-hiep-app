@@ -88,8 +88,8 @@ class PetSprites {
   /// lowest point floats (the crane stands, and flies when [moving]).
   static (double, double) fit(String look, {bool moving = false, int stage = 0}) => switch (look) {
         'crane' => (58, moving ? 10 : 0),
-        // The two evolutions are drawn on four legs; the small one floats.
-        'dragon' => (54, stage == 0 ? 8 : 0),
+        // Floats; the last is coiled on clouds, tall, so it is drawn bigger.
+        'dragon' => (stage == 2 ? 60 : 54, 8),
         'turtle' => (38, 0),
         'kylin' => (50, 0),
         _ => (48, 0),
