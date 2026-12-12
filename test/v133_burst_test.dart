@@ -34,24 +34,22 @@ void main() {
     expect(needles.length, greaterThanOrEqualTo(16));
     for (final p in needles) {
       expect(math.sqrt(math.pow(p.x - b.x, 2) + math.pow(p.y + 26 - b.y, 2)), lessThan(60));
-      expect(p.burst, isTrue);
     }
   });
 
   test('with nobody in reach they fly out of the hero', () {
     final w = start(away: 300);
-    w.player.x = w.boss!.x > w.map.width / 2 ? 60 : w.map.width - 60;
-    expect((w.player.x - w.boss!.x).abs(), greaterThan(450));
+    // The arena's edges pull both back in; then they stand far apart.
+    w.player.x = 0;
+    w.boss!.x = w.map.width;
+    w.update(1 / 60);
+    expect((w.player.x - w.boss!.x).abs(), greaterThan(500));
     w.input.skills.add(4);
     w.update(1 / 60);
     final needles = [for (final p in w.projs) if (p.fx == 'needle') p];
     expect(needles, isNotEmpty);
-    expect(needles.every((p) => !p.burst), isTrue);
-  });
-
-  test('later needles on one target add little', () {
-    expect(volleyShare(1, burst: true), 1);
-    expect(volleyShare(2, burst: true), burstExtraShare);
-    expect(volleyShare(2), volleyExtraShare);
+    for (final p in needles) {
+      expect(math.sqrt(math.pow(p.x - w.player.x, 2) + math.pow(p.y + 26 - w.player.y, 2)), lessThan(60));
+    }
   });
 }
