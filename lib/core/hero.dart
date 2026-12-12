@@ -292,6 +292,10 @@ class HeroData {
   /// 1.25 on; the hoard check lets a buyer spend that much more.
   int goldBought = 0;
 
+  /// Lượng from sold herbs, counted from the version after 1.33.0 on; the
+  /// hoard check lets it be spent too, up to what play time can gather.
+  int herbSold = 0;
+
   /// Hộp Tinh Phách (1.27.0): the week of the last box, boxes bought that
   /// week, and every Tinh Phách ever bought (the ceilings allow them).
   int soulPackWeek = 0, soulPackN = 0, soulsBought = 0;
@@ -2125,6 +2129,7 @@ class HeroData {
     herbs[tier] -= n;
     final g = n * herbGold(tier);
     gold += g;
+    herbSold += g;
     return g;
   }
 
@@ -3814,6 +3819,7 @@ class HeroData {
         'gold': gold,
         'gl': [goldIn, goldOut],
         if (goldBought > 0) 'gbo': goldBought,
+        if (herbSold > 0) 'hbs': herbSold,
         if (soulsBought > 0) 'spk': [soulPackWeek, soulPackN, soulsBought],
         if (wareBuys.isNotEmpty) 'ptw': [wareWeek, wareBuys],
         if (dummyBest > 0) 'dmy': dummyBest,
@@ -3969,6 +3975,8 @@ class HeroData {
     }
     final gbo = m['gbo'];
     if (gbo is int && gbo > 0) h.goldBought = gbo;
+    final hbs = m['hbs'];
+    if (hbs is int && hbs > 0) h.herbSold = hbs;
     final dmy = m['dmy'];
     if (dmy is num && dmy > 0) h.dummyBest = dmy.toInt();
     final iuid = m['iuid'];

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kiem_hiep/core/guild_war.dart';
 import 'package:kiem_hiep/core/hanh.dart';
 import 'package:kiem_hiep/core/hero.dart';
 import 'package:kiem_hiep/core/hoard_check.dart';
@@ -46,6 +49,35 @@ void main() {
     expect(hoardReason(hero(divine: 70, iron: 5000, shards: 3000, play: 1360084)), isNull);
     // Nhân Long's second hero: 67 after 183 h.
     expect(hoardReason(hero(divine: 67, iron: 5000, shards: 3000, play: 660600)), isNull);
+  });
+
+  test('gold from sold herbs may go into Thần binh, as many as play can gather', () {
+    // CôTấm 2026-12-12: 180k Huyết Sâm sold at cs6 after ~550 h.
+    HeroData h() => hero(divine: 146, iron: 60000, shards: 1120, play: 550 * 3600)
+      ..level = 99
+      ..rebirths = 6
+      ..goldBought = 686700000;
+    final a = h()..herbs[4] = 180287;
+    expect(hoardReason(a), isNull);
+    final g = a.sellHerb(4, 180287);
+    expect(g, 180287 * 11264);
+    expect(a.herbSold, g);
+    a.divine = 180;
+    expect(hoardReason(a), isNull);
+    final back = HeroData.fromJson(a.toJson());
+    expect(back.herbSold, g);
+    expect(hoardReason(back), isNull);
+    // The same Thần binh without the sale, or with millions of edited herbs.
+    expect(hoardReason(h()..divine = 180), 'divgold');
+    final cheat = h()..herbs[4] = 5000000;
+    cheat.sellHerb(4, 5000000);
+    expect(hoardReason(cheat..divine = 300..divineIron = 0), 'divgold');
+  });
+
+  test('the server and Bang chiến share one line for lực chiến', () {
+    final rules = File('firestore.rules').readAsStringSync();
+    expect(RegExp(r'd\.power <= 40000 \* \(').allMatches(rules).length, 2);
+    expect(warPowerMax(99, 6), 40000 * 709);
   });
 
   test('the rules formula agrees with divineIronTotal', () {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'divine.dart';
 import 'hero.dart';
 
@@ -36,6 +38,18 @@ const int hoardGoldSlack = 1000000;
 const int hoardDivGoldBase = 150000000;
 const int hoardDivGoldPerHour = 3000000;
 
+/// Herbs of the top tier an hour of play may have brought at most, and a
+/// start besides. Selling herbs (1.33.0) made ~2 billion lượng at once for
+/// a top player (CôTấm, 2026-12-12: 180k Huyết Sâm after 503 h, ~360 an
+/// hour), which then counted as edited gold once spent on Thần binh. Sold
+/// herbs are let through now, but only as many as play can gather.
+const int hoardHerbBase = 2000;
+const int hoardHerbPerHour = 600;
+
+/// Lượng from sold herbs the hoard check believes.
+int hoardHerbGold(HeroData h) => math.min(
+    h.herbSold, ((hoardHerbBase + hoardHerbPerHour * h.playSeconds / 3600) * h.herbGold(h.herbs.length - 1)).round());
+
 /// Lượng spent to take Thần binh from 0 to [lv].
 int divineGoldTotal(int lv) {
   var s = 0;
@@ -61,6 +75,8 @@ String? hoardReason(HeroData h) {
   if (iron > hoardIronBase + hoardIronPerHour * hours) return 'iron';
   if (h.goldShards > hoardShardsBase + hoardShardsPerHour * hours) return 'shards';
   if (h.goldUnaccounted > hoardGoldSlack) return 'gold';
-  if (divineGoldTotal(h.divine) > hoardDivGoldBase + hoardDivGoldPerHour * hours + h.goldBought) return 'divgold';
+  if (divineGoldTotal(h.divine) > hoardDivGoldBase + hoardDivGoldPerHour * hours + h.goldBought + hoardHerbGold(h)) {
+    return 'divgold';
+  }
   return null;
 }
