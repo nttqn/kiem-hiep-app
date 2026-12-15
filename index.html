@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiếm Hiệp Ngũ Hành</title>
+<meta name="description" content="Game nhập vai kiếm hiệp offline: 5 môn phái theo ngũ hành, luyện công, vượt ải, làm nhiệm vụ.">
+<meta property="og:title" content="Kiếm Hiệp Ngũ Hành">
+<meta property="og:description" content="Nhập vai kiếm hiệp: 5 môn phái ngũ hành, tự động đánh, chơi offline, lưu đám mây.">
+<meta property="og:image" content="https://nttqn.github.io/kiem-hiep-app/img/og.jpg">
+<link rel="icon" href="img/icon-2026-12.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --lacquer: #2a1c17; --deep: #170f0c; --gold: #d9a93b; --gold-light: #f3d27a; --cream: #f3e6c8; --seal: #a3271f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--deep); color: var(--cream); font-family: 'Be Vietnam Pro', system-ui, sans-serif; line-height: 1.6; }
+  header { background: linear-gradient(#2a1a2e, #7a3a3a 70%, #d8945a); text-align: center; padding: 48px 16px 0; }
+  header .stores { margin-top: 20px; }
+  header img.icon { width: 112px; height: 112px; border-radius: 24px; border: 3px solid var(--gold-light); box-shadow: 0 8px 24px #0008; }
+  h1 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: clamp(32px, 7vw, 56px); margin: 16px 0 4px; text-shadow: 2px 3px 0 #0009; }
+  .tag { font-size: 18px; margin: 0 0 24px; }
+  .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; padding-bottom: 28px; }
+  .stores span { background: #0006; border: 1.5px solid var(--gold); border-radius: 10px; padding: 10px 18px; font-weight: 800; color: var(--gold-light); }
+  header img.banner { width: min(1024px, 100%); height: auto; display: block; margin: 0 auto; border-top: 3px solid var(--gold); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 30px; margin: 40px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: linear-gradient(#3d2a22, var(--lacquer)); border: 1.5px solid #d9a93bcc; border-radius: 12px; padding: 16px 18px; }
+  .card b { color: var(--gold-light); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .shots img { width: 100%; height: auto; border-radius: 10px; border: 1.5px solid var(--gold); }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 8px 28px #000a; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .stores a { background: var(--seal); border: 1.5px solid var(--gold-light); border-radius: 10px; padding: 10px 18px; font-weight: 800; color: #fff; text-decoration: none; }
+  .stores a.fb { background: #1877f2; }
+  .sects span { display: inline-block; margin: 4px 6px 4px 0; padding: 4px 12px; border-radius: 16px; font-weight: 700; color: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { text-align: center; padding: 24px 16px 40px; color: #b8a888; font-size: 14px; }
+  footer a { color: var(--gold-light); }
+</style>
+</head>
+<body>
+<header>
+  <img class="icon" src="img/icon-2026-12.png" alt="Biểu tượng Kiếm Hiệp Ngũ Hành">
+  <h1 class="sr">Kiếm Hiệp Ngũ Hành</h1>
+  <p class="sr">Ngũ phái tranh hùng · Ngũ hành tương khắc · Chơi offline</p>
+  <div class="stores"><a href="https://play.google.com/store/apps/details?id=com.trungsmail.kiemhiep">Tải trên Google Play</a><a href="https://apps.apple.com/app/id6823526989">Tải trên App Store</a><a class="fb" href="https://www.facebook.com/profile.php?id=61596783402655">Fanpage Facebook</a></div>
+  <img class="banner" src="img/banner.webp" width="1024" height="500" alt="Năm môn phái và Hỏa Kỳ Lân trước vầng trăng">
+</header>
+<main>
+  <h2>Video giới thiệu</h2>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/MT1CZs7fwus" title="Kiếm Hiệp Ngũ Hành – video giới thiệu" loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+
+  <h2>Năm môn phái, năm hệ ngũ hành</h2>
+  <p class="sects">
+    <span style="background:#b8962e">Kim Cang Tự · Kim</span>
+    <span style="background:#3c8f40">Bách Độc Môn · Mộc</span>
+    <span style="background:#2f86b8">Bích Thủy Am · Thủy</span>
+    <span style="background:#c0402e">Liệt Hỏa Bang · Hỏa</span>
+    <span style="background:#8f6634">Huyền Thổ Quán · Thổ</span>
+  </p>
+  <p>Côn pháp cương mãnh, ám khí độc dược, băng pháp hồi phục, đao lửa bùng nổ hay kiếm khí
+  khống chế: mỗi phái có lối đánh riêng với 4 chiêu thức, 2 nội công và một tuyệt kỹ trấn phái mở ở cấp 60. Kim khắc Mộc, Mộc khắc
+  Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim: chọn đúng đối thủ để gây thêm 25% sát thương.</p>
+
+  <div class="grid">
+    <div class="card"><b>Giang hồ rộng lớn</b><br>12 bãi luyện công từ đồng cỏ Lạc An tới Hoa Sơn Tuyệt Đỉnh, Đông Hải, Cửu U Ma Vực; 48 loại quái và 12 đầu lĩnh có chiêu đánh lan phải né.</div>
+    <div class="card"><b>Vượt ải · Bí cảnh</b><br>19 ải chấm 3 sao, 18 Ải Ác Mộng đổi ma khí mỗi tuần, 10 Bí cảnh phủ sương và Tháp Thử Luyện vô tận.</div>
+    <div class="card"><b>Nhiệm vụ</b><br>56 nhiệm vụ chính tuyến và 6 hồi Luân Hồi, Bảng truy nã tinh anh, Tàng Bảo Đồ đào kho báu, câu cá 36 loài.</div>
+    <div class="card"><b>Tranh tài cả server</b><br>Lôi đài theo mùa, Võ Lâm Đại Hội hằng tuần, Boss Thế Giới mỗi ngày, Bang hội, Bang chiến và bảng xếp hạng.</div>
+    <div class="card"><b>Build nhân vật</b><br>Cấp 99 và chuyển sinh 6 lần; 4 chiêu, 2 nội công, 1 tuyệt kỹ mỗi phái; kinh mạch, cường hóa +10, tẩy luyện, khảm ngọc Ngũ Hành, bộ Hoàng Kim.</div>
+    <div class="card"><b>Bạn đồng hành</b><br>5 hiệp khách có chuyện riêng, 6 linh thú tiến hóa, 10 thú cưỡi kể cả phi kiếm và 17 bộ ngoại trang.</div>
+    <div class="card"><b>Tự động đánh</b><br>Bật tự động: nhân vật tự tìm quái nhiệm vụ, ra chiêu, uống thuốc, cộng điểm và mặc đồ.</div>
+    <div class="card"><b>Ngày nào cũng có quà</b><br>Bế quan tu luyện khi tắt game, quà đăng nhập, rương Năng động, sự kiện lễ hội và 26 thành tựu mở khóa danh hiệu.</div>
+    <div class="card"><b>Đồ họa vẽ tay</b><br>Nhân vật, thú cưỡi, linh thú, đầu lĩnh và quái vẽ tay sống động, mỗi chiêu một hiệu ứng riêng, có mưa, sấm chớp và đêm tối.</div>
+    <div class="card"><b>Nhạc nền ngũ cung</b><br>Đàn tranh, nhị, sáo trúc và trống trận, mỗi vùng đất một giai điệu.</div>
+    <div class="card"><b>Lưu trữ đám mây</b><br>Đăng nhập để giữ nhân vật khi cài lại hay đổi máy, cả Android lẫn iPhone. Có chế độ máy yếu.</div>
+  </div>
+
+  <h2>Hình ảnh</h2>
+  <div class="shots">
+    <img src="img/04-tuyet-ky.webp" width="1280" height="720" loading="lazy" alt="Liệt Hỏa Bang tung tuyệt kỹ Hỏa Long Phần Thiên trên lưng thú cưỡi">
+    <img src="img/01-boss-hoang-kim.webp" width="1280" height="720" loading="lazy" alt="Bích Thủy Am cưỡi tiên hạc đánh Boss Hoàng Kim">
+    <img src="img/02-boss-the-gioi.webp" width="1280" height="720" loading="lazy" alt="Boss Thế Giới">
+    <img src="img/03-hoa-ky-lan.webp" width="1280" height="720" loading="lazy" alt="Đầu lĩnh Hỏa Kỳ Lân ở Hỏa Diệm Sơn">
+    <img src="img/05-chon-phai.webp" width="1280" height="720" loading="lazy" alt="Chọn một trong năm môn phái">
+    <img src="img/08-hiep-khach.webp" width="1280" height="720" loading="lazy" alt="Năm hiệp khách đồng hành">
+    <img src="img/06-linh-thu.webp" width="1280" height="720" loading="lazy" alt="Linh thú vẽ tay">
+    <img src="img/07-thu-cuoi.webp" width="1280" height="720" loading="lazy" alt="Thú cưỡi vẽ tay">
+    <img src="img/09-loi-dai.webp" width="1280" height="720" loading="lazy" alt="Lôi đài tỷ thí">
+  </div>
+</main>
+<footer>
+  <a href="privacy.html">Chính sách bảo mật</a> · <a href="support.html">Hỗ trợ</a> · <a href="https://www.facebook.com/profile.php?id=61596783402655">Fanpage</a> ·
+  <a href="mailto:trungsmail@gmail.com">trungsmail@gmail.com</a>
+</footer>
+</body>
+</html>
