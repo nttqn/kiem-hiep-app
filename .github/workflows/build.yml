@@ -1,0 +1,345 @@
+name: Build Android + iOS
+
+# Free Actions minutes: this PUBLIC repo builds the game from the PRIVATE
+# repo nttqn/kiem-hiep-src (public repos run Actions for free).
+# Only people with write access can start it (workflow_dispatch only, no
+# pull_request triggers: never add one, forks must not reach the secrets).
+# Secrets needed here: SRC_TOKEN = fine-grained token, repo kiem-hiep-src
+# only, Contents read+write; plus the signing secrets.
+# Builds go to the Releases of the PRIVATE repo, never to this repo:
+# no artifacts (they would be readable by everyone).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag, branch or commit of kiem-hiep-src (e.g. v1.2.3)"
+        type: string
+        default: main
+      build_ios:
+        description: "Also build the signed iOS app"
+        type: boolean
+        default: false
+      upload_ios:
+        description: "Also upload the signed iOS build to TestFlight / App Store Connect (needs the Apple secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ inputs.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          repository: nttqn/kiem-hiep-src
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SRC_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Pinned to the version tested locally: a new stable (2026-11-12)
+          # asked for Gradle 9.3.1 and failed the build.
+          flutter-version: 3.44.8
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze (non-blocking)
+        run: flutter analyze || true
+
+      # Includes the balance simulation: every sect must level steadily.
+      # Each failing test becomes an annotation (tool/ci/test_annotations.js),
+      # readable on the run page without opening the log.
+      - name: Run tests
+        run: |
+          status=0
+          flutter test --reporter json > test-report.json || status=$?
+          node tool/ci/test_annotations.js test-report.json
+          exit $status
+
+      # With the four keystore secrets set, builds are signed with the real
+      # upload key (needed for Google sign-in and the Play Store). Without
+      # them Gradle falls back to the debug key.
+      - name: Configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -e
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::KEYSTORE_BASE64 secret not set, building a debug-signed APK. Google sign-in will not work with it."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload-keystore.jks\n' \
+            "$KEYSTORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
+
+      # Private-repo runners have 2 cores and 7 GB: the project's -Xmx8G
+      # gets the runner killed mid-build (exit 143, "operation was
+      # canceled"). The user-home file overrides android/gradle.properties.
+      - name: Fit Gradle to the runner
+        run: |
+          mkdir -p ~/.gradle
+          printf '%s\n' \
+            'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=256m' \
+            'kotlin.daemon.jvmargs=-Xmx1g' \
+            'org.gradle.workers.max=2' > ~/.gradle/gradle.properties
+          # The private runner's disk is small too ("No space left on
+          # device"): drop preinstalled SDKs this build never uses.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
+            /usr/share/swift /usr/local/share/powershell \
+            /usr/local/share/chromium /usr/local/lib/node_modules || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          # Swap on the scratch disk, never the root one.
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 10 ]; then
+            sudo fallocate -l 4G /mnt/swapfile2 && sudo chmod 600 /mnt/swapfile2 \
+              && sudo mkswap /mnt/swapfile2 && sudo swapon /mnt/swapfile2 || true
+          fi
+          free -h
+          df -h / /mnt || true
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      # Play Console only accepts App Bundles.
+      - name: Build release App Bundle
+        run: flutter build appbundle --release
+
+      # Builds go to a GitHub release (tag builds: the tag's release, manual
+      # runs: build-<sha>), not artifacts: the private repos' 500 MB artifact
+      # quota filled up (2026-12-15). Release files do not count toward it.
+      - name: Attach APK + AAB to the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.SRC_TOKEN }}
+          GH_REPO: nttqn/kiem-hiep-src
+          REF: ${{ inputs.ref }}
+        run: |
+          set -e
+          SHA=$(git rev-parse HEAD)
+          # an existing tag (v*) is used as is: --target on it gave HTTP 403
+          # with a fine-grained token (VLQĐ, 2026-12-19)
+          if [[ "$REF" =~ ^v[0-9] ]]; then TAG="$REF"; TARGET=(); else TAG="build-${SHA::7}"; TARGET=(--target "$SHA"); fi
+          mkdir -p dist
+          for f in build/app/outputs/flutter-apk/app-release.apk; do cp "$f" "dist/kiem-hiep-$TAG.apk"; done
+          for f in build/app/outputs/bundle/release/app-release.aab; do cp "$f" "dist/kiem-hiep-$TAG.aab"; done
+          # existing release (a re-run, or the other job) is reused; errors are shown
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" "${TARGET[@]}" --prerelease --title "$TAG" \
+            --notes "CI build of ${SHA::7} (public builder)" \
+            || gh release view "$TAG" > /dev/null
+          gh release upload "$TAG" --clobber dist/*
+          echo "::notice::Builds attached to release $TAG (Releases page of kiem-hiep-src)"
+
+  build-ios:
+    if: inputs.build_ios || inputs.upload_ios
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          repository: nttqn/kiem-hiep-src
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SRC_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Pinned to the version tested locally: a new stable (2026-11-12)
+          # asked for Gradle 9.3.1 and failed the build.
+          flutter-version: 3.44.8
+          cache: true
+
+      # Flutter defaults iOS plugins to Swift Package Manager, which makes
+      # each plugin its own package target; those cannot take the manual
+      # signing settings used below. CocoaPods embeds plugins into one
+      # framework that signs alongside Runner. This is a setting of the
+      # Flutter tool, not the project, so it is set on every runner before
+      # anything resolves plugins.
+      - name: Force CocoaPods instead of Swift Package Manager
+        run: flutter config --no-enable-swift-package-manager
+
+      # Also generates ios/Podfile, which is not committed.
+      - name: Install dependencies
+        run: flutter pub get
+
+      # The Firebase pods need iOS 15; the generated Podfile leaves its
+      # platform line commented out, so set it before pods resolve.
+      - name: Set the Podfile platform to iOS 15
+        run: |
+          set -e
+          test -f ios/Podfile
+          sed -i '' "s/^# *platform :ios.*/platform :ios, '15.0'/" ios/Podfile
+          grep -n "^platform :ios" ios/Podfile
+
+      # Without this the build fails with "Include of non-modular header
+      # inside framework module" from google_mobile_ads. The Runner target
+      # gets the same setting from ios/Flutter/*.xcconfig in the repo.
+      - name: Patch Podfile (module map fix for google_mobile_ads)
+        run: |
+          set -e
+          test -f ios/Podfile
+          perl -0777 -pi -e "s/(flutter_additional_ios_build_settings\(target\))/\$1\n    target.build_configurations.each do |config|\n      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'\n    end/" ios/Podfile
+          grep -n "CLANG_ALLOW_NON_MODULAR" ios/Podfile
+
+      # ios/Runner/Info.plist already carries the iOS AdMob App ID
+      # (not secret; it ships in the app). The optional ADMOB_APP_ID_IOS
+      # secret overrides it.
+      - name: Override the AdMob App ID
+        env:
+          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+        run: |
+          set -e
+          if [ -n "${ADMOB_APP_ID_IOS}" ]; then
+            plutil -replace GADApplicationIdentifier -string "$ADMOB_APP_ID_IOS" ios/Runner/Info.plist
+          fi
+
+      # Automatic signing does not work in headless CI with no device, so
+      # this uses manual signing: an Apple Distribution certificate (.p12)
+      # and an App Store provisioning profile named "Kiem Hiep App Store".
+      # Without the secrets the job still compiles, unsigned, as a check.
+      - name: Import signing certificate
+        id: ios_signing
+        env:
+          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -e
+          if [ -z "$IOS_DIST_P12_BASE64" ] || [ -z "$IOS_PROVISIONING_PROFILE_BASE64" ]; then
+            echo "::warning::IOS_DIST_P12_BASE64 / IOS_PROVISIONING_PROFILE_BASE64 not set, building unsigned (compile check only). No .ipa will be produced."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$IOS_PROVISIONING_PROFILE_BASE64" | base64 -d > ios_profile.mobileprovision
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install certificate into a temporary keychain
+        if: steps.ios_signing.outputs.configured == 'true'
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          p12-password: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+
+      # Xcode looks for provisioning profiles in this exact directory.
+      - name: Install provisioning profile
+        if: steps.ios_signing.outputs.configured == 'true'
+        run: |
+          set -e
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp ios_profile.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
+
+      # Always runs: resolves CocoaPods and compiles. Signing happens in
+      # the archive step.
+      - name: Build iOS (compile + resolve pods)
+        run: flutter build ios --release --no-codesign
+
+      # These settings must not be passed on the xcodebuild command line:
+      # there they apply to every pod target, which fail with "does not
+      # support provisioning profiles". Release.xcconfig is read only by
+      # the Runner target.
+      - name: Configure Runner-only signing settings
+        if: steps.ios_signing.outputs.configured == 'true'
+        env:
+          APPSTORE_TEAM_ID: ${{ secrets.APPSTORE_TEAM_ID }}
+        run: |
+          set -e
+          {
+            echo "DEVELOPMENT_TEAM = ${APPSTORE_TEAM_ID}"
+            echo "CODE_SIGN_STYLE = Manual"
+            echo "CODE_SIGN_IDENTITY = Apple Distribution"
+            echo "PROVISIONING_PROFILE_SPECIFIER = Kiem Hiep App Store"
+            echo "CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements"
+          } >> ios/Flutter/Release.xcconfig
+
+      - name: Archive and export signed IPA
+        if: steps.ios_signing.outputs.configured == 'true'
+        env:
+          APPSTORE_TEAM_ID: ${{ secrets.APPSTORE_TEAM_ID }}
+        run: |
+          set -e
+          cat > ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store</string>
+            <key>teamID</key>
+            <string>${APPSTORE_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.trungsmail.kiemhiep</key>
+              <string>Kiem Hiep App Store</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/ios/archive/Runner.xcarchive \
+            archive
+          xcodebuild -exportArchive \
+            -archivePath build/ios/archive/Runner.xcarchive \
+            -exportPath build/ios/ipa \
+            -exportOptionsPlist ExportOptions.plist
+
+      # Builds go to a GitHub release (tag builds: the tag's release, manual
+      # runs: build-<sha>), not artifacts: the private repos' 500 MB artifact
+      # quota filled up (2026-12-15). Release files do not count toward it.
+      - name: Attach IPA to the GitHub release
+        if: steps.ios_signing.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SRC_TOKEN }}
+          GH_REPO: nttqn/kiem-hiep-src
+          REF: ${{ inputs.ref }}
+        run: |
+          set -e
+          SHA=$(git rev-parse HEAD)
+          # an existing tag (v*) is used as is: --target on it gave HTTP 403
+          # with a fine-grained token (VLQĐ, 2026-12-19)
+          if [[ "$REF" =~ ^v[0-9] ]]; then TAG="$REF"; TARGET=(); else TAG="build-${SHA::7}"; TARGET=(--target "$SHA"); fi
+          mkdir -p dist
+          for f in build/ios/ipa/*.ipa; do cp "$f" "dist/kiem-hiep-$TAG.ipa"; done
+          # existing release (a re-run, or the other job) is reused; errors are shown
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" "${TARGET[@]}" --prerelease --title "$TAG" \
+            --notes "CI build of ${SHA::7} (public builder)" \
+            || gh release view "$TAG" > /dev/null
+          gh release upload "$TAG" --clobber dist/*
+          echo "::notice::Builds attached to release $TAG (Releases page of kiem-hiep-src)"
+
+      # Only on a manual run with the box ticked, never on a push: sending
+      # a build to App Store Connect should be deliberate.
+      - name: Upload to TestFlight
+        if: steps.ios_signing.outputs.configured == 'true' && inputs.upload_ios == true
+        env:
+          APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          APPSTORE_API_KEY_P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+        run: |
+          set -e
+          mkdir -p ~/private_keys
+          echo "$APPSTORE_API_KEY_P8" | base64 -d > ~/private_keys/AuthKey_${APPSTORE_API_KEY_ID}.p8
+          xcrun altool --upload-app \
+            -f build/ios/ipa/*.ipa \
+            -t ios \
+            --apiKey "$APPSTORE_API_KEY_ID" \
+            --apiIssuer "$APPSTORE_API_ISSUER_ID"
